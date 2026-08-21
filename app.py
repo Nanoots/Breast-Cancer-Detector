@@ -49,7 +49,7 @@ st.caption(
 
 if st.button("Clear all fields"):
     for key, _ in FIELDS:
-        st.session_state[key] = 0.0
+        st.session_state[key] = None
     st.session_state.pop("last_inputs", None)
     st.rerun()
 
@@ -59,15 +59,18 @@ with st.form("measurements"):
     values = {}
     for i, (key, label) in enumerate(FIELDS):
         col = cols[i % 2]
-        values[key] = col.number_input(label, min_value=0.0, value=0.0, step=0.001, format="%.5f", key=key)
+        values[key] = col.number_input(
+            label, min_value=0.0, value=None, step=0.001, format="%.5f", key=key,
+            placeholder=f"e.g. {stats.mean[i]:.3f}",
+        )
     submitted = st.form_submit_button("Predict", use_container_width=True)
 
 if submitted:
-    inputs = [values[key] for key, _ in FIELDS]
-    if all(v == 0.0 for v in inputs):
-        st.warning("Enter measurements above, then press Predict.")
+    missing = [label for key, label in FIELDS if values[key] is None]
+    if missing:
+        st.warning("Please fill in: " + ", ".join(missing))
     else:
-        st.session_state["last_inputs"] = inputs
+        st.session_state["last_inputs"] = [values[key] for key, _ in FIELDS]
 
 if "last_inputs" in st.session_state:
     inputs = st.session_state["last_inputs"]
