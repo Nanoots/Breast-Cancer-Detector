@@ -162,6 +162,15 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 .r-disclaimer { color: var(--muted); font-size: 0.72rem; margin-top: 0.8rem; }
 .ai-intro { color: var(--ink-2); font-size: 0.92rem; line-height: 1.6; margin: 0.7rem 0 0.5rem; }
 .ai-intro b { color: var(--ink); font-weight: 600; }
+
+/* phones and narrow windows */
+@media (max-width: 760px) {
+    [data-testid="stMainBlockContainer"] { padding: 1.2rem 1rem 0.5rem; }
+    .plate { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+    .plate svg { max-width: 300px; margin: 0 auto; }
+    .st-key-report { height: auto; min-height: 0; overflow: visible; padding-right: 0; }
+    .verdict, .prob { font-size: 1.5rem; }
+}
 </style>
 """
 
