@@ -39,11 +39,29 @@ SIZE_METRICS = [
     ("area_mean", "Area (mean)"),
 ]
 
-BENIGN = "#27ae60"
-MALIGNANT = "#c0392b"
-SAMPLE = "#1f4e79"
-GRID = "#d5d8dc"
-MUTED = "#7f8c8d"
+# quiet clinical palette matching .streamlit/config.toml
+BENIGN = "#3f5f7a"
+MALIGNANT = "#a8343f"
+SAMPLE = "#1f2327"
+GRID = "#eeece8"
+MUTED = "#8a9096"
+CARD = "#ffffff"
+TEXT = "#1f2327"
+
+# use with matplotlib.rc_context() while creating and drawing a figure
+CHART_STYLE = {
+    "figure.facecolor": CARD,
+    "axes.facecolor": CARD,
+    "axes.edgecolor": GRID,
+    "axes.labelcolor": MUTED,
+    "text.color": TEXT,
+    "xtick.color": MUTED,
+    "ytick.color": TEXT,
+    "legend.facecolor": CARD,
+    "legend.edgecolor": GRID,
+    "legend.labelcolor": TEXT,
+    "font.family": ["Segoe UI", "DejaVu Sans"],
+}
 
 
 class DatasetStats:
