@@ -14,9 +14,21 @@ BOOKLET = (Path(__file__).parent / "brochure.html").read_text(encoding="utf-8")
 
 STYLE = """
 <style>
-div[role="dialog"] { background: #fafaf8; border-radius: 16px; }
-div[role="dialog"] h2 { font-family: var(--serif); font-weight: 600; }
-div[role="dialog"] iframe { display: block; }
+/* no panel: only the booklet, its controls and the close button float over a dimmed page */
+[data-testid="stDialog"] > div { background: rgba(16, 12, 14, 0.72) !important; backdrop-filter: blur(3px); }
+[data-testid="stDialog"] [role="dialog"] {
+    background: transparent !important; box-shadow: none !important; border: none !important;
+    padding: 0 !important; overflow: visible !important;
+}
+[data-testid="stDialog"] [role="dialog"] > div:first-child { display: none !important; }   /* title bar */
+[data-testid="stDialog"] [role="dialog"] > div { padding: 0 !important; }
+[data-testid="stDialog"] iframe { display: block; }
+[data-testid="stDialog"] button[aria-label="Close"] {
+    position: absolute; top: 4px; right: 4px; z-index: 5; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff !important; color: #1f2327 !important; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    display: grid; place-items: center; transition: transform 0.15s ease;
+}
+[data-testid="stDialog"] button[aria-label="Close"]:hover { transform: rotate(90deg); }
 
 /* the pop-up trigger, top right of the results column */
 .st-key-guide .stButton { display: flex; justify-content: flex-end; }
@@ -32,7 +44,7 @@ div[role="dialog"] iframe { display: block; }
 
 @st.dialog("Breast cancer awareness", width="large")
 def show_brochure():
-    components.html(BOOKLET, height=600)
+    components.html(BOOKLET, height=640)
 
 
 def brochure_button():

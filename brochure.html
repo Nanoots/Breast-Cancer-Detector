@@ -9,58 +9,54 @@
     --ink: #1f2327; --ink-2: #4b5157; --muted: #8a9096; --line: #e6e4df;
     --red: #a8343f; --red-soft: #f7ecec; --blue: #3f5f7a; --blue-soft: #edf2f6;
     --paper: #fffdf9; --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
-    --pw: 320px; --ph: 440px; --turn: 1s;
+    --pw: 320px; --ph: 440px; --sw: 32px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: transparent; font-family: var(--sans); color: var(--ink); overflow: hidden; }
 body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; user-select: none; }
 
 /* ---------- the book ---------- */
-#stage { perspective: 2200px; display: flex; justify-content: center; }
+#stage { perspective: 2400px; display: flex; justify-content: center; touch-action: pan-y; }
 #book {
     position: relative; width: calc(var(--pw) * 2); height: var(--ph);
-    transform-style: preserve-3d; transition: transform var(--turn) cubic-bezier(.645, .045, .355, 1);
-    font-size: calc(var(--pw) / 22);
+    transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.645, .045, .355, 1);
+    font-size: calc(var(--pw) / 22); cursor: grab;
 }
+#book:active { cursor: grabbing; }
 #book.narrow { width: var(--pw); }
-.leaf {
-    position: absolute; top: 0; left: 50%; width: var(--pw); height: 100%;
-    transform-origin: left center; transform-style: preserve-3d;
-    transition: transform var(--turn) cubic-bezier(.645, .045, .355, 1);
+/* the block of paper under the leaves: carries the drop shadow and the page-edge thickness */
+#base {
+    position: absolute; top: 0; bottom: 0; border-radius: 10px; background: #f1ece4;
+    box-shadow: 0 2px 0 #e7e1d7, 0 4px 0 #ddd6cb, 0 40px 70px -24px rgba(0, 0, 0, 0.75), 0 18px 30px -18px rgba(0, 0, 0, 0.5);
+    transition: left 0.9s cubic-bezier(.645, .045, .355, 1), width 0.9s cubic-bezier(.645, .045, .355, 1);
 }
+.leaf { position: absolute; top: 0; left: 50%; width: var(--pw); height: 100%; transform-style: preserve-3d; }
 .narrow .leaf { left: 0; }
-.leaf.flipped { transform: rotateY(-180deg); }
-.narrow .leaf.flipped { opacity: 0; transition: transform var(--turn) cubic-bezier(.645, .045, .355, 1), opacity 0.2s calc(var(--turn) * 0.8); }
+.leaf.gone { visibility: hidden; }
+/* each leaf is a chain of hinged strips; bending them a little each makes the paper curl */
+.strip { position: absolute; top: 0; left: 100%; width: var(--sw); height: 100%; transform-style: preserve-3d; transform-origin: left center; }
+.leaf > .strip { left: 0; }
+.slice { position: absolute; top: 0; left: 0; width: calc(var(--sw) + 1px); height: 100%; overflow: hidden;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* mirror around the strip's own centre (not the 1px-wider slice's), or the halves drift 1px apart */
+.slice.sb { transform: rotateY(180deg); transform-origin: calc(var(--sw) / 2) 50%; }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.leaf.rest-front > .strip, .leaf.rest-back > .strip { visibility: hidden; }
+.page.flat { display: none; left: 0; }
+.leaf.rest-front > .flat-front { display: flex; }
+.leaf.rest-back > .flat-back { display: flex; left: calc(var(--pw) * -1); }
+#cast { position: absolute; top: 0; height: 100%; width: 70px; pointer-events: none; opacity: 0; }
 
-.face {
-    position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background: var(--paper); border: 1px solid #ece7df;
-    padding: 2.2em 2em 1.8em; display: flex; flex-direction: column;
+.page {
+    position: absolute; top: 0; width: var(--pw); height: 100%; overflow: hidden;
+    background: var(--paper); padding: 2.2em 2em 1.8em; display: flex; flex-direction: column;
 }
-.face.front { border-radius: 2px 10px 10px 2px; box-shadow: 0 10px 30px -12px rgba(31, 35, 39, 0.25); }
-.face.back { transform: rotateY(180deg); border-radius: 10px 2px 2px 10px; box-shadow: 0 10px 30px -12px rgba(31, 35, 39, 0.25); }
+.page.front { border-radius: 2px 10px 10px 2px; }
+.page.back { border-radius: 10px 2px 2px 10px; }
 /* spine shading on the inner edge */
-.face.front::before, .face.back::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2.4em; pointer-events: none; }
-.face.front::before { left: 0; background: linear-gradient(90deg, rgba(31, 35, 39, 0.10), transparent); }
-.face.back::before { right: 0; background: linear-gradient(270deg, rgba(31, 35, 39, 0.10), transparent); }
-/* light sweeping across the paper while it turns */
-.face::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.7) 45%, rgba(31, 35, 39, 0.16) 70%, transparent 95%);
-}
-.leaf.turning .face::after { animation: sheen var(--turn) ease-in-out; }
-@keyframes sheen { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
-
-/* curled corner on the right-hand page, invites a turn */
-.curl {
-    position: absolute; right: 0; bottom: 0; width: 2.2em; height: 2.2em; cursor: pointer; z-index: 2;
-    background: linear-gradient(315deg, transparent 50%, #efe9df 50%, #f8f4ee 62%, #e4ddd2 100%);
-    box-shadow: -3px -3px 6px -3px rgba(31, 35, 39, 0.25); border-top-left-radius: 4px;
-    transition: width 0.25s ease, height 0.25s ease;
-}
-.curl::before { content: ""; position: absolute; right: 0; bottom: 0; width: 100%; height: 100%;
-    background: linear-gradient(315deg, #fafaf8 50%, transparent 50%); }
-.curl:hover { width: 3.4em; height: 3.4em; }
+.page::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2.6em; pointer-events: none; }
+.page.front::before { left: 0; background: linear-gradient(90deg, rgba(31, 35, 39, 0.13), rgba(31, 35, 39, 0.03) 40%, transparent); }
+.page.back::before { right: 0; background: linear-gradient(270deg, rgba(31, 35, 39, 0.13), rgba(31, 35, 39, 0.03) 40%, transparent); }
 
 /* ---------- page content ---------- */
 .no { font-family: var(--serif); font-size: 0.9em; font-weight: 600; color: var(--red); letter-spacing: 0.08em; }
@@ -72,7 +68,7 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .foot { margin-top: auto; padding-top: 0.9em; border-top: 1px solid var(--line); font-size: 0.86em; color: var(--ink-2); }
 .foot b { color: var(--red); }
 .folio { position: absolute; bottom: 1em; font-size: 0.75em; color: var(--muted); }
-.front .folio { right: 3.6em; } .back .folio { left: 2em; }
+.page.front .folio { right: 2em; } .page.back .folio { left: 2em; }
 .rule { width: 2.2em; height: 3px; border-radius: 3px; background: var(--red); margin: 0.2em 0 1em; }
 
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; margin-top: auto; }
@@ -102,7 +98,7 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .chips span { font-size: 0.85em; padding: 0.3em 0.75em; border-radius: 99px; border: 1px solid var(--line); background: #fff; }
 
 /* covers */
-.cover { background: var(--red); color: #fff; border-color: var(--red); align-items: flex-start; }
+.cover { background: var(--red); color: #fff; align-items: flex-start; }
 .cover::before { display: none; }
 .cover .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
 .cover svg.ribbon { width: 4.2em; margin-top: auto; }
@@ -116,20 +112,20 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .endcover .src { margin-top: auto; font-size: 0.7em; line-height: 1.5; color: rgba(255, 255, 255, 0.7); max-width: 22em; }
 .blank { background: #f8f5ef; }
 
-/* ---------- controls ---------- */
+/* ---------- controls: they sit on the dimmed backdrop ---------- */
 .ctrl { display: flex; align-items: center; gap: 16px; }
 .ctrl button {
-    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink);
-    font-size: 18px; cursor: pointer; display: grid; place-items: center; transition: all 0.15s ease;
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12); color: #fff; backdrop-filter: blur(6px);
+    font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: all 0.15s ease;
 }
-.ctrl button:hover:not(:disabled) { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
-.ctrl button:disabled { opacity: 0.3; cursor: default; }
-.ctrl button.go { background: var(--red); border-color: var(--red); color: #fff; }
-.ctrl button.go:hover:not(:disabled) { color: #fff; filter: brightness(1.1); }
+.ctrl button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+.ctrl button:disabled { opacity: 0.25; cursor: default; }
+.ctrl button.go { background: var(--red); border-color: var(--red); }
+.ctrl button.go:hover:not(:disabled) { background: #bb3f4b; }
 #dots { display: flex; gap: 7px; }
-#dots i { width: 7px; height: 7px; border-radius: 99px; background: #d9d5ce; transition: all 0.3s ease; cursor: pointer; }
-#dots i.on { width: 22px; background: var(--red); }
-#hint { font-size: 12px; color: var(--muted); min-width: 64px; text-align: center; }
+#dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.35); transition: all 0.3s ease; cursor: pointer; }
+#dots i.on { width: 22px; background: #fff; }
 #src { display: none; }
 
 /* ---------- line art: draws itself when its page comes into view ---------- */
@@ -249,13 +245,6 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 </div>
 
 <script>
-const pages = [...document.querySelectorAll('#src > section')];
-const book = document.getElementById('book');
-const dotsEl = document.getElementById('dots');
-const prevBtn = document.getElementById('prev');
-const nextBtn = document.getElementById('next');
-const TURN = 1000;
-
 const petals = (cx, cy, r, pr) => [0, 1, 2, 3, 4, 5].map(k => {
     const a = Math.PI / 3 * k;
     return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${pr}"/>`;
@@ -301,56 +290,159 @@ const ART = {
         <path d="M66 98 C 54 92, 46 94, 42 98 C 50 106, 60 106, 66 98 Z"/></svg>`,
 };
 
+const pages = [...document.querySelectorAll('#src > section')];
+const book = document.getElementById('book');
+const dotsEl = document.getElementById('dots');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const TURN = 1100;      // ms for a full page turn
+const N = 10;           // strips per page; more = smoother curl
+const CURL = 95;        // degrees the free edge lags behind mid-turn
+// how much of the bend each strip takes: little near the spine, most near the free edge
+const WEIGHTS = (() => {
+    const w = [...Array(N)].map((_, i) => Math.pow(i / N, 1.6));
+    const sum = w.reduce((a, b) => a + b);
+    return w.map(x => x / sum);
+})();
 
-let narrow = null, leaves = [], flipped = 0, pageAt = 0, busy = false;
+let narrow = null, leaves = [], flipped = 0, pageAt = 0, busy = false, pw = 320;
+let base, cast;
 
-function face(section, side, number) {
+function makePage(section, side, number) {
     const el = document.createElement('div');
-    el.className = 'face ' + side + ' ' + section.className;
+    el.className = 'page ' + side + ' ' + section.className;
     el.innerHTML = section.innerHTML;
     if (ART[section.dataset.art]) el.insertAdjacentHTML('afterbegin', ART[section.dataset.art]);
-    if (number && !section.classList.contains('cover')) {
-        el.insertAdjacentHTML('beforeend', '<span class="folio">' + number + '</span>');
-    }
-    if (side === 'front') {
-        const curl = document.createElement('span');
-        curl.className = 'curl';
-        curl.title = 'Turn the page';
-        curl.onclick = e => { e.stopPropagation(); go(1); };
-        el.appendChild(curl);
-    }
+    if (number && !section.classList.contains('cover')) el.insertAdjacentHTML('beforeend', '<span class="folio">' + number + '</span>');
     return el;
+}
+
+// A leaf is a chain of N hinged strips. Every strip holds a slice of the front
+// page and a slice of the back page, offset so the slices line up into whole pages.
+function makeLeaf(frontSec, backSec, frontNo, backNo) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.t = 0; leaf.strips = []; leaf.shades = []; leaf.fronts = []; leaf.backs = [];
+    let parent = leaf;
+    for (let i = 0; i < N; i++) {
+        const strip = document.createElement('div');
+        strip.className = 'strip';
+        for (const side of ['front', 'back']) {
+            const slice = document.createElement('div');
+            slice.className = 'slice ' + (side === 'front' ? 'sf' : 'sb');
+            const page = makePage(side === 'front' ? frontSec : backSec, side, side === 'front' ? frontNo : backNo);
+            page.style.left = side === 'front' ? `calc(var(--sw) * ${-i})` : `calc(var(--sw) * ${i + 1} - var(--pw))`;
+            const shade = document.createElement('div');
+            shade.className = 'shade';
+            slice.append(page, shade);
+            strip.appendChild(slice);
+            (side === 'front' ? leaf.fronts : leaf.backs).push(page);
+            leaf.shades.push(shade);
+        }
+        parent.appendChild(strip);
+        leaf.strips.push(strip);
+        parent = strip;
+    }
+    // whole copies of both pages, shown while the leaf lies flat (no strip seams, crisp text)
+    const flatFront = makePage(frontSec, 'front', frontNo);
+    const flatBack = makePage(backSec, 'back', backNo);
+    flatFront.classList.add('flat', 'flat-front');
+    flatBack.classList.add('flat', 'flat-back');
+    leaf.append(flatFront, flatBack);
+    leaf.fronts.push(flatFront);
+    leaf.backs.push(flatBack);
+    return leaf;
 }
 
 function blank() { const s = document.createElement('section'); s.className = 'blank'; return s; }
 
+// Pose a leaf at progress t (0 = lying right, 1 = lying left). dir +1 turning forward, -1 back.
+function render(leaf, t, dir) {
+    leaf.t = t;
+    leaf.classList.toggle('rest-front', t === 0);
+    leaf.classList.toggle('rest-back', t === 1);
+    const lift = Math.sin(Math.PI * t);
+    const bend = CURL * lift * dir;
+    const angles = [];
+    let abs = 0;
+    leaf.strips.forEach((strip, i) => {
+        const rel = (i === 0 ? -180 * t : 0) + bend * WEIGHTS[i];
+        abs += rel;
+        angles.push(abs);
+        strip.style.transform = rel ? `rotateY(${rel.toFixed(2)}deg)` : '';
+    });
+    // light from the viewer: paper turned away from us darkens
+    const dark = a => (1 - Math.abs(Math.cos(a * Math.PI / 180))) * 0.55 * Math.min(1, lift * 3);
+    angles.forEach((a, i) => {
+        const next = i + 1 < angles.length ? angles[i + 1] : a + (a - (i ? angles[i - 1] : a));
+        const f = leaf.shades[i * 2], b = leaf.shades[i * 2 + 1];
+        if (lift < 0.001) { f.style.background = b.style.background = ''; return; }
+        const d1 = dark(a).toFixed(3), d2 = dark(next).toFixed(3);
+        f.style.background = `linear-gradient(90deg, rgba(20,16,18,${d1}), rgba(20,16,18,${d2}))`;
+        b.style.background = `linear-gradient(90deg, rgba(20,16,18,${d2}), rgba(20,16,18,${d1}))`;
+    });
+    // the shadow the turning page throws on the page beneath it
+    if (lift > 0.01 && !narrow) {
+        const sw = pw / N;
+        const edge = angles.reduce((x, a) => x + sw * Math.cos(a * Math.PI / 180), 0);
+        cast.style.opacity = (lift * 0.9).toFixed(3);
+        if (edge >= 0) {
+            cast.style.left = (pw + edge) + 'px';
+            cast.style.width = Math.max(0, Math.min(90, pw - edge)) + 'px';
+            cast.style.background = 'linear-gradient(90deg, rgba(20,16,18,0.32), transparent)';
+        } else {
+            const w = Math.max(0, Math.min(90, pw + edge));
+            cast.style.left = (pw + edge - w) + 'px';
+            cast.style.width = w + 'px';
+            cast.style.background = 'linear-gradient(270deg, rgba(20,16,18,0.32), transparent)';
+        }
+    } else {
+        cast.style.opacity = 0;
+    }
+}
+
+const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+function animate(leaf, to, dir, done) {
+    cancelAnimationFrame(leaf.raf);
+    const from = leaf.t, dur = Math.max(260, TURN * Math.abs(to - from)), start = performance.now();
+    const step = now => {
+        const p = Math.min(1, (now - start) / dur);
+        render(leaf, from + (to - from) * ease(p), dir);
+        if (p < 1) leaf.raf = requestAnimationFrame(step);
+        else if (done) done();
+    };
+    leaf.raf = requestAnimationFrame(step);
+}
+
 function build() {
     const isNarrow = innerWidth < 600;
-    const avail = innerHeight - 70;
+    const avail = innerHeight - 78;
     const ratio = 320 / 440;
-    const pw = Math.floor(Math.min(isNarrow ? innerWidth - 24 : (innerWidth - 24) / 2, avail * ratio, 360));
-    document.documentElement.style.setProperty('--pw', pw + 'px');
-    document.documentElement.style.setProperty('--ph', Math.round(pw / ratio) + 'px');
-    if (isNarrow === narrow) { place(); return; }
+    pw = Math.floor(Math.min(isNarrow ? innerWidth - 16 : (innerWidth - 24) / 2, avail * ratio, 380));
+    const root = document.documentElement.style;
+    root.setProperty('--pw', pw + 'px');
+    root.setProperty('--ph', Math.round(pw / ratio) + 'px');
+    root.setProperty('--sw', (pw / N) + 'px');
+    if (isNarrow === narrow) { leaves.forEach(l => render(l, l.t, 1)); place(); return; }
     narrow = isNarrow;
 
     book.classList.toggle('narrow', narrow);
-    book.innerHTML = '';
+    book.innerHTML = '<div id="base"></div><div id="cast"></div>';
+    base = book.querySelector('#base');
+    cast = book.querySelector('#cast');
     leaves = [];
-    // wide: two pages per leaf (front + back), narrow: one page per leaf
+    // wide: two pages per leaf (front + back); narrow: one page per leaf with a plain back
     const step = narrow ? 1 : 2;
     for (let i = 0; i < pages.length; i += step) {
-        const leaf = document.createElement('div');
-        leaf.className = 'leaf';
-        leaf.appendChild(face(pages[i], 'front', i));
-        leaf.appendChild(face(narrow ? blank() : pages[i + 1], 'back', narrow ? 0 : i + 1));
+        const leaf = narrow ? makeLeaf(pages[i], blank(), i, 0) : makeLeaf(pages[i], pages[i + 1], i, i + 1);
         book.appendChild(leaf);
         leaves.push(leaf);
     }
     flipped = narrow ? pageAt : Math.ceil(pageAt / 2);
-    leaves.forEach((leaf, i) => leaf.classList.toggle('flipped', i < flipped));
+    leaves.forEach((leaf, i) => render(leaf, i < flipped ? 1 : 0, 1));
     dotsEl.innerHTML = '';
-    for (let i = 0; i <= leaves.length - (narrow ? 1 : 0); i++) {
+    for (let i = 0; i <= lastIndex(); i++) {
         const dot = document.createElement('i');
         dot.onclick = () => jump(i);
         dotsEl.appendChild(dot);
@@ -358,69 +450,136 @@ function build() {
     place();
 }
 
+function lastIndex() { return narrow ? leaves.length - 1 : leaves.length; }
+
 function place() {
     const n = leaves.length;
-    leaves.forEach((leaf, i) => { if (!leaf.classList.contains('turning')) leaf.style.zIndex = i < flipped ? i + 1 : n - i; });
+    leaves.forEach((leaf, i) => {
+        if (!leaf.moving) leaf.style.zIndex = i < flipped ? i + 1 : n - i;
+        leaf.classList.toggle('gone', narrow && i < flipped && !leaf.moving);
+    });
     if (!narrow) {
-        // keep a closed book centred: cover alone on the right, back cover alone on the left
+        // a closed book sits centred: cover alone on the right, back cover alone on the left
         const shift = flipped === 0 ? -0.5 : flipped === n ? 0.5 : 0;
         book.style.transform = 'translateX(calc(var(--pw) * ' + shift + '))';
+        base.style.left = (flipped === 0 ? pw : 0) + 'px';
+        base.style.width = (flipped === 0 || flipped === n ? pw : pw * 2) + 'px';
     } else {
         book.style.transform = 'none';
+        base.style.left = '0px';
+        base.style.width = pw + 'px';
     }
-    const last = narrow ? n - 1 : n;
     prevBtn.disabled = flipped === 0;
-    nextBtn.disabled = flipped >= last;
+    nextBtn.disabled = flipped >= lastIndex();
     [...dotsEl.children].forEach((d, i) => d.classList.toggle('on', i === flipped));
     pageAt = narrow ? flipped : flipped * 2;
-    const shown = narrow ? [leaves[flipped] && leaves[flipped].firstChild]
-        : [leaves[flipped - 1] && leaves[flipped - 1].lastChild, leaves[flipped] && leaves[flipped].firstChild];
-    book.querySelectorAll('.face').forEach(f => f.classList.toggle('live', shown.includes(f)));
+    // pages now in view draw their art in
+    const shown = narrow ? [leaves[flipped] && leaves[flipped].fronts]
+        : [leaves[flipped - 1] && leaves[flipped - 1].backs, leaves[flipped] && leaves[flipped].fronts];
+    const live = new Set(shown.filter(Boolean).flat());
+    book.querySelectorAll('.page').forEach(p => p.classList.toggle('live', live.has(p)));
+}
+
+// turn `leaf` until it lies flat at `to` (0 right, 1 left)
+function settle(leaf, to, dir) {
+    leaf.moving = true;
+    leaf.style.zIndex = leaves.length + 1;
+    leaf.classList.remove('gone');
+    animate(leaf, to, dir, () => { leaf.moving = false; place(); });
 }
 
 function go(dir) {
-    const last = narrow ? leaves.length - 1 : leaves.length;
     const target = flipped + dir;
-    if (busy || target < 0 || target > last) return false;
+    if (busy || target < 0 || target > lastIndex()) return false;
     // a short lock, so quick clicks fan pages over each other instead of queueing
     busy = true;
-    setTimeout(() => { busy = false; }, TURN * 0.4);
+    setTimeout(() => { busy = false; }, TURN * 0.35);
     const leaf = leaves[dir > 0 ? flipped : flipped - 1];
-    leaf.classList.add('turning');
-    leaf.style.zIndex = leaves.length + 1;
-    leaf.classList.toggle('flipped', dir > 0);
     flipped = target;
+    settle(leaf, dir > 0 ? 1 : 0, dir);
     place();
-    clearTimeout(leaf.settle);
-    leaf.settle = setTimeout(() => { leaf.classList.remove('turning'); place(); }, TURN);
     return true;
 }
 
 function jump(i) {
     if (i === flipped) return;
-    if (!go(i > flipped ? 1 : -1)) { setTimeout(() => jump(i), 60); return; }
-    setTimeout(() => jump(i), TURN * 0.4 + 10);
+    if (!go(i > flipped ? 1 : -1)) { setTimeout(() => jump(i), 50); return; }
+    setTimeout(() => jump(i), TURN * 0.35 + 10);
 }
 
 prevBtn.onclick = () => go(-1);
 nextBtn.onclick = () => go(1);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 
-// click the left or right half of the book, or swipe
-let startX = null;
-book.addEventListener('pointerdown', e => { startX = e.clientX; });
-book.addEventListener('pointerup', e => {
-    if (startX === null) return;
-    const dx = e.clientX - startX;
-    startX = null;
-    if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); return; }
+// ---- drag a page by its edge, click either side, or hover the corner to peek ----
+let press = null, peekLeaf = null;
+
+function sideOf(x) {
     const r = book.getBoundingClientRect();
-    if (narrow) { go(e.clientX > r.left + r.width / 3 ? 1 : -1); return; }
-    go(e.clientX > r.left + r.width / 2 ? 1 : -1);
+    return x > r.left + r.width * (narrow ? 1 / 3 : 1 / 2) ? 1 : -1;
+}
+
+book.addEventListener('pointerdown', e => {
+    unpeek();
+    const dir = sideOf(e.clientX);
+    const allowed = dir > 0 ? flipped < lastIndex() : flipped > 0;
+    press = { x: e.clientX, dir, leaf: allowed ? leaves[dir > 0 ? flipped : flipped - 1] : null, dragging: false };
+    book.setPointerCapture(e.pointerId);
 });
+
+book.addEventListener('pointermove', e => {
+    if (!press) { peek(e); return; }
+    const dx = e.clientX - press.x;
+    if (!press.dragging && Math.abs(dx) > 8 && press.leaf && !press.leaf.moving) {
+        press.dragging = true;
+        cancelAnimationFrame(press.leaf.raf);
+        press.leaf.style.zIndex = leaves.length + 1;
+        press.leaf.classList.remove('gone');
+    }
+    if (press.dragging) {
+        const span = narrow ? pw : pw * 1.6;
+        const t = press.dir > 0 ? Math.min(1, Math.max(0, -dx / span)) : 1 - Math.min(1, Math.max(0, dx / span));
+        render(press.leaf, t, press.dir);
+    }
+});
+
+book.addEventListener('pointerup', () => {
+    if (!press) return;
+    const p = press;
+    press = null;
+    if (!p.dragging) { go(p.dir); return; }
+    const t = p.leaf.t;
+    const turn = p.dir > 0 ? t > 0.3 : t < 0.7;
+    if (turn) { flipped += p.dir; place(); }
+    settle(p.leaf, (p.dir > 0) === turn ? 1 : 0, p.dir);
+});
+
+book.addEventListener('pointercancel', () => {
+    if (press && press.dragging) settle(press.leaf, press.leaf.t > 0.5 ? 1 : 0, press.dir);
+    press = null;
+});
+
+function peek(e) {
+    if (e.pointerType !== 'mouse') return;
+    const r = book.getBoundingClientRect();
+    const leaf = flipped < lastIndex() ? leaves[flipped] : null;
+    const near = Math.max(0, 1 - (r.right - e.clientX) / (pw * 0.22)) * (e.clientY > r.top + r.height / 2 ? 1 : 0.4);
+    if (leaf && !leaf.moving && !busy && near > 0) { peekLeaf = leaf; render(leaf, 0.08 * near, 1); }
+    else unpeek();
+}
+function unpeek() { if (peekLeaf && !peekLeaf.moving) render(peekLeaf, 0, 1); peekLeaf = null; }
+book.addEventListener('pointerleave', unpeek);
 
 addEventListener('resize', build);
 build();
+
+// lift the cover a little once, so it's clear the booklet opens
+setTimeout(() => {
+    const cover = leaves[0];
+    if (flipped || cover.moving) return;
+    cover.moving = true;
+    animate(cover, 0.1, 1, () => animate(cover, 0, 1, () => { cover.moving = false; place(); }));
+}, 700);
 </script>
 </body>
 </html>
