@@ -15,6 +15,7 @@ import streamlit as st
 from matplotlib.figure import Figure
 
 from ai_diagnosis import DISCLAIMER, diagnose
+from brochure import brochure_button
 from model import NeuralNetwork
 from viz import (CHART_STYLE, CSV_COLUMN, DatasetStats, SIZE_METRICS,
                  draw_circles, draw_profile, draw_scale)
@@ -133,7 +134,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 .stale { margin-top: 0.7rem; font-size: 0.78rem; color: #8a5a00; background: #fbf5e6; border-radius: 6px; padding: 0.35rem 0.6rem; }
 
 /* empty state: anatomical plate */
-.plate { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: center; margin-top: 2.2rem; }
+.plate { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: center; margin-top: 0.4rem; }
 .plate svg { width: 100%; height: auto; display: block; }
 .fig-cap { font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
 .legend { list-style: none; padding: 0; margin: 0 0 1.4rem; }
@@ -166,7 +167,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 /* phones and narrow windows */
 @media (max-width: 760px) {
     [data-testid="stMainBlockContainer"] { padding: 1.2rem 1rem 0.5rem; }
-    .plate { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+    .plate { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 0.4rem; }
     .plate svg { max-width: 300px; margin: 0 auto; }
     .st-key-report { height: auto; min-height: 0; overflow: visible; padding-right: 0; }
     .verdict, .prob { font-size: 1.5rem; }
@@ -517,6 +518,7 @@ if predicted:
         st.session_state["last_inputs"] = [values[key] for key, _ in FIELDS]
 
 with right:
+    brochure_button()
     inputs = st.session_state.get("last_inputs")
     if inputs is None:
         legend = "".join(f"<li><b>{i}</b>{name}</li>" for i, name in enumerate(ANATOMY_LABELS, start=1))
