@@ -12,11 +12,13 @@ from pathlib import Path
 
 import matplotlib
 import streamlit as st
+import streamlit.components.v1 as components
 from matplotlib.figure import Figure
 
 from ai_diagnosis import DISCLAIMER, diagnose
 from brochure import brochure_button
 from model import NeuralNetwork
+import tripo3d
 from viz import (CHART_STYLE, CSV_COLUMN, DatasetStats, SIZE_METRICS,
                  draw_circles, draw_profile, draw_scale)
 
@@ -470,6 +472,60 @@ def anatomy_svg():
     return f'<svg viewBox="-2 -4 296 318" xmlns="http://www.w3.org/2000/svg">{"".join(parts)}</svg>'
 
 
+def model_viewer(glb):
+    '''Show a GLB model in an orbitable viewer (drag to turn, scroll to zoom).'''
+    data = base64.b64encode(glb).decode()
+    components.html(f"""
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  body {{ margin: 0; }}
+  model-viewer {{ width: 100%; height: 440px; border-radius: 12px; border: 1px solid #e3d9ef;
+    background: radial-gradient(circle at 50% 40%, #ffffff, #f1eaf9 75%); --poster-color: transparent; }}
+</style>
+<model-viewer id="mv" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+  shadow-intensity="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y"></model-viewer>
+<script>
+  const bytes = Uint8Array.from(atob("{data}"), c => c.charCodeAt(0));
+  document.getElementById("mv").src = URL.createObjectURL(new Blob([bytes], {{type: "model/gltf-binary"}}));
+</script>""", height=450)
+
+
+def model_tab(inputs, malignant):
+    prompt = tripo3d.build_prompt(FIELDS, inputs, stats, malignant)
+    glb = tripo3d.cached(prompt)
+    if glb is not None:
+        model_viewer(glb)
+        st.download_button("Download model (.glb)", glb, file_name="nucleus.glb",
+                           mime="model/gltf-binary", icon=":material/download:", type="tertiary")
+    else:
+        st.markdown(
+            '<div class="ai-intro">Build a <b>3D model of this nucleus</b> with Tripo AI. Its size, outline, '
+            'indentations, symmetry and chromatin texture are described from the measurements and turned '
+            'into a model you can turn and zoom. Generating uses Tripo credits, so it only runs when you '
+            'press the button, and a description already modelled is shown again for free.</div>',
+            unsafe_allow_html=True)
+        if st.button("Generate 3D", type="primary", icon=":material/view_in_ar:", use_container_width=True):
+            progress = st.progress(0, text="Sending the description to Tripo...")
+
+            def update(percent, status):
+                progress.progress(min(percent, 100) / 100,
+                                  text=f"Building the model: {status or 'waiting'} ({percent}%)")
+            try:
+                tripo3d.generate(prompt, on_progress=update)
+            except tripo3d.TripoError as error:
+                progress.empty()
+                st.error(str(error), icon=":material/error:")
+                if tripo3d.balance() == 0:
+                    st.info("Your Tripo balance is $0.00. Add credits at developers.tripo3d.ai to generate models.",
+                            icon=":material/account_balance_wallet:")
+            else:
+                st.rerun()
+    with st.expander("Description sent to Tripo"):
+        st.caption(prompt)
+    st.markdown('<div class="footnote">An AI illustration of the measurements, not an image of the actual '
+                'cells.</div>', unsafe_allow_html=True)
+
+
 def report_html(report):
     def items(pairs):
         return "".join("<li><b>{}</b> <span>· {}</span></li>".format(
@@ -565,8 +621,8 @@ with right:
         stale = [values[key] for key, _ in FIELDS] != inputs
         st.markdown(result_card(probability, stale), unsafe_allow_html=True)
 
-        size_tab, nucleus_tab, profile_tab, ai_tab = st.tabs([
-            "Size", "Nucleus", "Profile", "Commentary",
+        size_tab, nucleus_tab, profile_tab, model3d_tab, ai_tab = st.tabs([
+            "Size", "Nucleus", "Profile", "3D model", "Commentary",
         ])
 
         with size_tab:
@@ -581,6 +637,9 @@ with right:
 
         with profile_tab:
             chart(draw_profile, (8, 4.1), sample=inputs)
+
+        with model3d_tab:
+            model_tab(inputs, probability >= THRESHOLD)
 
         with ai_tab:
             saved = st.session_state.get("diagnosis")
