@@ -48,7 +48,11 @@ STYLE = """
 
 @st.dialog("Screening centres near you", width="large")
 def show_map():
-    components.html(map_page(), height=660)
+    # widen only this dialog (the booklet keeps its size), so the map gets the room
+    st.markdown('<style>[role="dialog"]:has(.st-key-mapdlg) { width: min(1180px, 96vw) !important; max-width: none !important; }</style>',
+                unsafe_allow_html=True)
+    with st.container(key="mapdlg"):
+        components.html(map_page(), height=680)
 
 
 def map_button():

@@ -20,34 +20,34 @@
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--imaging); outline-offset: 2px; }
 
-  .app { height: 100%; display: grid; grid-template-columns: 340px 1fr; border-radius: 22px; overflow: hidden;
+  .app { height: 100%; display: grid; grid-template-columns: 290px 1fr; border-radius: 22px; overflow: hidden;
          background: var(--paper); box-shadow: 0 24px 60px rgba(30, 10, 40, .4); }
 
   /* ================= side panel ================= */
   aside { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--grain), var(--paper); border-right: 1px solid var(--line); z-index: 2; }
-  .brand { display: flex; align-items: center; gap: 11px; padding: 18px 20px 14px; }
-  .seal { width: 40px; height: 40px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+  .seal { width: 34px; height: 34px; flex: none; }
   .kicker { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--mammo); font-weight: 600; }
-  h1 { margin: 1px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.28rem; line-height: 1.05; }
+  h1 { margin: 1px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.1rem; line-height: 1.05; }
   h1 em { font-weight: 400; color: var(--imaging); }
 
   .cta {
-    position: relative; margin: 0 16px; padding: 13px 14px; border: none; border-radius: 16px; overflow: hidden; text-align: left;
-    display: flex; align-items: center; gap: 12px; color: #fff;
+    position: relative; margin: 0 12px; padding: 10px 12px; border: none; border-radius: 16px; overflow: hidden; text-align: left;
+    display: flex; align-items: center; gap: 10px; color: #fff;
     background: var(--grain), linear-gradient(120deg, #e0508f 0%, #b23a9a 55%, #7a4fd0 100%);
     box-shadow: 0 10px 24px rgba(190, 50, 130, .3); transition: transform .25s var(--ease), box-shadow .25s var(--ease);
   }
   .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(190, 50, 130, .38); }
   .cta:active { transform: translateY(0); }
-  .cta .ring { width: 38px; height: 38px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, .18); display: grid; place-items: center; }
-  .cta b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; }
-  .cta small { font-size: .7rem; opacity: .85; }
+  .cta .ring { width: 32px; height: 32px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, .18); display: grid; place-items: center; }
+  .cta b { display: block; font-family: var(--display); font-weight: 500; font-size: .95rem; }
+  .cta small { font-size: .64rem; opacity: .85; }
   .cta .arrow { margin-left: auto; transition: transform .25s var(--ease); }
   .cta:hover .arrow { transform: translateX(3px); }
   .cta::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%;
                 border: 1px dashed rgba(255, 255, 255, .3); box-shadow: 0 0 0 14px rgba(255, 255, 255, .05); }
 
-  .search { margin: 12px 16px 0; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 12px;
+  .search { margin: 10px 12px 0; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 12px;
             background: #fff; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s; }
   .search:focus-within { border-color: var(--imaging); box-shadow: 0 0 0 3px rgba(109, 85, 214, .14); }
   .search input { flex: 1; min-width: 0; border: none; outline: none; background: none; font-size: .84rem; padding: 7px 2px; }
@@ -55,11 +55,12 @@
   .sbtn { width: 32px; height: 32px; border: none; border-radius: 9px; display: grid; place-items: center; background: transparent; color: var(--ink-2); transition: background .2s; }
   .sbtn:hover { background: #f4edf6; }
 
-  .tabs { display: flex; gap: 6px; padding: 12px 16px 10px; overflow-x: auto; scrollbar-width: none; flex: none; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 8px; flex: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line);
-         background: #fff; font-size: .74rem; font-weight: 500; color: var(--ink-2); transition: all .2s var(--ease); }
-  .tab i { width: 8px; height: 8px; border-radius: 50%; }
+  .tab { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 4px; border-radius: 99px; border: 1px solid var(--line);
+         background: #fff; font-size: .68rem; font-weight: 500; color: var(--ink-2); transition: all .2s var(--ease); }
+  .tab i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+  .tab.all { padding-left: 10px; }
   .tab span { color: var(--muted); font-size: .68rem; }
   .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
   .tab[aria-selected="true"] span { color: #cbbcd4; }
@@ -68,15 +69,15 @@
   .view { position: absolute; inset: 0; display: flex; flex-direction: column; transition: transform .38s var(--ease), opacity .3s; }
   .view.off-left { transform: translateX(-30%); opacity: 0; pointer-events: none; }
   .view.off-right { transform: translateX(30%); opacity: 0; pointer-events: none; }
-  .sortnote { padding: 2px 20px 6px; font-size: .68rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sortnote { padding: 2px 16px 6px; font-size: .68rem; color: var(--muted); border-bottom: 1px solid var(--line); }
   .sortnote b { color: var(--ink-2); font-weight: 600; }
   .list { flex: 1; overflow-y: auto; margin: 0; padding: 4px 8px 12px; list-style: none; }
-  .row { display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 12px; cursor: pointer;
+  .row { display: flex; align-items: center; gap: 9px; padding: 8px 8px; border-radius: 12px; cursor: pointer;
          transition: background .15s; animation: rise .35s var(--ease) both; }
   .row:hover, .row.hot { background: #f6eef5; }
-  .row .ic { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; }
+  .row .ic { width: 28px; height: 28px; flex: none; border-radius: 10px; display: grid; place-items: center; }
   .row .tx { min-width: 0; flex: 1; }
-  .row .nm { font-size: .82rem; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .nm { font-size: .78rem; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .sub { font-size: .68rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; align-items: center; }
   .pill { font-size: .6rem; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; border-radius: 99px; background: #fde6f0; color: var(--mammo); }
   .row .d { font-size: .74rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
@@ -85,15 +86,15 @@
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 
   /* ---------- details ---------- */
-  .detail { overflow-y: auto; padding: 4px 18px 18px; }
+  .detail { overflow-y: auto; padding: 4px 12px 14px; }
   .detail > * { flex-shrink: 0; }
   .back { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 6px 0; font-size: .76rem; color: var(--ink-2); font-weight: 500; }
   .back:hover { color: var(--ink); }
   .dcard { position: relative; margin-top: 6px; padding: 16px 16px 14px; border-radius: 18px; color: #fff; overflow: hidden;
            background: var(--grain), linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, #2b1730)); }
-  .dcard .motif { position: absolute; right: -22px; bottom: -26px; width: 120px; height: 120px; opacity: .22; }
+  .dcard .motif { position: absolute; right: -16px; bottom: -18px; width: 104px; height: 104px; opacity: .2; }
   .dcard .k { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; opacity: .85; font-weight: 600; }
-  .dcard h2 { margin: 4px 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; position: relative; }
+  .dcard h2 { margin: 4px 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.1rem; line-height: 1.2; position: relative; }
   .dcard .dist { font-family: var(--display); font-size: 1.7rem; line-height: 1; position: relative; }
   .dcard .dist small { font-family: Inter, sans-serif; font-size: .7rem; opacity: .8; margin-left: 4px; }
   .acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
@@ -124,7 +125,7 @@
   .legend { position: absolute; left: 14px; bottom: 14px; z-index: 460; display: flex; gap: 10px; padding: 7px 12px; border-radius: 99px;
             background: rgba(251, 246, 243, .88); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(60, 20, 60, .14); font-size: .66rem; color: var(--ink-2); }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .legend i { width: 8px; height: 8px; border-radius: 50%; }
+  .legend i { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; }
   .leaflet-bar { border: none !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(60, 20, 60, .16) !important; }
   .leaflet-bar a { background: rgba(251, 246, 243, .92) !important; color: var(--ink) !important; border-bottom-color: rgba(43, 23, 48, .08) !important; }
   .leaflet-control-attribution { background: rgba(251, 246, 243, .75) !important; font-size: 9px; border-radius: 8px; margin: 0 14px 4px 0 !important; }
@@ -137,9 +138,9 @@
                     background: rgba(210, 63, 132, .35); animation: halo 1.6s ease-out infinite; }
   @keyframes drop { from { opacity: 0; transform: translateY(-22px) scale(.5); } }
   @keyframes halo { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
-  .spot > div { width: 12px; height: 12px; border-radius: 50%; background: var(--general); border: 2.5px solid #fff; box-shadow: 0 2px 5px rgba(60, 20, 60, .3);
+  .spot > div { width: 20px; height: 20px; border-radius: 50%; background: var(--general); border: 2px solid #fff; display: grid; place-items: center; box-shadow: 0 2px 5px rgba(60, 20, 60, .3);
                 transition: transform .3s var(--ease), background .3s; animation: pop .4s var(--ease) both; }
-  .spot:hover > div, .spot.on > div { transform: scale(1.6); background: var(--ink); }
+  .spot:hover > div, .spot.on > div { transform: scale(1.35); background: var(--ink); }
   @keyframes pop { from { transform: scale(0); } }
   .me { width: 16px; height: 16px; border-radius: 50%; background: #3b7bea; border: 3px solid #fff; animation: pulse 2.2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59, 123, 234, .5); } 70% { box-shadow: 0 0 0 18px rgba(59, 123, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 123, 234, 0); } }
@@ -199,11 +200,7 @@
 
   <div class="mapwrap">
     <div id="map"></div>
-    <div class="legend" aria-hidden="true">
-      <span><i style="background:var(--mammo)"></i>Mammogram</span>
-      <span><i style="background:var(--breast)"></i>Cancer care</span>
-      <span><i style="background:var(--imaging)"></i>Diagnostic</span>
-      <span><i style="background:var(--general)"></i>Hospital</span>
+    <div class="legend" id="legend" aria-hidden="true">
     </div>
     <div class="toast" id="toast" role="status"></div>
   </div>
@@ -222,21 +219,15 @@ const OVERPASS = [
 
 const TYPES = {
   mammo:   { color: "#d23f84", tab: "Mammogram",   kind: "Mammogram available" },
-  breast:  { color: "#9b3592", tab: "Cancer care", kind: "Cancer care" },
+  breast:  { color: "#9b3592", tab: "Cancer",      kind: "Cancer care" },
   imaging: { color: "#6d55d6", tab: "Diagnostic",  kind: "Diagnostic centre" },
   general: { color: "#8d7a96", tab: "Hospital",    kind: "Hospital" },
 };
 const GLYPH = {
-  mammo:   '<circle r="4.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="2.2" fill="none" stroke="#fff" stroke-width="1.5"/><circle r=".9" fill="#fff"/>',
+  mammo:   '<path d="M-5.6 -4.6h11.2M-5.6 4.6h11.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M-3.6 -4.6c0 4.2 1.5 6.6 3.6 6.6s3.6-2.4 3.6-6.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cy="-1.4" r="1" fill="#fff"/>',
   breast:  '<path d="M-3.4 6 L1.9 -1.6 A2.6 3 0 1 0 -1.9 -1.6 L3.4 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  imaging: '<rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M-2 1.5 0 -1 2 1.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  general: '<path d="M-1.4 -4.5h2.8v3.1h3.1v2.8h-3.1v3.1h-2.8v-3.1h-3.1v-2.8h3.1z" fill="#fff"/>',
-};
-const MOTIF = {
-  mammo:   '<g fill="none" stroke="#fff" stroke-width=".9"><circle r="3"/><circle r="6"/><circle r="9"/><circle r="11.5" stroke-dasharray="1 2"/></g>',
-  breast:  '<path d="M-6 10 L3.4 -2.6 A4.6 5.2 0 1 0 -3.4 -2.6 L6 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-  imaging: '<rect x="-9" y="-9" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M-5 3 0 -3 5 3" fill="none" stroke="#fff" stroke-width="1.2"/>',
-  general: '<path d="M-3 -10h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="none" stroke="#fff" stroke-width="1.2"/>',
+  imaging: '<path d="M-2.2 -5.6h4.4M-1.2 -5.6v3.8L-4.9 4.1a.9.9 0 0 0 .8 1.4h8.2a.9.9 0 0 0 .8-1.4L1.2 -1.8v-3.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3.2 1.8h6.4" stroke="#fff" stroke-width="1.3"/>',
+  general: '<path d="M-4.6 5.4v-9.6h9.2v9.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M-6 5.4h12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M-.9 -2.6h1.8v1.6h1.6v1.8H.9v1.6h-1.8V.8h-1.6V-1h1.6z" fill="#fff"/>',
 };
 const SVG = {
   go: '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="currentColor"/></svg>',
@@ -336,7 +327,7 @@ const entries = new Map();
 
 function markerFor(p, i) {
   const t = typeOf(p);
-  if (t === "general") return L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "spot", html: "<div></div>", iconSize: [12, 12], iconAnchor: [6, 6] }) });
+  if (t === "general") return L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "spot", html: `<div>${icon(t, 12)}</div>`, iconSize: [20, 20], iconAnchor: [10, 10] }) });
   return L.marker([p.lat, p.lon], {
     zIndexOffset: t === "mammo" ? 2000 : 1000,
     icon: L.divIcon({
@@ -352,7 +343,7 @@ function renderTabs() {
   const count = (k) => k === "all" ? pool.length : pool.filter((p) => typeOf(p) === k).length;
   const items = [["all", "All", null], ...Object.entries(TYPES).map(([k, v]) => [k, v.tab, v.color])];
   $("tabs").innerHTML = items.map(([k, label, color]) =>
-    `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${color ? `<i style="background:${color}"></i>` : ""}${label} <span>${count(k)}</span></button>`).join("");
+    `<button class="tab${color ? "" : " all"}" role="tab" data-k="${k}" aria-selected="${tab === k}">${color ? `<i style="background:${color}">${icon(k, 12)}</i>` : ""}${label} <span>${count(k)}</span></button>`).join("");
   $("tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => { tab = b.dataset.k; showList(); render(true); });
 }
 
@@ -370,7 +361,7 @@ function render(fit) {
   shown.forEach((p, i) => {
     const t = typeOf(p);
     const m = markerFor(p, i).addTo(layer);
-    m.bindTooltip(esc(p.name), { className: "lbl", direction: "top", offset: t === "general" ? [0, -8] : [0, -40] });
+    m.bindTooltip(esc(p.name), { className: "lbl", direction: "top", offset: t === "general" ? [0, -12] : [0, -40] });
     m.on("click", () => openDetail(p, false));
 
     const li = document.createElement("li");
@@ -408,7 +399,7 @@ function openDetail(p, fly) {
   $("detailView").innerHTML = `
     <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All places</button>
     <div class="dcard" style="--tone:${tone}">
-      <svg class="motif" viewBox="-12 -12 24 24">${MOTIF[t]}</svg>
+      <svg class="motif" viewBox="-7.5 -7.5 15 15">${GLYPH[t]}</svg>
       <div class="k">${TYPES[t].kind}</div>
       <h2>${esc(p.name)}</h2>
       <div class="dist">${fmtKm(p.dist)}<small>km from ${esc(originLabel)}</small></div>
@@ -519,6 +510,7 @@ fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&
     L.geoJSON(g, { interactive: false, style: { color: "#7a3a86", weight: 1.6, dashArray: "1 5", lineCap: "round", fill: false } }).addTo(backdrop);
   })
   .catch(() => {});
+$("legend").innerHTML = Object.entries(TYPES).map(([k, v]) => `<span><i style="background:${v.color}">${icon(k, 11)}</i>${v.tab}</span>`).join("");
 L.marker([6.95, 124.45], { interactive: false, icon: L.divIcon({ className: "", html: '<div class="region-name">Soccsksargen</div>', iconSize: [0, 0] }) }).addTo(backdrop);
 
 // The pop-up animates open, so keep refitting to the final size until the user takes over the map.
