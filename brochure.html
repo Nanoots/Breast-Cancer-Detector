@@ -40,12 +40,13 @@ body { display: flex; flex-direction: column; align-items: center; justify-conte
     backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 /* mirror around the strip's own centre (not the 1px-wider slice's), or the halves drift 1px apart */
 .slice.sb { transform: rotateY(180deg); transform-origin: calc(var(--sw) / 2) 50%; }
-.shade { position: absolute; inset: 0; pointer-events: none; }
+.shade { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .leaf.rest-front > .strip, .leaf.rest-back > .strip { visibility: hidden; }
 .page.flat { display: none; left: 0; }
 .leaf.rest-front > .flat-front { display: flex; }
 .leaf.rest-back > .flat-back { display: flex; left: calc(var(--pw) * -1); }
-#cast { position: absolute; top: 0; height: 100%; width: 70px; pointer-events: none; opacity: 0; }
+#cast { position: absolute; top: 0; left: 0; height: 100%; width: 90px; pointer-events: none; opacity: 0;
+    transform-origin: left center; will-change: transform, opacity; }
 
 .page {
     position: absolute; top: 0; width: var(--pw); height: 100%; overflow: hidden;
@@ -78,11 +79,11 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .cols li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; border-radius: 50%; margin-right: 0.55em; vertical-align: 0.1em; background: var(--muted); }
 .cols .can li::before { background: var(--blue); }
 
-.icons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; margin-top: 0.2em; }
-.icon { display: flex; align-items: center; gap: 0.65em; padding: 0.6em 0.65em; border-radius: 10px; background: #f6f2fa; font-size: 0.95em; line-height: 1.25; }
-.icon svg { flex: none; width: 1.9em; height: 1.9em; padding: 0.35em; border-radius: 50%; background: #fff; color: var(--accent);
-    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.icons.calm .icon { background: var(--blue-soft); } .icons.calm .icon svg { color: var(--blue); }
+.icons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; margin-top: 0.3em; }
+.icon { display: flex; align-items: center; gap: 0.65em; padding: 0.75em 0.65em; border-radius: 10px; background: #f6f2fa; font-size: 0.95em; line-height: 1.25; }
+.icon img { flex: none; width: 2.9em; height: 2.9em; padding: 0.22em; border-radius: 50%; background: #fff;
+    box-shadow: 0 0.15em 0.4em -0.2em rgba(67, 36, 111, 0.4); }
+.icons.calm .icon { background: var(--blue-soft); }
 
 .steps { list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 2em 1fr; gap: 0.2em 0.6em; padding: 0.55em 0; border-bottom: 1px solid var(--line); }
@@ -90,22 +91,42 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
     background: var(--accent); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 0.9em; }
 .steps b { font-family: var(--serif); font-size: 1.1em; }
 .steps span { font-size: 0.92em; color: var(--ink-2); line-height: 1.4; }
-.box { margin-top: auto; padding: 0.8em 0.9em; border-radius: 10px; background: var(--accent-soft); font-size: 0.95em; line-height: 1.4; }
+.box { margin-top: auto; padding: 0.7em 0.9em 0.7em 0.7em; border-radius: 10px; background: var(--accent-soft); font-size: 0.95em; line-height: 1.4;
+    display: flex; align-items: center; gap: 0.7em; }
+.box .illo { width: 3.4em; flex: none; }
 .box b { color: var(--accent); }
 .box small { display: block; color: var(--muted); font-size: 0.8em; margin-top: 0.3em; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.6em 0 0.9em; }
 .chips span { font-size: 0.85em; padding: 0.3em 0.75em; border-radius: 99px; border: 1px solid var(--line); background: #fff; }
 
+/* ---------- illustrations (flat SVG, inlined once as images and shared by every copy of a page) ---------- */
+.illo { display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.stat { display: flex; align-items: flex-end; gap: 0.6em; margin-top: auto; }
+.stat > div { flex: 1; min-width: 0; }
+.stat .big { margin-top: 0; }
+.stat .illo { width: 7.4em; flex: none; margin-bottom: 0.2em; }
+.stat .illo.doc { width: 6.6em; }
+.risks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4em; margin: 1em 0 0.4em; text-align: center; }
+.risks .illo { width: 3.4em; margin: 0 auto 0.3em; }
+.risks span { font-size: 0.78em; font-weight: 500; color: var(--ink-2); }
+.signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em 0.4em; margin-top: 0.5em; text-align: center; }
+.signs .illo { width: 4.9em; margin: 0 auto 0.4em; border-radius: 50%; box-shadow: 0 0.25em 0.7em -0.35em rgba(67, 36, 111, 0.55); }
+.signs span { display: block; font-size: 0.82em; line-height: 1.25; color: var(--ink); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5em; margin-bottom: 0.1em; }
+.head h2 { margin-bottom: 0.3em; white-space: nowrap; }
+.head .illo { width: 4.9em; flex: none; margin: -0.9em -1em 0 0; }
+.cover .hero { position: absolute; right: -0.6em; bottom: 0; width: 11.5em; }
+
 /* covers */
 .cover { background: linear-gradient(150deg, #7b4bb8 0%, #57318a 60%, #43246f 100%); color: #fff; align-items: flex-start; }
 .cover::before { display: none; }
 .cover .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
-.cover svg.ribbon { width: 4.2em; margin-top: auto; }
+.cover svg.ribbon { width: 3.4em; margin-top: auto; position: relative; }
 .cover .kicker { font-size: 0.8em; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-top: 1.4em; }
 .cover h1 { font-family: var(--serif); font-weight: 600; font-size: 3.1em; line-height: 1; margin-top: 0.25em; }
 .cover p { color: rgba(255, 255, 255, 0.85); margin-top: 0.8em; }
-.cover .brand { margin-top: auto; font-size: 0.78em; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+.cover .brand { position: relative; margin-top: 1em; max-width: 8em; line-height: 1.5; font-size: 0.78em; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
 .endcover { text-align: center; align-items: center; padding-top: 10.5em; }
 .endcover h1 { font-size: 2.5em; margin-top: 0; }
 .endcover p { max-width: 15em; }
@@ -116,7 +137,7 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .ctrl { display: flex; align-items: center; gap: 16px; }
 .ctrl button {
     width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12); color: #fff; backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.14); color: #fff;
     font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: all 0.15s ease;
 }
 .ctrl button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
@@ -131,7 +152,6 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 /* ---------- line art: draws itself when its page comes into view ---------- */
 .art { position: absolute; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); opacity: 0.5; }
 .art .fill { fill: currentColor; fill-opacity: 0.18; }
-.art.corner { top: 1.1em; right: 1.2em; width: 3.9em; }
 .cover .art { color: #fff; opacity: 0.6; }
 .art * { stroke-dasharray: 420; stroke-dashoffset: 0; }
 .live .art * { animation: draw 2.2s cubic-bezier(.4, 0, .2, 1) both; }
@@ -152,7 +172,7 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 <!-- Pages, in reading order. The script binds them into leaves. -->
 <div id="src">
 
-<section class="cover" data-art="cover">
+<section class="cover">
   <span class="ring" style="width:16em;height:16em;right:-6em;top:-5em"></span>
   <span class="ring" style="width:10em;height:10em;right:-3em;top:-2em"></span>
   <div class="kicker">A pocket guide</div>
@@ -163,76 +183,91 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
     <path d="M30 6 C 42 6, 48 16, 44 28 L 16 84 L 6 74 L 26 36" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M30 6 C 22 6, 19 13, 21 21 L 30 38 L 39 21 C 41 13, 38 6, 30 6 Z" fill="#57318a" stroke="#fff" stroke-width="1.5"/>
   </svg>
+  <img class="illo hero" data-illo="hero" alt="">
   <div class="brand">Mammosa · Awareness</div>
 </section>
 
-<section data-art="ducts">
+<section>
   <div class="no">01</div>
   <h2>What it is</h2>
   <div class="rule"></div>
   <p>Breast cancer begins when cells in the breast grow out of control, most often in the <b>ducts</b> or the <b>lobules</b>.</p>
-  <div class="big">2.3M</div>
-  <div class="cap">women were diagnosed worldwide in 2022. It is the most common cancer in women, and men can get it too.</div>
+  <div class="stat">
+    <div><div class="big">2.3M</div>
+    <div class="cap">women were diagnosed worldwide in 2022. It is the most common cancer in women, and men can get it too.</div></div>
+    <img class="illo" data-illo="anatomy" alt="">
+  </div>
 </section>
 
-<section data-art="dna">
+<section>
   <div class="no">02</div>
   <h2>What causes it</h2>
   <div class="rule"></div>
   <p>Changes in a cell's DNA. Most build up with age; only <b>5 to 10%</b> are inherited.</p>
+  <div class="risks">
+    <div><img class="illo" data-illo="hourglass" alt=""><span>Age</span></div>
+    <div><img class="illo" data-illo="dna" alt=""><span>Genes</span></div>
+    <div><img class="illo" data-illo="wine" alt=""><span>Alcohol</span></div>
+    <div><img class="illo" data-illo="cigarette" alt=""><span>Smoking</span></div>
+  </div>
   <div class="cols">
     <div><h3>Can't change</h3><ul><li>Age</li><li>Family history</li><li>BRCA genes</li><li>Dense breasts</li></ul></div>
     <div class="can"><h3>Can change</h3><ul><li>Alcohol</li><li>Excess weight</li><li>Inactivity</li><li>Smoking</li></ul></div>
   </div>
 </section>
 
-<section data-art="sprig">
+<section>
   <div class="no">03</div>
   <h2>Warning signs</h2>
-  <div class="icons">
-    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="14" cy="10" r="2.2" fill="currentColor"/></svg>New lump</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>Dimpled skin</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M12 3v7m-3-3 3 3 3-3"/></svg>Nipple pulled in</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6 6-11z"/></svg>Unusual discharge</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="1.6"/><circle cx="15" cy="7" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="17" cy="15" r="1.6"/><circle cx="8" cy="17" r="1.6"/></svg>Red, scaly skin</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" stroke-dasharray="2 2.5"/></svg>Change in shape</div>
+  <div class="signs">
+    <div><img class="illo" data-illo="sign-lump" alt=""><span>New lump</span></div>
+    <div><img class="illo" data-illo="sign-dimple" alt=""><span>Dimpled skin</span></div>
+    <div><img class="illo" data-illo="sign-nipple" alt=""><span>Nipple pulled in</span></div>
+    <div><img class="illo" data-illo="sign-discharge" alt=""><span>Unusual discharge</span></div>
+    <div><img class="illo" data-illo="sign-red" alt=""><span>Red, scaly skin</span></div>
+    <div><img class="illo" data-illo="sign-shape" alt=""><span>Change in shape</span></div>
   </div>
   <div class="foot"><b>Any change?</b> Most are not cancer, but see a doctor. Don't wait.</div>
 </section>
 
-<section data-art="sprig">
+<section>
   <div class="no">04</div>
   <h2>Lower your risk</h2>
   <div class="icons calm">
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Stay active</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7m-3 0h6M4 4l16 16"/></svg>Limit alcohol</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"/></svg>Healthy weight</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="15" height="3" rx="1"/><path d="M20 11v3M4 4l16 16"/></svg>Don't smoke</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Breastfeed if you can</div>
-    <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4m-6 8 2 2 4-4"/></svg>Get screened</div>
+    <div class="icon"><img class="illo" data-illo="shoe" alt="">Stay active</div>
+    <div class="icon"><img class="illo" data-illo="no-wine" alt="">Limit alcohol</div>
+    <div class="icon"><img class="illo" data-illo="apple" alt="">Healthy weight</div>
+    <div class="icon"><img class="illo" data-illo="no-smoke" alt="">Don't smoke</div>
+    <div class="icon"><img class="illo" data-illo="heart" alt="">Breastfeed if you can</div>
+    <div class="icon"><img class="illo" data-illo="calendar" alt="">Get screened</div>
   </div>
   <div class="foot">High risk or BRCA in the family? Ask about genetic testing and earlier checks.</div>
 </section>
 
-<section data-art="circles">
-  <div class="no">05</div>
-  <h2>Check yourself</h2>
+<section>
+  <div class="head">
+    <div><div class="no">05</div><h2>Check yourself</h2></div>
+    <img class="illo" data-illo="selfexam" alt="">
+  </div>
   <ol class="steps">
     <li><b>Look</b><span>In a mirror, arms down then raised. Notice shape, skin, nipples.</span></li>
     <li><b>Feel</b><span>Flat fingers, small circles, from collarbone to armpit.</span></li>
     <li><b>Repeat</b><span>Every month, a few days after your period.</span></li>
   </ol>
-  <div class="box"><b>Mammogram every 2 years</b> from age 40 to 74.<small>USPSTF 2024. Guidelines vary by country; ask your doctor.</small></div>
+  <div class="box"><img class="illo" data-illo="mammogram" alt=""><div><b>Mammogram every 2 years</b> from age 40 to 74.<small>USPSTF 2024. Ask your doctor what suits you.</small></div></div>
 </section>
 
-<section data-art="sprout">
+<section>
   <div class="no">06</div>
   <h2>Can it be cured?</h2>
   <div class="rule"></div>
   <p><b>Often, yes.</b> Early breast cancer is usually curable. Cancer that has spread can rarely be cured, but it can be controlled for years.</p>
   <div class="chips"><span>Surgery</span><span>Radiation</span><span>Chemotherapy</span><span>Hormone therapy</span><span>Targeted therapy</span></div>
-  <div class="big blue">99%</div>
-  <div class="cap">5-year survival when it is found before it spreads.</div>
+  <div class="stat">
+    <div><div class="big blue">99%</div>
+    <div class="cap">5-year survival when it is found before it spreads.</div></div>
+    <img class="illo doc" data-illo="doctor" alt="">
+  </div>
 </section>
 
 <section class="cover endcover" data-art="bouquet">
@@ -251,44 +286,222 @@ const petals = (cx, cy, r, pr) => [0, 1, 2, 3, 4, 5].map(k => {
 }).join('') + `<circle class="fill" cx="${cx}" cy="${cy}" r="${pr * 0.55}"/>`;
 
 const ART = {
-    // a flower whose head is a breast lobule, on a stem with leaves
-    cover: `<svg class="art" viewBox="0 0 140 200" style="right:-1.2em;bottom:-0.6em;width:11em">
-        <path d="M74 86 C 70 120, 82 150, 74 200"/>
-        <path d="M76 132 C 94 116, 118 118, 128 126 C 114 140, 92 142, 76 132 Z"/>
-        <path d="M73 160 C 54 146, 34 148, 24 156 C 38 170, 60 170, 73 160 Z"/>
-        ${petals(72, 58, 21, 17)}
-        <path d="M108 30 C 112 22, 120 18, 128 20"/>${petals(122, 40, 8, 6)}</svg>`,
-    // ducts branching from the nipple into lobules
-    ducts: `<svg class="art corner" viewBox="0 0 100 100">
-        <path d="M94 88 Q 60 70 28 26"/><path d="M94 88 Q 70 50 62 16"/><path d="M94 88 Q 50 80 18 62"/>
-        ${petals(28, 26, 7, 5)}${petals(62, 16, 7, 5)}${petals(18, 62, 7, 5)}</svg>`,
-    // DNA double helix
-    dna: `<svg class="art corner" viewBox="0 0 60 120" style="width:3.2em;transform:rotate(18deg)">
-        <path d="M12 0 C 12 15, 48 15, 48 30 S 12 45, 12 60 S 48 75, 48 90 S 12 105, 12 120"/>
-        <path d="M48 0 C 48 15, 12 15, 12 30 S 48 45, 48 60 S 12 75, 12 90 S 48 105, 48 120"/>
-        <path d="M18 8h24M18 22h24M18 38h24M18 52h24M18 68h24M18 82h24M18 98h24M18 112h24"/></svg>`,
-    // small sprig for the icon pages
-    sprig: `<svg class="art corner" viewBox="0 0 80 80" style="width:3.2em">
-        <path d="M10 74 C 30 60, 50 40, 66 10"/>
-        <path d="M30 58 C 22 46, 24 34, 30 28 C 38 38, 38 50, 30 58 Z"/>
-        <path d="M48 38 C 58 30, 70 32, 74 36 C 66 46, 56 46, 48 38 Z"/>${petals(66, 12, 5, 4)}</svg>`,
-    // circular pattern for the self-exam
-    circles: `<svg class="art corner" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" stroke-dasharray="3 5"/><circle cx="50" cy="50" r="30"/>
-        <circle cx="50" cy="50" r="16" stroke-dasharray="3 5"/><circle class="fill" cx="50" cy="50" r="4"/>
-        <path d="M80 50 A 30 30 0 0 1 50 80"/><path d="M58 74 L 50 80 L 57 87"/></svg>`,
-    // a sprout under a rising sun: recovery
-    sprout: `<svg class="art corner" viewBox="0 0 100 100">
-        <path d="M14 70 A 36 36 0 0 1 86 70"/><path d="M50 22v-12M22 36l-8-8M78 36l8-8"/>
-        <path d="M6 86h88"/><path d="M50 86 C 50 74, 50 64, 50 56"/>
-        <path d="M50 66 C 40 58, 28 60, 24 64 C 32 74, 44 74, 50 66 Z"/>
-        <path d="M50 60 C 58 50, 72 50, 76 54 C 70 64, 58 66, 50 60 Z"/></svg>`,
     // a small bouquet of lobule flowers for the back cover
     bouquet: `<svg class="art" viewBox="0 0 160 120" style="left:50%;top:1.8em;width:9em;transform:translateX(-50%)">
         <path d="M80 118 C 78 96, 60 80, 44 62"/><path d="M80 118 C 80 90, 80 70, 80 50"/><path d="M80 118 C 84 96, 100 80, 116 62"/>
         ${petals(44, 52, 11, 9)}${petals(80, 36, 13, 10)}${petals(116, 52, 11, 9)}
         <path d="M66 98 C 54 92, 46 94, 42 98 C 50 106, 60 106, 66 98 Z"/></svg>`,
 };
+
+// ---------- flat illustrations ----------
+// Each one is drawn to a bitmap once at start-up. A turning leaf shows a copy of its pages in every
+// strip, and vector images would be re-rendered for each copy; a shared bitmap is only copied.
+const C = {
+    skin: '#f6d0b9', skinD: '#e6ab90', skin2: '#d9a07e', skin2D: '#c4875f', areola: '#d8957f', nipple: '#c27a66',
+    hair2: '#6b3b2a', hair3: '#2a1a33',
+    purple: '#6c3fa3', purpleD: '#57318a', lav: '#efe6fa', lav2: '#d9c6f0', lav3: '#c4a8e8',
+    berry: '#ad2f63', pink: '#f3c0d4', blue: '#3e6487', blueL: '#d5e3f0', gold: '#f2b93b', green: '#5fae6e',
+};
+const svg = (vb, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${body}</svg>`;
+const disc = (fill = C.lav) => `<circle cx="32" cy="32" r="32" fill="${fill}"/>`;
+const flower = (x, y) => [0, 1, 2, 3, 4, 5].map(k => {
+    const a = Math.PI / 3 * k;
+    return `<circle cx="${(x + 5 * Math.cos(a)).toFixed(1)}" cy="${(y + 5 * Math.sin(a)).toFixed(1)}" r="3.2" fill="${C.lav3}"/>`;
+}).join('') + `<circle cx="${x}" cy="${y}" r="2.6" fill="${C.purple}"/>`;
+
+// close-up of a breast in a round frame, with one warning sign drawn over it
+const breast = (sign, nipple) => svg('0 0 64 64', `
+    <defs><clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+    <g clip-path="url(#c)">
+      <rect width="64" height="64" fill="#fae0d0"/>
+      <path d="M0 47 C 14 62, 48 64, 64 48 V64 H0Z" fill="#efc2a9"/>
+      <path d="M3 32 C 6 14, 54 12, 61 32 C 64 48, 47 58, 32 58 C 16 58, 1 48, 3 32Z" fill="${C.skin}"/>
+      <path d="M5 43 C 11 54, 22 58, 32 58 C 44 58, 55 52, 59 43" fill="none" stroke="${C.skinD}" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="22" cy="25" rx="11" ry="6" fill="#fff" opacity="0.28"/>
+      <circle cx="37" cy="39" r="7" fill="${C.areola}"/>
+      ${nipple || `<circle cx="37" cy="39" r="2.7" fill="${C.nipple}"/>`}
+      ${sign}
+    </g>`);
+
+// a crossed-out circle for things to avoid
+const avoid = `<circle cx="32" cy="32" r="23" fill="none" stroke="#e0607e" stroke-width="3.6"/><path d="M16 48 L48 16" stroke="#e0607e" stroke-width="3.6"/>`;
+
+const ILLO = {
+    // warning signs
+    'sign-lump': breast(`<circle cx="21" cy="30" r="9.5" fill="none" stroke="${C.purple}" stroke-width="1.3" stroke-dasharray="2.2 2"/>
+        <circle cx="21" cy="30" r="5.5" fill="${C.berry}" opacity="0.28"/><circle cx="21" cy="30" r="3" fill="${C.berry}" opacity="0.7"/>`),
+    'sign-dimple': breast(`<g fill="none" stroke="#c07a60" stroke-width="1.4" stroke-linecap="round">
+        <path d="M12 26 q3 3 6 0"/><path d="M20 22 q3 3 6 0"/><path d="M15 33 q3 3 6 0"/><path d="M23 29 q3 3 6 0"/><path d="M19 39 q3 3 6 0"/></g>`),
+    'sign-nipple': breast(`<g fill="none" stroke="${C.purple}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M37 24 v8"/><path d="M34 29 l3 3 3-3"/></g>`,
+        `<path d="M33.5 40 q3.5 -3.5 7 0" fill="none" stroke="#a5604e" stroke-width="1.8" stroke-linecap="round"/>`),
+    'sign-discharge': breast(`<path d="M37 44.5 c0 0 -3.6 4.6 -3.6 7.2 a3.6 3.6 0 0 0 7.2 0 c0 -2.6 -3.6 -7.2 -3.6 -7.2z" fill="${C.berry}"/>
+        <ellipse cx="35.9" cy="50.6" rx="0.9" ry="1.4" fill="#fff" opacity="0.6"/>`),
+    'sign-red': breast(`<circle cx="36" cy="37" r="13" fill="#e2577a" opacity="0.32"/>
+        <g fill="#c4405f"><circle cx="27" cy="31" r="1.2"/><circle cx="31" cy="27" r="1"/><circle cx="44" cy="30" r="1.2"/><circle cx="46" cy="40" r="1"/>
+        <circle cx="29" cy="44" r="1.1"/><circle cx="40" cy="48" r="1"/><circle cx="25" cy="38" r="0.9"/><circle cx="42" cy="26" r="0.8"/></g>`),
+    'sign-shape': breast(`<path d="M1 30 C 4 6, 58 6, 63 32 C 64 54, 46 64, 30 63" fill="none" stroke="${C.purple}" stroke-width="1.5" stroke-dasharray="3 2.4"/>
+        <path d="M55 15 l4 -4 M59 11 h-4 M59 11 v4" fill="none" stroke="${C.purple}" stroke-width="1.5" stroke-linecap="round"/>`),
+
+    // risk factors
+    hourglass: svg('0 0 64 64', disc() + `
+        <path d="M23 17 H41 C41 27, 34 30, 34 32 C34 34, 41 37, 41 47 H23 C23 37, 30 34, 30 32 C30 30, 23 27, 23 17Z" fill="#fff" stroke="${C.lav3}" stroke-width="1.5"/>
+        <path d="M25.5 21 H38.5 C37.5 26, 34 28, 32 30.5 C30 28, 26.5 26, 25.5 21Z" fill="${C.gold}"/>
+        <path d="M25 46 C26.5 40.5, 29.5 38.5, 32 38.5 C34.5 38.5, 37.5 40.5, 39 46Z" fill="${C.gold}"/>
+        <path d="M32 31 V39" stroke="${C.gold}" stroke-width="1"/>
+        <rect x="19" y="12" width="26" height="5" rx="2.5" fill="${C.purple}"/><rect x="19" y="47" width="26" height="5" rx="2.5" fill="${C.purple}"/>`),
+    dna: svg('0 0 64 64', disc() + `
+        <g stroke="${C.lav3}" stroke-width="2.2" stroke-linecap="round"><path d="M26 15 H38"/><path d="M26.5 27 H37.5"/><path d="M26.5 37 H37.5"/><path d="M26 49 H38"/></g>
+        <path d="M24 10 C24 21, 40 21, 40 32 S24 43, 24 54" fill="none" stroke="${C.purple}" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M40 10 C40 21, 24 21, 24 32 S40 43, 40 54" fill="none" stroke="${C.berry}" stroke-width="3.4" stroke-linecap="round"/>`),
+    wine: svg('0 0 64 64', disc() + `
+        <path d="M22 13 H42 C42 27, 38 34, 32 34 C26 34, 22 27, 22 13Z" fill="#fff" stroke="${C.lav3}" stroke-width="1.5"/>
+        <path d="M22.7 21 H41.3 C40.8 29, 37 33, 32 33 C27 33, 23.2 29, 22.7 21Z" fill="${C.berry}"/>
+        <path d="M25 22.5 C 25.5 26, 26.5 28, 28 29.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+        <path d="M32 34 V48" stroke="${C.lav3}" stroke-width="2.6"/><ellipse cx="32" cy="49" rx="8" ry="2.4" fill="${C.lav3}"/>`),
+    cigarette: svg('0 0 64 64', disc() + `
+        <g transform="rotate(-28 32 34)">
+          <rect x="12" y="31" width="36" height="7" rx="1.5" fill="#fff" stroke="${C.lav2}"/>
+          <rect x="12" y="31" width="10" height="7" rx="1.5" fill="#efa24b"/>
+          <rect x="46" y="31" width="3.5" height="7" rx="1" fill="#e2603b"/>
+        </g>
+        <path d="M47 21 c3 -3 -2 -5 1 -8 s -1 -5 2 -7" fill="none" stroke="#b5abc3" stroke-width="1.8" stroke-linecap="round"/>`),
+
+    // healthy habits (no backdrop: the tile gives each a white disc)
+    shoe: svg('0 0 64 64', `
+        <path d="M8 27 h9 M5 33 h10 M9 39 h7" stroke="${C.lav3}" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M18 43 C18 34, 21 25, 27 23 L32 28 C35 30, 39 30, 42 28 L47 32 C53 34, 58 37, 58 43 V45 H18Z" fill="${C.purple}"/>
+        <path d="M33 31.5 l3 -3 M37 32.5 l3 -3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="16" y="44" width="44" height="6" rx="3" fill="#fff" stroke="${C.lav3}" stroke-width="1.4"/>`),
+    'no-wine': svg('0 0 64 64', `
+        <path d="M23 14 H41 C41 27, 37 33, 32 33 C27 33, 23 27, 23 14Z" fill="#fff" stroke="${C.lav3}" stroke-width="1.5"/>
+        <path d="M23.7 21 H40.3 C39.8 28.5, 36.5 32, 32 32 C27.5 32, 24.2 28.5, 23.7 21Z" fill="${C.berry}" opacity="0.85"/>
+        <path d="M32 33 V46" stroke="${C.lav3}" stroke-width="2.4"/><ellipse cx="32" cy="47" rx="7" ry="2.2" fill="${C.lav3}"/>` + avoid),
+    apple: svg('0 0 64 64', `
+        <path d="M32 21 C26 15, 13 17, 13 31 C13 44, 21 53, 28 53 C30 53, 31 52, 32 52 C33 52, 34 53, 36 53 C43 53, 51 44, 51 31 C51 17, 38 15, 32 21Z" fill="#e0607e"/>
+        <path d="M32 22 C32 18, 30 14, 28 12" fill="none" stroke="#7a5236" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M33 20 C34 13, 40 10, 45 11 C44 17, 38 20, 33 20Z" fill="${C.green}"/>
+        <ellipse cx="22" cy="30" rx="3.2" ry="6" fill="#fff" opacity="0.4" transform="rotate(20 22 30)"/>`),
+    'no-smoke': svg('0 0 64 64', `
+        <rect x="14" y="29" width="34" height="7" rx="1.5" fill="#fff" stroke="${C.lav3}" stroke-width="1.2"/>
+        <rect x="14" y="29" width="9" height="7" rx="1.5" fill="#efa24b"/><rect x="46" y="29" width="3" height="7" fill="#e2603b"/>` + avoid),
+    heart: svg('0 0 64 64', `
+        <path d="M32 52 C32 52, 11 39, 11 25 C11 18, 16 13, 23 13 C27 13, 30 15, 32 18 C34 15, 37 13, 41 13 C48 13, 53 18, 53 25 C53 39, 32 52, 32 52Z" fill="${C.pink}"/>
+        <path d="M32 23 c0 0 -6 7 -6 11 a6 6 0 0 0 12 0 c0 -4 -6 -11 -6 -11z" fill="#fff"/>
+        <path d="M18 22 C 18 19, 20 17, 23 17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`),
+    calendar: svg('0 0 64 64', `
+        <rect x="13" y="16" width="38" height="35" rx="5" fill="#fff" stroke="${C.lav3}" stroke-width="1.6"/>
+        <path d="M13 21 a5 5 0 0 1 5 -5 h28 a5 5 0 0 1 5 5 v6 H13Z" fill="${C.purple}"/>
+        <rect x="21" y="11" width="4" height="9" rx="2" fill="${C.purpleD}"/><rect x="39" y="11" width="4" height="9" rx="2" fill="${C.purpleD}"/>
+        <path d="M24 38 l6 6 11 -11" fill="none" stroke="${C.green}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`),
+
+    mammogram: svg('0 0 64 64', disc('#fff') + `
+        <rect x="41" y="8" width="10" height="46" rx="3" fill="${C.lav2}"/>
+        <rect x="32" y="52" width="28" height="5" rx="2.5" fill="${C.lav3}"/>
+        <rect x="14" y="14" width="34" height="10" rx="3" fill="${C.purple}"/>
+        <rect x="18" y="24" width="24" height="2" fill="${C.lav3}"/>
+        <rect x="12" y="30" width="30" height="3" rx="1.5" fill="${C.lav3}"/>
+        <path d="M14 33.5 C24 33.5, 33 34.5, 36 37 C33 39.5, 24 40.5, 14 40.5Z" fill="${C.skin}"/>
+        <rect x="12" y="41" width="30" height="4" rx="2" fill="#fff" stroke="${C.lav3}" stroke-width="1.2"/>
+        <circle cx="46" cy="19" r="1.6" fill="#fff"/>`),
+
+    // breast anatomy, a flat cut-away in a round frame
+    anatomy: svg('0 0 120 120', `
+        <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+        <circle cx="60" cy="60" r="60" fill="${C.lav}"/>
+        <g clip-path="url(#c)">
+          ${[14, 36, 58, 80, 102].map(y => `<ellipse cx="12" cy="${y}" rx="6" ry="9" fill="${C.lav2}"/>`).join('')}
+          <path d="M20 0 Q34 60 20 120 H30 Q44 60 30 0Z" fill="#e9a3bb"/>
+          <path d="M32 12 C66 12, 98 38, 103 55 C109 56, 111 62, 105 66 C99 82, 66 108, 32 108Z" fill="${C.skin}"/>
+          ${[[44, 26, 6], [40, 92, 6], [76, 30, 5], [86, 86, 5], [42, 58, 5], [74, 92, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fbe7da"/>`).join('')}
+          <g fill="none" stroke="${C.berry}" stroke-width="1.6" stroke-linecap="round">
+            <path d="M104 61 Q84 46 62 32"/><path d="M104 61 Q80 58 56 56"/><path d="M104 61 Q84 72 64 84"/><path d="M104 61 Q90 52 82 46"/></g>
+          ${flower(60, 31)}${flower(54, 56)}${flower(62, 85)}${flower(82, 45)}
+          <circle cx="106" cy="61" r="3.4" fill="${C.areola}"/>
+        </g>`),
+
+    // a woman checking her breast: right arm raised, left hand making small circles
+    selfexam: svg('0 0 100 110', `
+        <defs><clipPath id="c"><circle cx="50" cy="60" r="44"/><rect width="100" height="60"/></clipPath></defs>
+        <circle cx="50" cy="60" r="44" fill="${C.lav}"/>
+        <g clip-path="url(#c)">
+          <path d="M36 34 C33 18, 46 10, 55 12 C67 13, 71 26, 67 40 C69 52, 66 60, 62 62 H40 C35 56, 33 46, 36 34Z" fill="${C.hair2}"/>
+          <path d="M31 80 L20 50 L37 33" fill="none" stroke="${C.skin2}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="45" y="48" width="10" height="16" fill="${C.skin2D}"/>
+          <ellipse cx="50" cy="38" rx="11" ry="13" fill="${C.skin2}"/>
+          <path d="M38.5 39 C36.5 25, 46 22, 52 23 C60 24, 64 30, 62 41 C60 34, 55 29.5, 47 30.5 C43 31, 40 34, 38.5 39Z" fill="${C.hair2}"/>
+          <path d="M24 112 L26 82 C27 71, 35 65, 44 63 H56 C65 65, 73 71, 74 82 L76 112Z" fill="${C.purple}"/>
+          <path d="M44 63 C46 69, 54 69, 56 63Z" fill="${C.skin2D}"/>
+          <path d="M70 76 C79 90, 76 99, 66 98 L47 90" fill="none" stroke="${C.skin2}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70 76 C76 84, 77 88, 76 92" fill="none" stroke="${C.purpleD}" stroke-width="9.6" stroke-linecap="round"/>
+          <ellipse cx="44" cy="88.5" rx="6.5" ry="5" fill="${C.skin2}"/>
+          <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 3">
+            <path d="M31 84 A13 13 0 0 1 44 75"/><path d="M57 93 A13 13 0 0 1 44 102"/></g>
+        </g>`),
+
+    // a doctor with a stethoscope and an awareness-ribbon pin
+    doctor: svg('0 0 100 110', `
+        <defs><clipPath id="c"><circle cx="50" cy="60" r="44"/><rect width="100" height="60"/></clipPath></defs>
+        <circle cx="50" cy="60" r="44" fill="${C.blueL}"/>
+        <g clip-path="url(#c)">
+          <circle cx="50" cy="20" r="8" fill="${C.hair3}"/>
+          <path d="M37 40 C35 25, 44 21, 51 21 C60 21, 66 28, 63 42 L62 52 H39Z" fill="${C.hair3}"/>
+          <rect x="45" y="48" width="10" height="16" fill="${C.skinD}"/>
+          <ellipse cx="50" cy="39" rx="11" ry="13" fill="${C.skin}"/>
+          <path d="M39 38 C39 29, 45 26, 51 26 C57 26, 62 30, 61.5 38 C57 33, 47 31, 39 38Z" fill="${C.hair3}"/>
+          <path d="M22 112 L24 82 C25 71, 34 65, 44 63 H56 C66 65, 75 71, 76 82 L78 112Z" fill="#fff"/>
+          <path d="M44 63 L50 78 L56 63Z" fill="${C.blue}"/>
+          <path d="M44 63 L50 78 L42 112 M56 63 L50 78 L58 112" fill="none" stroke="${C.lav2}" stroke-width="1.4"/>
+          <path d="M40 65 C36 80, 42 90, 48 92 M60 65 C64 80, 58 90, 52 92" fill="none" stroke="${C.purpleD}" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="50" cy="94" r="4" fill="${C.purple}"/><circle cx="50" cy="94" r="1.8" fill="#fff"/>
+          <path d="M66 78 c-2 -3 -5 -2 -4.5 1 l3 6 M66 78 c2 -3 5 -2 4.5 1 l-3 6" fill="none" stroke="${C.berry}" stroke-width="1.8" stroke-linecap="round"/>
+        </g>`),
+
+    // cover: a woman with her hand on her heart and a ribbon pin
+    hero: svg('0 0 120 150', `
+        <g fill="#fff" opacity="0.5"><circle cx="16" cy="30" r="1.6"/><circle cx="104" cy="22" r="2"/><circle cx="26" cy="70" r="1.2"/>
+          <path d="M98 56 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M14 46 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z"/></g>
+        <path d="M38 44 C33 20, 50 6, 65 8 C83 10, 92 26, 88 46 C90 72, 94 96, 86 110 H38 C30 92, 34 66, 38 44Z" fill="${C.hair3}"/>
+        <rect x="55" y="62" width="14" height="28" fill="${C.skinD}"/>
+        <ellipse cx="62" cy="47" rx="15" ry="18" fill="${C.skin}"/>
+        <ellipse cx="54" cy="55" rx="3" ry="2" fill="#f2a9a0" opacity="0.6"/><ellipse cx="70" cy="55" rx="3" ry="2" fill="#f2a9a0" opacity="0.6"/>
+        <path d="M54 48 q2.5 2 5 0 M65 48 q2.5 2 5 0" fill="none" stroke="${C.hair3}" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M58.5 57 q3.5 2.6 7 0" fill="none" stroke="#c9705f" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M46 46 C44 28, 56 22, 64 23 C76 24, 80 34, 78 46 C74 36, 66 31, 58 33 C52 35, 48 40, 46 46Z" fill="${C.hair3}"/>
+        <path d="M18 150 L22 114 C25 98, 40 88, 54 86 H70 C84 88, 99 98, 102 114 L106 150Z" fill="#f4ecff"/>
+        <path d="M54 86 C56 94, 68 94, 70 86Z" fill="${C.skinD}"/>
+        <path d="M84 100 c-3 -4.5 -7.5 -3 -6.5 1.5 l4.5 9 M84 100 c3 -4.5 7.5 -3 6.5 1.5 l-4.5 9" fill="none" stroke="${C.berry}" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M24 150 C30 130, 44 118, 60 114" fill="none" stroke="${C.lav2}" stroke-width="13" stroke-linecap="round"/>
+        <path d="M55 116 C55 109, 60 106, 66 106.5 C71 107, 72 111, 70 115 C68 119, 59 121, 55 116Z" fill="${C.skin}"/>
+        <path d="M61 108 C64 107.5, 67 108.5, 68 110" fill="none" stroke="${C.skinD}" stroke-width="1.1" stroke-linecap="round"/>`),
+};
+const svgURI = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace(/\s+/g, ' '));
+const PX_PER_UNIT = 4;   // 64-unit icons become 256px bitmaps: sharp at their largest size on a 2x screen
+function rasterize(name) {
+    const src = svgURI(ILLO[name]);
+    const [, , w, h] = ILLO[name].match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+    return new Promise(resolve => {
+        const image = new Image();
+        image.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = w * PX_PER_UNIT;
+            canvas.height = h * PX_PER_UNIT;
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src), 'image/png');
+        };
+        image.onerror = () => resolve(src);
+        image.src = src;
+    });
+}
+const illustrated = Promise.all(Object.keys(ILLO).map(async name => [name, await rasterize(name)])).then(urls => {
+    const url = Object.fromEntries(urls);
+    document.querySelectorAll('#src img[data-illo]').forEach(img => {
+        img.src = url[img.dataset.illo];
+        img.draggable = false;
+    });
+    // decode now, not on the first frame of a turn
+    return Promise.all([...document.querySelectorAll('#src img[data-illo]')].map(img => img.decode().catch(() => {})));
+});
 
 const pages = [...document.querySelectorAll('#src > section')];
 const book = document.getElementById('book');
@@ -305,11 +518,11 @@ const L = [-0.34, 0.94], H = (() => { const h = [L[0], L[1] + 1], m = Math.hypot
 let narrow = null, leaves = [], flipped = 0, pageAt = 0, busy = false, pw = 320;
 let base, cast;
 
-function makePage(section, side, number) {
+function makePage(section, side, number, whole) {
     const el = document.createElement('div');
     el.className = 'page ' + side + ' ' + section.className;
     el.innerHTML = section.innerHTML;
-    if (ART[section.dataset.art]) el.insertAdjacentHTML('afterbegin', ART[section.dataset.art]);
+    if (whole && ART[section.dataset.art]) el.insertAdjacentHTML('afterbegin', ART[section.dataset.art]);
     if (number && !section.classList.contains('cover')) el.insertAdjacentHTML('beforeend', '<span class="folio">' + number + '</span>');
     return el;
 }
@@ -319,7 +532,7 @@ function makePage(section, side, number) {
 function makeLeaf(frontSec, backSec, frontNo, backNo) {
     const leaf = document.createElement('div');
     leaf.className = 'leaf';
-    leaf.t = 0; leaf.strips = []; leaf.shades = []; leaf.fronts = []; leaf.backs = [];
+    leaf.t = 0; leaf.strips = []; leaf.shades = [];
     let parent = leaf;
     for (let i = 0; i < N; i++) {
         const strip = document.createElement('div');
@@ -327,13 +540,12 @@ function makeLeaf(frontSec, backSec, frontNo, backNo) {
         for (const side of ['front', 'back']) {
             const slice = document.createElement('div');
             slice.className = 'slice ' + (side === 'front' ? 'sf' : 'sb');
-            const page = makePage(side === 'front' ? frontSec : backSec, side, side === 'front' ? frontNo : backNo);
+            const page = makePage(side === 'front' ? frontSec : backSec, side, side === 'front' ? frontNo : backNo, false);
             page.style.left = side === 'front' ? `calc(var(--sw) * ${-i})` : `calc(var(--sw) * ${i + 1} - var(--pw))`;
             const shade = document.createElement('div');
             shade.className = 'shade';
             slice.append(page, shade);
             strip.appendChild(slice);
-            (side === 'front' ? leaf.fronts : leaf.backs).push(page);
             leaf.shades.push(shade);
         }
         parent.appendChild(strip);
@@ -341,13 +553,13 @@ function makeLeaf(frontSec, backSec, frontNo, backNo) {
         parent = strip;
     }
     // whole copies of both pages, shown while the leaf lies flat (no strip seams, crisp text)
-    const flatFront = makePage(frontSec, 'front', frontNo);
-    const flatBack = makePage(backSec, 'back', backNo);
+    const flatFront = makePage(frontSec, 'front', frontNo, true);
+    const flatBack = makePage(backSec, 'back', backNo, true);
     flatFront.classList.add('flat', 'flat-front');
     flatBack.classList.add('flat', 'flat-back');
     leaf.append(flatFront, flatBack);
-    leaf.fronts.push(flatFront);
-    leaf.backs.push(flatBack);
+    leaf.flatFront = flatFront;
+    leaf.flatBack = flatBack;
     return leaf;
 }
 
@@ -390,29 +602,31 @@ function render(leaf, t, dir) {
     const starts = angles.map((a, i) => i ? ends[i - 1] : light(a));
     angles.forEach((a, i) => {
         const f = leaf.shades[i * 2], b = leaf.shades[i * 2 + 1];
-        if (fade < 0.001) { f.style.background = b.style.background = ''; return; }
-        const [d0, s0] = starts[i], [d1, s1] = tone[i], [d2, s2] = ends[i];
-        const g = (x, y, z, rgb) => `linear-gradient(90deg, rgba(${rgb},${x}), rgba(${rgb},${y}) 50%, rgba(${rgb},${z}))`;
-        f.style.background = g(s0, s1, s2, '255,255,255') + ',' + g(d0, d1, d2, '24,18,20');
-        b.style.background = g(s2, s1, s0, '255,255,255') + ',' + g(d2, d1, d0, '24,18,20');
+        let fb = '', bb = '';
+        if (fade >= 0.001) {
+            const [d0, s0] = starts[i], [d1, s1] = tone[i], [d2, s2] = ends[i];
+            const g = (x, y, z, rgb) => `linear-gradient(90deg, rgba(${rgb},${x}), rgba(${rgb},${y}) 50%, rgba(${rgb},${z}))`;
+            fb = g(s0, s1, s2, '255,255,255') + ',' + g(d0, d1, d2, '26,16,36');
+            bb = g(s2, s1, s0, '255,255,255') + ',' + g(d2, d1, d0, '26,16,36');
+        }
+        if (f.bg !== fb) { f.style.background = f.bg = fb; }
+        if (b.bg !== bb) { b.style.background = b.bg = bb; }
     });
     // the shadow the turning page throws on the page beneath it
     if (lift > 0.01 && !narrow) {
         const sw = pw / N;
         const edge = angles.reduce((x, a) => x + sw * Math.cos(a * Math.PI / 180), 0);
+        const right = edge >= 0;
+        const w = Math.max(0, Math.min(90, right ? pw - edge : pw + edge));
+        const x = right ? pw + edge : pw + edge - w;
         cast.style.opacity = (lift * 0.9).toFixed(3);
-        if (edge >= 0) {
-            cast.style.left = (pw + edge) + 'px';
-            cast.style.width = Math.max(0, Math.min(90, pw - edge)) + 'px';
-            cast.style.background = 'linear-gradient(90deg, rgba(26,14,38,0.32), transparent)';
-        } else {
-            const w = Math.max(0, Math.min(90, pw + edge));
-            cast.style.left = (pw + edge - w) + 'px';
-            cast.style.width = w + 'px';
-            cast.style.background = 'linear-gradient(270deg, rgba(26,14,38,0.32), transparent)';
+        cast.style.transform = `translateX(${x.toFixed(1)}px) scaleX(${(w / 90).toFixed(3)})`;
+        if (cast.right !== right) {
+            cast.right = right;
+            cast.style.background = `linear-gradient(${right ? 90 : 270}deg, rgba(26,14,38,0.32), transparent)`;
         }
-    } else {
-        cast.style.opacity = 0;
+    } else if (cast.style.opacity !== '0') {
+        cast.style.opacity = '0';
     }
 }
 
@@ -488,11 +702,11 @@ function place() {
     nextBtn.disabled = flipped >= lastIndex();
     [...dotsEl.children].forEach((d, i) => d.classList.toggle('on', i === flipped));
     pageAt = narrow ? flipped : flipped * 2;
-    // pages now in view draw their art in
-    const shown = narrow ? [leaves[flipped] && leaves[flipped].fronts]
-        : [leaves[flipped - 1] && leaves[flipped - 1].backs, leaves[flipped] && leaves[flipped].fronts];
-    const live = new Set(shown.filter(Boolean).flat());
-    book.querySelectorAll('.page').forEach(p => p.classList.toggle('live', live.has(p)));
+    // pages now in view draw their line art in (only the whole-page copies carry it)
+    // (a page still being turned waits until it lands)
+    const shown = (narrow ? [[leaves[flipped], 'flatFront']] : [[leaves[flipped - 1], 'flatBack'], [leaves[flipped], 'flatFront']])
+        .filter(([l]) => l && !l.moving).map(([l, k]) => l[k]);
+    leaves.forEach(l => [l.flatFront, l.flatBack].forEach(p => p.classList.toggle('live', shown.includes(p))));
 }
 
 // turn `leaf` until it lies flat at `to` (0 right, 1 left)
@@ -542,7 +756,13 @@ book.addEventListener('pointerdown', e => {
     book.setPointerCapture(e.pointerId);
 });
 
+let moveEvent = null, moveFrame = 0;
 book.addEventListener('pointermove', e => {
+    moveEvent = e;
+    if (!moveFrame) moveFrame = requestAnimationFrame(() => { moveFrame = 0; onMove(moveEvent); });
+});
+
+function onMove(e) {
     if (!press) { peek(e); return; }
     const dx = e.clientX - press.x;
     if (!press.dragging && Math.abs(dx) > 8 && press.leaf && !press.leaf.moving) {
@@ -556,9 +776,10 @@ book.addEventListener('pointermove', e => {
         const t = press.dir > 0 ? Math.min(1, Math.max(0, -dx / span)) : 1 - Math.min(1, Math.max(0, dx / span));
         render(press.leaf, t, press.dir);
     }
-});
+}
 
-book.addEventListener('pointerup', () => {
+book.addEventListener('pointerup', e => {
+    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; onMove(e); }
     if (!press) return;
     const p = press;
     press = null;
@@ -585,16 +806,18 @@ function peek(e) {
 function unpeek() { if (peekLeaf && !peekLeaf.moving) render(peekLeaf, 0, 1); peekLeaf = null; }
 book.addEventListener('pointerleave', unpeek);
 
-addEventListener('resize', build);
-build();
+illustrated.then(() => {
+    addEventListener('resize', build);
+    build();
+    // lift the cover a little once, so it's clear the booklet opens
+    setTimeout(() => {
+        const cover = leaves[0];
+        if (flipped || cover.moving) return;
+        cover.moving = true;
+        animate(cover, 0.1, 1, () => animate(cover, 0, 1, () => { cover.moving = false; place(); }));
+    }, 700);
+});
 
-// lift the cover a little once, so it's clear the booklet opens
-setTimeout(() => {
-    const cover = leaves[0];
-    if (flipped || cover.moving) return;
-    cover.moving = true;
-    animate(cover, 0.1, 1, () => animate(cover, 0, 1, () => { cover.moving = false; place(); }));
-}, 700);
 </script>
 </body>
 </html>
