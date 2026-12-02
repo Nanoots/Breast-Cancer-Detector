@@ -42,17 +42,18 @@ STYLE = """
 
 :root {
     /* soft lavender palette: one violet accent for the interface, berry for malignant, slate blue for benign */
-    --bg: #faf8fd; --card: #ffffff; --ink: #261d33; --ink-2: #544a63; --muted: #8d859b;
-    --line: #e9e3f0; --field: #f4f0f9;
+    --bg: #ece4f6; --card: #ffffff; --ink: #261d33; --ink-2: #544a63; --muted: #8d859b;
+    --line: #e3d9ef; --field: #f4f0f9;
     --accent: #6c3fa3; --accent-dark: #57318a; --accent-soft: #f1eaf9;
     --red: #ad2f63; --red-soft: #f9e9f0; --blue: #3e6487; --blue-soft: #ebf1f7;
     --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
 }
 .stApp {
     background:
-        radial-gradient(60rem 30rem at 100% -10%, rgba(108, 63, 163, 0.07), transparent 70%),
-        radial-gradient(50rem 26rem at -10% 110%, rgba(173, 47, 99, 0.05), transparent 70%),
+        radial-gradient(60rem 34rem at 100% -10%, rgba(108, 63, 163, 0.18), transparent 70%),
+        radial-gradient(50rem 30rem at -10% 110%, rgba(173, 47, 99, 0.10), transparent 70%),
         var(--bg);
+    background-attachment: fixed;
 }
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp button p { font-family: var(--sans); color: var(--ink); }
 header[data-testid="stHeader"] { display: none; }
@@ -79,6 +80,7 @@ header[data-testid="stHeader"] { display: none; }
 /* form card */
 .st-key-sheet {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem 1.2rem;
+    box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
 }
 .section-label { font-size: 0.8rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
 .section-label span { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
@@ -135,6 +137,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 /* result */
 .result {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.4rem 1rem;
+    box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
     --tone: var(--ink); --tone-soft: var(--field); margin-bottom: 0.3rem;
 }
 .result.benign { --tone: var(--blue); --tone-soft: var(--blue-soft); }
