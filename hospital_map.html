@@ -5,58 +5,127 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400;1,8..60,600&display=swap');
   :root {
     --accent: #7b3fb5; --accent-soft: #f3ecfb; --ink: #261d33; --ink-2: #4a3f5a; --muted: #857a94;
-    --line: #e7def1; --breast: #8e2c8a; --imaging: #b48be0; --general: #9a93a6;
+    --line: #ebe1f4; --breast: #c2367f; --imaging: #8a5cd0; --general: #a59cb3;
+    --serif: "Source Serif 4", Georgia, serif;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .2 0 0 0 0 .55 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: transparent; }
   .card {
-    height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden;
-    box-shadow: 0 18px 50px rgba(26, 14, 38, 0.35);
+    height: 100%; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
+    background: var(--grain), #fffbfe; box-shadow: 0 18px 50px rgba(26, 14, 38, 0.35);
   }
-  header { padding: 16px 56px 12px 20px;border-bottom: 1px solid var(--line); }
-  h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-  .sub { margin: 2px 0 10px; font-size: 0.78rem; color: var(--muted); }
-  .bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ---------- header with its little illustration ---------- */
+  header {
+    position: relative; padding: 16px 56px 14px 22px; overflow: hidden;
+    background: var(--grain), linear-gradient(120deg, #f4ebfc 0%, #fbeaf3 55%, #fdf3ec 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  header .art { position: absolute; right: 52px; top: 0; width: 230px; height: 78px; pointer-events: none; }
+  .eyebrow { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--breast); font-weight: 600; }
+  h1 { margin: 2px 0 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.15; position: relative; }
+  h1 em { font-weight: 400; color: var(--accent); }
+  .sub { margin: 3px 0 12px; font-size: 0.76rem; color: var(--muted); position: relative; max-width: 58%; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
   .bar input {
-    flex: 1 1 220px; min-width: 0; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line);
-    background: #faf7fd; font: inherit; font-size: 0.85rem; color: var(--ink); outline: none;
+    flex: 1 1 220px; min-width: 0; padding: 9px 14px; border-radius: 99px; border: 1px solid #e4d6f2;
+    background: rgba(255, 255, 255, 0.8); font: inherit; font-size: 0.84rem; color: var(--ink); outline: none;
   }
-  .bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
+  .bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123, 63, 181, 0.15); background: #fff; }
   .bar select, .bar button {
-    padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff;
-    font: inherit; font-size: 0.82rem; color: var(--ink-2); cursor: pointer;
+    padding: 8px 14px; border-radius: 99px; border: 1px solid #e4d6f2; background: rgba(255, 255, 255, 0.85);
+    font: inherit; font-size: 0.8rem; color: var(--ink-2); cursor: pointer; transition: transform .15s ease, filter .15s ease;
   }
-  .bar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
-  .bar button:hover { filter: brightness(0.96); }
+  .bar button.primary { background: linear-gradient(135deg, #8a46c4, #c2367f); border: none; color: #fff; font-weight: 500; padding: 8px 18px; }
+  .bar button:hover { transform: translateY(-1px); filter: brightness(1.04); }
+
+  /* ---------- body ---------- */
   main { flex: 1; display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
   aside { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; }
-  .status { padding: 10px 16px; font-size: 0.78rem; color: var(--muted); border-bottom: 1px solid var(--line); }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 16px; font-size: 0.72rem; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .status { padding: 11px 16px 9px; font-size: 0.76rem; color: var(--ink-2); line-height: 1.45; }
+  .status b { font-family: var(--serif); font-size: 1.05rem; color: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 16px 10px; font-size: 0.7rem; color: var(--muted); border-bottom: 1px solid var(--line); }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
-  ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
-  li { padding: 10px 16px; border-bottom: 1px solid #f3eef8; cursor: pointer; display: flex; gap: 10px; }
-  li:hover { background: var(--accent-soft); }
-  li .dot { margin-top: 4px; }
-  li .name { font-size: 0.84rem; font-weight: 500; line-height: 1.3; }
-  li .meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-  #map { min-height: 0; }
-  footer { padding: 8px 20px; font-size: 0.7rem; color: var(--muted); border-top: 1px solid var(--line); }
-  .leaflet-popup-content { font-family: Inter, system-ui, sans-serif; font-size: 0.8rem; line-height: 1.45; }
-  .leaflet-popup-content b { font-size: 0.86rem; }
-  .leaflet-popup-content a { color: var(--accent); }
-  .tag { display: inline-block; margin: 3px 0 4px; padding: 1px 8px; border-radius: 99px; font-size: 0.7rem; color: #fff; }
-  @media (max-width: 640px) { main { grid-template-columns: 1fr; grid-template-rows: 200px 1fr; } aside { border-right: none; } }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
+  li {
+    padding: 10px 12px; margin-bottom: 6px; border-radius: 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+    background: #fff; border: 1px solid #f1e9f7; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    animation: rise .35s ease both;
+  }
+  li:hover { transform: translateX(3px); border-color: #e2d2f1; box-shadow: 0 6px 16px rgba(123, 63, 181, 0.1); }
+  li .badge { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+  li .name { font-size: 0.82rem; font-weight: 500; line-height: 1.3; }
+  li .meta { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  li .km { margin-left: auto; font-size: 0.68rem; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+  .loading { display: grid; place-items: center; padding: 40px 10px; text-align: center; color: var(--muted); font-size: 0.78rem; }
+  .loading path { stroke-dasharray: 60; animation: draw 1.6s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 60; } 60%, 100% { stroke-dashoffset: 0; } }
+
+  /* ---------- the map, tinted lavender like an old hand-coloured print ---------- */
+  .mapwrap { position: relative; min-height: 0; }
+  #map { position: absolute; inset: 0; background: #f3eef8; }
+  #map .leaflet-tile-pane { filter: grayscale(1) sepia(0.45) hue-rotate(230deg) saturate(1.5) brightness(1.06) contrast(0.9); }
+  .mapwrap::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 450;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(110, 60, 150, 0.16) 100%), var(--grain);
+  }
+  .cartouche {
+    position: absolute; top: 12px; right: 12px; z-index: 460; pointer-events: none; text-align: center;
+    padding: 6px 14px 7px; background: rgba(255, 251, 254, 0.88); border: 1px solid #e2d2f1; border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(80, 40, 110, 0.12);
+  }
+  .cartouche .t { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--ink); }
+  .cartouche .s { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .compass { position: absolute; left: 12px; bottom: 26px; z-index: 460; width: 62px; height: 62px; pointer-events: none; opacity: 0.8; }
+
+  .pin > div { transform-origin: 50% 100%; animation: drop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .pin svg { filter: drop-shadow(0 3px 4px rgba(60, 20, 80, 0.35)); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-18px) scale(0.6); } }
+  .me { width: 18px; height: 18px; border-radius: 50%; background: #2f6fe4; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(47, 111, 228, .5); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 16px rgba(47, 111, 228, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 228, 0); } }
+
+  .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; }
+  .leaflet-popup-content { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.78rem; line-height: 1.5; min-width: 210px; }
+  .pop-head { padding: 10px 14px 8px; color: #fff; }
+  .pop-head b { display: block; font-family: var(--serif); font-size: 0.98rem; font-weight: 600; line-height: 1.25; }
+  .pop-head span { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+  .pop-body { padding: 8px 14px 12px; color: var(--ink-2); }
+  .pop-body a { color: var(--accent); font-weight: 500; text-decoration: none; }
+  .pop-go { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 99px; background: var(--accent-soft); }
+
+  footer { padding: 7px 20px; font-size: 0.68rem; color: var(--muted); border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 640px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; } aside { border-right: none; }
+    header .art { display: none; } .sub { max-width: none; }
+  }
 </style>
 </head>
 <body>
 <div class="card">
   <header>
-    <h1>Breast care &amp; mammogram centres near you</h1>
-    <div class="sub">Hospitals and clinics from OpenStreetMap, with oncology, breast and imaging services highlighted.</div>
+    <!-- decorative: rolling hills, a dotted route and an awareness-ribbon pin -->
+    <svg class="art" viewBox="0 0 230 78" aria-hidden="true">
+      <path d="M0 78 C40 52 70 60 105 48 S170 30 230 44 V78Z" fill="#e9dcf6" opacity=".7"/>
+      <path d="M0 78 C50 64 90 70 130 60 S200 52 230 62 V78Z" fill="#f6d5e6" opacity=".8"/>
+      <path d="M30 66 C60 40 95 62 120 38 S170 18 186 26" fill="none" stroke="#b48be0" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <circle cx="30" cy="66" r="3.5" fill="#8a5cd0"/>
+      <g transform="translate(186 6)">
+        <path d="M14 40C14 40 1 25 1 14a13 13 0 0 1 26 0c0 11-13 26-13 26z" fill="#c2367f"/>
+        <path d="M10 22 L16.2 12.8 A3.3 3.6 0 1 0 11.8 12.8 L18 22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g fill="#c9b3e6"><circle cx="150" cy="14" r="1.6"/><circle cx="96" cy="20" r="1.2"/><circle cx="212" cy="58" r="1.4"/></g>
+      <path d="M68 16 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2b6d2"/>
+    </svg>
+    <div class="eyebrow">SOCCSKSARGEN · Region 12</div>
+    <h1>Find breast care <em>near you</em></h1>
+    <div class="sub">Hospitals and clinics with cancer, breast and imaging (mammogram) services, mapped from OpenStreetMap.</div>
     <form class="bar" id="search">
       <input id="q" placeholder="Search a town, e.g. Koronadal, General Santos, Kidapawan" autocomplete="off">
       <select id="radius" title="Search radius">
@@ -66,7 +135,7 @@
         <option value="100000" selected>Whole region</option>
       </select>
       <button type="submit" class="primary">Search</button>
-      <button type="button" id="locate">Use my location</button>
+      <button type="button" id="locate">&#9678; Use my location</button>
     </form>
   </header>
   <main>
@@ -79,34 +148,84 @@
       </div>
       <ul id="list"></ul>
     </aside>
-    <div id="map"></div>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="cartouche"><div class="t">Mindanao</div><div class="s">South Cotabato · Sarangani · Sultan Kudarat · Cotabato</div></div>
+      <!-- decorative compass rose -->
+      <svg class="compass" viewBox="0 0 62 62" aria-hidden="true">
+        <circle cx="31" cy="31" r="22" fill="rgba(255,251,254,.75)" stroke="#c9b3e6"/>
+        <circle cx="31" cy="31" r="17" fill="none" stroke="#e2d2f1" stroke-dasharray="1.5 3"/>
+        <path d="M31 9 L35 31 L31 53 L27 31Z" fill="#e9dcf6" stroke="#b48be0" stroke-width=".8"/>
+        <path d="M31 9 L35 31 L27 31Z" fill="#c2367f"/>
+        <path d="M9 31 L31 27 L53 31 L31 35Z" fill="#f4ebfc" stroke="#c9b3e6" stroke-width=".8"/>
+        <text x="31" y="7" text-anchor="middle" font-family="Source Serif 4, serif" font-size="7" font-style="italic" fill="#7b3fb5">N</text>
+      </svg>
+    </div>
   </main>
-  <footer>Listings come from community-edited map data and may be incomplete. Call ahead to confirm a facility offers mammography or a breast specialist.</footer>
+  <footer>
+    <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 13 L8.2 3.8 A3.3 3.6 0 1 0 3.8 3.8 L10 13" fill="none" stroke="#c2367f" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Map data is community-edited and may be incomplete. Call ahead to confirm a facility offers mammography or a breast specialist.
+  </footer>
 </div>
 
 <script>
-// Where the map opens before the user searches or shares their location.
 // Region 12 (SOCCSKSARGEN): centred on Koronadal, the regional centre; 100 km reaches
 // General Santos, Kidapawan, Tacurong/Isulan and most of Sarangani.
 const DEFAULT = { lat: 6.5008, lon: 124.8469, label: "Region 12" };
 
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Free services, no API key: OpenStreetMap tiles (Esri as a fallback), Overpass for facilities,
+// Nominatim for place search.
+const OVERPASS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+];
 const TIERS = {
-  breast:  { rank: 0, color: "#8e2c8a", label: "Cancer / breast care" },
-  imaging: { rank: 1, color: "#b48be0", label: "Imaging / radiology" },
-  general: { rank: 2, color: "#9a93a6", label: "General hospital" },
+  breast:  { rank: 0, color: "#c2367f", label: "Cancer / breast care" },
+  imaging: { rank: 1, color: "#8a5cd0", label: "Imaging / radiology" },
+  general: { rank: 2, color: "#a59cb3", label: "General hospital" },
+};
+// white glyphs drawn inside each pin, centred on 0,0
+const GLYPHS = {
+  breast:  '<path d="M-3.4 6 L1.9 -1.6 A2.6 3 0 1 0 -1.9 -1.6 L3.4 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  imaging: '<circle r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle r="1.6" fill="#fff"/>',
+  general: '<path d="M-1.4 -4.5h2.8v3.1h3.1v2.8h-3.1v3.1h-2.8v-3.1h-3.1v-2.8h3.1z" fill="#fff"/>',
 };
 
-const map = L.map("map").setView([DEFAULT.lat, DEFAULT.lon], 9);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  maxZoom: 19, subdomains: "abcd",
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; CARTO',
+const map = L.map("map", { zoomControl: false }).setView([DEFAULT.lat, DEFAULT.lon], 9);
+L.control.zoom({ position: "bottomright" }).addTo(map);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
+let tileErrors = 0;
+osm.on("tileerror", () => {
+  if (++tileErrors !== 4) return;   // OSM tiles blocked or down: switch to Esri's free basemap
+  map.removeLayer(osm);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, attribution: "Tiles &copy; Esri",
+  }).addTo(map);
+});
+const regionLayer = L.layerGroup().addTo(map);
 const layer = L.layerGroup().addTo(map);
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const setStatus = (text) => { $("status").textContent = text; };
+const setStatus = (html) => { $("status").innerHTML = html; };
+
+function pinSvg(tier, size) {
+  const c = TIERS[tier].color, h = size * 4 / 3;
+  return `<svg width="${size}" height="${h}" viewBox="0 0 30 40"><path d="M15 39C15 39 2 24.5 2 14a13 13 0 0 1 26 0c0 10.5-13 25-13 25z" fill="${c}" stroke="#fff" stroke-width="2"/><g transform="translate(15 14)">${GLYPHS[tier]}</g></svg>`;
+}
+function pinIcon(tier, delay) {
+  const size = tier === "general" ? 22 : 30, h = size * 4 / 3;
+  return L.divIcon({
+    className: "pin", iconSize: [size, h], iconAnchor: [size / 2, h - 1], popupAnchor: [0, -h + 6],
+    html: `<div style="animation-delay:${delay}ms">${pinSvg(tier, size)}</div>`,
+  });
+}
+function badge(tier) {
+  return `<span class="badge" style="background:${TIERS[tier].color}"><svg width="16" height="16" viewBox="-8 -8 16 16">${GLYPHS[tier]}</svg></span>`;
+}
 
 function km(a, b) {
   const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
@@ -121,15 +240,42 @@ function classify(tags) {
   return "general";
 }
 
+async function fetchWithTimeout(url, options, ms) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { ...options, signal: ctl.signal }); } finally { clearTimeout(timer); }
+}
+
 async function overpass(query) {
   for (const url of OVERPASS) {
     try {
-      const res = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(query) });
+      const res = await fetchWithTimeout(url, {
+        method: "POST", body: "data=" + encodeURIComponent(query),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      }, 30000);
       if (res.ok) return await res.json();
-    } catch (e) { /* try the next server */ }
+    } catch (e) { /* slow or down: try the next server */ }
   }
   throw new Error("map data servers unavailable");
 }
+
+function showLoading(text) {
+  setStatus(text);
+  $("list").innerHTML = `<li class="loading" style="cursor:default;border:none;background:none;animation:none">
+    <svg width="40" height="48" viewBox="0 0 40 48"><path d="M8 44 L24 18 A8 9 0 1 0 16 18 L32 44" fill="none" stroke="#c2367f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="margin-top:10px">Reading the map…</div></li>`;
+}
+
+// faint outline of Region 12, drawn once as a backdrop
+fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&polygon_threshold=0.005&limit=1&countrycodes=ph&q=Soccsksargen")
+  .then((r) => r.json())
+  .then(([hit]) => {
+    if (!hit?.geojson || !/Polygon/.test(hit.geojson.type)) return;
+    L.geoJSON(hit.geojson, {
+      interactive: false,
+      style: { color: "#8a46c4", weight: 2, dashArray: "6 6", fillColor: "#c2367f", fillOpacity: 0.04 },
+    }).addTo(regionLayer);
+  })
+  .catch(() => {});
 
 let lastSearch = null, searchId = 0;
 
@@ -137,14 +283,15 @@ async function findNear(centre, label) {
   lastSearch = [centre, label];
   const id = ++searchId;
   const r = +$("radius").value, at = `(around:${r},${centre.lat},${centre.lon})`;
-  setStatus(`Searching within ${r / 1000} km of ${label}… (larger areas take a few seconds)`);
+  showLoading(`Searching within ${r / 1000} km of ${esc(label)}…`);
   layer.clearLayers();
-  $("list").innerHTML = "";
   map.setView([centre.lat, centre.lon], r > 50000 ? 9 : r > 25000 ? 10 : r > 10000 ? 11 : 12);
-  L.circleMarker([centre.lat, centre.lon], { radius: 7, color: "#fff", weight: 3, fillColor: "#2f6fe4", fillOpacity: 1 })
-    .bindTooltip(esc(label)).addTo(layer);
+  L.marker([centre.lat, centre.lon], {
+    icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+    interactive: false,
+  }).addTo(layer);
 
-  const query = `[out:json][timeout:25];(
+  const query = `[out:json][timeout:30];(
     nwr["amenity"="hospital"]${at};
     nwr["healthcare"="hospital"]${at};
     nwr["healthcare:speciality"~"oncology|radiology|mammo|breast",i]${at};
@@ -153,7 +300,10 @@ async function findNear(centre, label) {
 
   let data;
   try { data = await overpass(query); }
-  catch (e) { if (id === searchId) setStatus("Couldn't reach the map data service. Check your connection and try again."); return; }
+  catch (e) {
+    if (id === searchId) { setStatus("Couldn't reach the map data service. Check your connection and try again."); $("list").innerHTML = ""; }
+    return;
+  }
   if (id !== searchId) return;   // a newer search has started
 
   const seen = new Set();
@@ -166,53 +316,56 @@ async function findNear(centre, label) {
     return { tags, lat, lon, tier: classify(tags), dist: km(centre, { lat, lon }) };
   }).filter(Boolean).sort((a, b) => TIERS[a.tier].rank - TIERS[b.tier].rank || a.dist - b.dist);
 
-  if (!places.length) { setStatus(`No hospitals found within ${r / 1000} km of ${label}. Try a wider radius.`); return; }
+  $("list").innerHTML = "";
+  if (!places.length) { setStatus(`No hospitals found within ${r / 1000} km of ${esc(label)}. Try a wider radius.`); return; }
   const special = places.filter((p) => p.tier !== "general").length;
-  setStatus(`${places.length} facilities near ${label}, ${special} with cancer, breast or imaging services listed.`);
+  setStatus(`<b>${places.length}</b> facilities near ${esc(label)} &middot; <b>${special}</b> with cancer, breast or imaging services`);
 
   const bounds = [[centre.lat, centre.lon]];
-  for (const p of places) {
+  places.forEach((p, i) => {
     const t = p.tags, tier = TIERS[p.tier];
     const addr = [t["addr:housenumber"], t["addr:street"], t["addr:city"] || t["addr:municipality"]].filter(Boolean).join(" ");
     const phone = t.phone || t["contact:phone"], web = t.website || t["contact:website"];
-    const popup = `<b>${esc(t.name)}</b><br><span class="tag" style="background:${tier.color}">${tier.label}</span>`
+    const popup = `<div class="pop-head" style="background:linear-gradient(135deg, ${tier.color}, #7b3fb5)"><span>${tier.label}</span><b>${esc(t.name)}</b></div>`
+      + `<div class="pop-body">${p.dist.toFixed(1)} km away`
       + (addr ? `<br>${esc(addr)}` : "")
       + (phone ? `<br>&#9742; <a href="tel:${esc(phone.split(/[;,]/)[0])}">${esc(phone)}</a>` : "")
-      + (web ? `<br><a href="${esc(/^https?:/.test(web) ? web : "https://" + web)}" target="_blank" rel="noopener">Website</a> · ` : "<br>")
-      + `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">Directions</a>`;
-    const marker = L.circleMarker([p.lat, p.lon], {
-      radius: p.tier === "general" ? 6 : 8, color: "#fff", weight: 2, fillColor: tier.color, fillOpacity: 0.95,
+      + (web ? `<br><a href="${esc(/^https?:/.test(web) ? web : "https://" + web)}" target="_blank" rel="noopener">Website</a>` : "")
+      + `<br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">Directions &rarr;</a></div>`;
+    const marker = L.marker([p.lat, p.lon], {
+      icon: pinIcon(p.tier, Math.min(i, 30) * 35), zIndexOffset: (2 - tier.rank) * 1000,
     }).bindPopup(popup).addTo(layer);
     bounds.push([p.lat, p.lon]);
 
     const li = document.createElement("li");
-    li.innerHTML = `<i class="dot" style="background:${tier.color}"></i><div><div class="name">${esc(t.name)}</div>`
-      + `<div class="meta">${p.dist.toFixed(1)} km · ${tier.label}</div></div>`;
-    li.onclick = () => { map.flyTo([p.lat, p.lon], 15, { duration: 0.6 }); marker.openPopup(); };
+    li.style.animationDelay = Math.min(i, 20) * 30 + "ms";
+    li.innerHTML = `${badge(p.tier)}<div><div class="name">${esc(t.name)}</div><div class="meta">${tier.label}</div></div>`
+      + `<span class="km">${p.dist.toFixed(1)} km</span>`;
+    li.onclick = () => { map.flyTo([p.lat, p.lon], 15, { duration: 0.7 }); marker.openPopup(); };
     $("list").appendChild(li);
-  }
-  map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 });
+  });
+  map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
 }
 
 $("search").onsubmit = async (e) => {
   e.preventDefault();
   const q = $("q").value.trim();
   if (!q) return;
-  setStatus(`Looking up “${q}”…`);
+  showLoading(`Looking up “${esc(q)}”…`);
   try {
-    const res = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=" + encodeURIComponent(q));
+    const res = await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=" + encodeURIComponent(q), {}, 15000);
     const [hit] = await res.json();
-    if (!hit) { setStatus(`Couldn't find “${q}”. Try a nearby city name.`); return; }
+    if (!hit) { setStatus(`Couldn't find “${esc(q)}”. Try a nearby town name.`); $("list").innerHTML = ""; return; }
     findNear({ lat: +hit.lat, lon: +hit.lon }, hit.display_name.split(",")[0]);
-  } catch (err) { setStatus("Place search is unavailable right now. Try again shortly."); }
+  } catch (err) { setStatus("Place search is unavailable right now. Try again shortly."); $("list").innerHTML = ""; }
 };
 
 $("locate").onclick = () => {
   if (!navigator.geolocation) { setStatus("Your browser can't share its location; search for a place instead."); return; }
-  setStatus("Finding your location…");
+  showLoading("Finding your location…");
   navigator.geolocation.getCurrentPosition(
     (pos) => findNear({ lat: pos.coords.latitude, lon: pos.coords.longitude }, "your location"),
-    () => setStatus("Location access was blocked; search for a place instead."),
+    () => { setStatus("Location access was blocked; search for a place instead."); $("list").innerHTML = ""; },
     { enableHighAccuracy: false, timeout: 10000 },
   );
 };
