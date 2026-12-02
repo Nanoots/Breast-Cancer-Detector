@@ -17,6 +17,7 @@ from matplotlib.figure import Figure
 
 from ai_diagnosis import DISCLAIMER, diagnose
 from brochure import brochure_button
+from hospital_map import map_button
 from model import NeuralNetwork
 import tripo3d
 from viz import (CHART_STYLE, CSV_COLUMN, DatasetStats, SIZE_METRICS,
@@ -592,7 +593,12 @@ if predicted:
         st.session_state["last_inputs"] = [values[key] for key, _ in FIELDS]
 
 with right:
-    brochure_button()
+    with st.container(key="pills"):
+        map_col, guide_col = st.columns(2, vertical_alignment="center")
+        with map_col:
+            map_button()
+        with guide_col:
+            brochure_button()
     inputs = st.session_state.get("last_inputs")
     if inputs is None:
         legend = "".join(f"<li><b>{i}</b>{name}</li>" for i, name in enumerate(ANATOMY_LABELS, start=1))
