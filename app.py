@@ -41,23 +41,40 @@ STYLE = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
 
 :root {
-    /* quiet clinical palette: one anatomical red, one slate blue, everything else neutral */
-    --bg: #fafaf8; --card: #ffffff; --ink: #1f2327; --ink-2: #4b5157; --muted: #8a9096;
-    --line: #e6e4df; --field: #f3f2ef;
-    --red: #a8343f; --red-soft: #f7ecec; --blue: #3f5f7a; --blue-soft: #edf2f6;
+    /* soft lavender palette: one violet accent for the interface, berry for malignant, slate blue for benign */
+    --bg: #faf8fd; --card: #ffffff; --ink: #261d33; --ink-2: #544a63; --muted: #8d859b;
+    --line: #e9e3f0; --field: #f4f0f9;
+    --accent: #6c3fa3; --accent-dark: #57318a; --accent-soft: #f1eaf9;
+    --red: #ad2f63; --red-soft: #f9e9f0; --blue: #3e6487; --blue-soft: #ebf1f7;
     --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
 }
-.stApp { background: var(--bg); }
+.stApp {
+    background:
+        radial-gradient(60rem 30rem at 100% -10%, rgba(108, 63, 163, 0.07), transparent 70%),
+        radial-gradient(50rem 26rem at -10% 110%, rgba(173, 47, 99, 0.05), transparent 70%),
+        var(--bg);
+}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp button p { font-family: var(--sans); color: var(--ink); }
 header[data-testid="stHeader"] { display: none; }
 [data-testid="stMainBlockContainer"] { padding: 2rem 3rem 0.5rem; max-width: 1480px; }
 [data-testid="stVerticalBlock"] { gap: 0.7rem; }
 
 /* header */
-.mast { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
-.mast svg { flex: none; }
-.mast-title { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--ink); }
-.mast-sub { font-size: 0.86rem; color: var(--muted); margin-top: 0.3rem; }
+.mast { margin-bottom: 0.9rem; }
+.mast-title {
+    font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1; letter-spacing: 0.06em;
+    color: var(--ink); white-space: nowrap;
+}
+.mast-title span {
+    background: linear-gradient(120deg, var(--ink) 10%, var(--accent) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* the ribbon logo stands in for the first A: sized to the capitals, sitting on the baseline */
+.mast-title img {
+    height: 0.86em; width: 0.86em; vertical-align: -0.06em; margin: 0 0.06em 0 0.04em; border-radius: 50%;
+    box-shadow: 0 2px 8px -2px rgba(108, 63, 163, 0.55);
+}
+.mast-sub { font-size: 0.86rem; color: var(--muted); margin-top: 0.4rem; }
 
 /* form card */
 .st-key-sheet {
@@ -76,37 +93,40 @@ header[data-testid="stHeader"] { display: none; }
     background: var(--field) !important; border: 1px solid transparent !important; border-radius: 8px !important;
     transition: border-color 0.15s ease, background 0.15s ease;
 }
-[data-testid="stNumberInputContainer"]:focus-within { background: var(--card) !important; border-color: var(--red) !important; }
+[data-testid="stNumberInputContainer"]:focus-within {
+    background: var(--card) !important; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft);
+}
 [data-testid="stNumberInput"] input { font-size: 0.98rem; font-variant-numeric: tabular-nums; color: var(--ink); }
-[data-testid="stNumberInput"] input::placeholder { color: #b4b8bc; }
+[data-testid="stNumberInput"] input::placeholder { color: #b9b2c4; }
 
 /* buttons */
 [data-testid="stBaseButton-primary"] {
-    background: var(--red); border: none; border-radius: 8px; min-height: 2.7rem; transition: background 0.15s ease;
+    background: linear-gradient(135deg, #7b4bb8, var(--accent-dark)); border: none; border-radius: 8px; min-height: 2.7rem;
+    box-shadow: 0 6px 16px -8px rgba(87, 49, 138, 0.7); transition: filter 0.15s ease, box-shadow 0.15s ease;
 }
 [data-testid="stBaseButton-primary"] p, [data-testid="stBaseButton-primary"] span { color: #fff !important; }
 [data-testid="stBaseButton-primary"] p { font-weight: 500; }
-[data-testid="stBaseButton-primary"]:hover { background: #8f2a34; }
+[data-testid="stBaseButton-primary"]:hover { filter: brightness(1.1); box-shadow: 0 8px 20px -8px rgba(87, 49, 138, 0.8); }
 [data-testid="stBaseButton-secondary"] {
     background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-height: 2.7rem;
 }
-[data-testid="stBaseButton-secondary"]:hover { border-color: var(--ink-2); background: var(--card); }
+[data-testid="stBaseButton-secondary"]:hover { border-color: var(--accent); background: var(--accent-soft); }
 [data-testid="stBaseButton-secondary"]:hover p, [data-testid="stBaseButton-secondary"]:hover span { color: var(--ink) !important; }
 [data-testid="stBaseButton-tertiary"] { padding: 0; min-height: 0; }
 [data-testid="stBaseButton-tertiary"] p { font-size: 0.82rem !important; color: var(--ink-2) !important; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-[data-testid="stBaseButton-tertiary"]:hover p { color: var(--red) !important; text-decoration-color: var(--red); }
+[data-testid="stBaseButton-tertiary"]:hover p { color: var(--accent) !important; text-decoration-color: var(--accent); }
 
 /* tabs */
 [data-baseweb="tab-list"] { gap: 1.4rem; border-bottom: 1px solid var(--line); }
 button[data-baseweb="tab"] { padding: 0.5rem 0; background: transparent !important; }
 button[data-baseweb="tab"] p { font-size: 0.85rem !important; color: var(--muted) !important; }
 button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !important; font-weight: 500; }
-[data-baseweb="tab-highlight"] { background: var(--red); height: 2px; }
+[data-baseweb="tab-highlight"] { background: var(--accent); height: 2px; }
 [data-baseweb="tab-border"] { display: none; }
 
 [data-testid="stButtonGroup"] button { border-radius: 8px !important; border-color: var(--line) !important; background: var(--card); }
 [data-testid="stButtonGroup"] button p { font-size: 0.8rem !important; }
-[data-testid="stBaseButton-segmented_controlActive"] { background: var(--ink) !important; border-color: var(--ink) !important; }
+[data-testid="stBaseButton-segmented_controlActive"] { background: var(--accent) !important; border-color: var(--accent) !important; }
 [data-testid="stBaseButton-segmented_controlActive"] p { color: #fff !important; }
 
 [data-testid="stImage"] img { border: 1px solid var(--line); border-radius: 12px; }
@@ -139,7 +159,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 .fig-cap { font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
 .legend { list-style: none; padding: 0; margin: 0 0 1.4rem; }
 .legend li { display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.86rem; color: var(--ink-2); padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
-.legend li b { font-family: var(--serif); font-weight: 600; color: var(--red); width: 1rem; }
+.legend li b { font-family: var(--serif); font-weight: 600; color: var(--accent); width: 1rem; }
 .empty-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; margin-bottom: 0.4rem; }
 .empty-text { color: var(--ink-2); font-size: 0.9rem; line-height: 1.6; }
 
@@ -153,7 +173,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 .chip { font-size: 0.76rem; color: var(--muted); }
 .r-label { font-size: 0.76rem; font-weight: 600; color: var(--ink); margin: 1.1rem 0 0.35rem; }
 .source { color: var(--muted); font-weight: 400; margin-left: 0.4rem; }
-.impression { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; color: var(--ink); border-left: 2px solid var(--red); padding: 0.1rem 0 0.1rem 0.9rem; }
+.impression { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; color: var(--ink); border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 0.9rem; }
 .r-list { list-style: none; padding: 0; margin: 0; }
 .r-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; line-height: 1.5; }
 .r-list li:last-child { border-bottom: none; }
@@ -188,11 +208,11 @@ header[data-testid="stHeader"] { display: none; }
 .stApp::before {
     content: ""; position: fixed; inset: -20%; z-index: 0; pointer-events: none;
     background:
-        radial-gradient(28% 32% at 30% 40%, rgba(255, 120, 40, 0.55), transparent 70%),
-        radial-gradient(26% 30% at 52% 55%, rgba(236, 72, 153, 0.45), transparent 70%),
-        radial-gradient(30% 34% at 70% 35%, rgba(56, 189, 248, 0.45), transparent 70%),
-        radial-gradient(34% 38% at 82% 70%, rgba(99, 102, 241, 0.40), transparent 70%),
-        radial-gradient(30% 30% at 18% 75%, rgba(168, 85, 247, 0.35), transparent 70%);
+        radial-gradient(28% 32% at 30% 40%, rgba(168, 85, 247, 0.55), transparent 70%),
+        radial-gradient(26% 30% at 52% 55%, rgba(236, 72, 153, 0.42), transparent 70%),
+        radial-gradient(30% 34% at 70% 35%, rgba(129, 140, 248, 0.45), transparent 70%),
+        radial-gradient(34% 38% at 82% 70%, rgba(124, 58, 237, 0.45), transparent 70%),
+        radial-gradient(24% 26% at 18% 75%, rgba(251, 146, 60, 0.25), transparent 70%);
     filter: blur(40px);
     animation: drift 18s ease-in-out infinite alternate;
 }
@@ -229,35 +249,32 @@ header[data-testid="stHeader"] { display: none; }
 .st-key-landing::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
-        radial-gradient(35% 45% at 45% 35%, rgba(255, 140, 50, 0.45), transparent 70%),
-        radial-gradient(30% 40% at 60% 60%, rgba(236, 72, 153, 0.35), transparent 70%),
-        radial-gradient(35% 45% at 80% 40%, rgba(96, 165, 250, 0.35), transparent 70%);
+        radial-gradient(35% 45% at 45% 35%, rgba(192, 132, 252, 0.42), transparent 70%),
+        radial-gradient(30% 40% at 60% 60%, rgba(236, 72, 153, 0.30), transparent 70%),
+        radial-gradient(35% 45% at 80% 40%, rgba(129, 140, 248, 0.32), transparent 70%);
     filter: blur(30px);
 }
 .st-key-landing [data-testid="stVerticalBlock"] { gap: 0.9rem; align-items: center; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
 
-/* logo emblem */
-.m-logo {
-    width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
-    background:
-        radial-gradient(circle at 50% 45%, #2a0f4a 0%, #120726 70%) padding-box,
-        conic-gradient(from 0deg, #f97316, #ec4899, #a855f7, #6366f1, #f97316) border-box;
-    border: 4px solid transparent;
-    box-shadow: 0 0 28px rgba(236, 72, 153, 0.55);
-    font-size: 2.7rem;
-    animation: pulse 3.5s ease-in-out infinite;
-}
-.m-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-@keyframes pulse { 50% { box-shadow: 0 0 44px rgba(249, 115, 22, 0.7); } }
-
+/* wordmark: M (ribbon logo) MMOSA, the logo standing in for the first A */
 .m-title {
     font-family: 'Rubik Mono One', 'Poppins', sans-serif; font-size: clamp(2.6rem, 7vw, 4.6rem);
-    line-height: 1.05; margin: 0.3rem 0 0; letter-spacing: 0.02em;
-    background: linear-gradient(180deg, #ff3b1f 0%, #ff6a1a 55%, #ffa41b 100%);
+    line-height: 1.05; margin: 0.3rem 0 0; letter-spacing: 0.02em; white-space: nowrap;
+    filter: drop-shadow(0 4px 0 #2a0b3d) drop-shadow(0 0 18px rgba(192, 132, 252, 0.5));
+}
+.m-title span {
+    background: linear-gradient(180deg, #ffffff 0%, #f5d0fe 40%, #c084fc 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     -webkit-text-stroke: 2px #2a0b3d;
-    filter: drop-shadow(0 4px 0 #2a0b3d) drop-shadow(0 0 18px rgba(255, 106, 26, 0.45));
+}
+.m-title img {
+    height: 0.92em; width: 0.92em; vertical-align: -0.1em; margin: 0 0.04em; border-radius: 50%;
+    animation: glow 3.5s ease-in-out infinite;
+}
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 2px #2a0b3d, 0 0 18px rgba(236, 72, 153, 0.45); }
+    50%      { box-shadow: 0 0 0 2px #2a0b3d, 0 0 34px rgba(168, 85, 247, 0.8); }
 }
 .m-tag {
     display: inline-block; font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 600;
@@ -301,7 +318,28 @@ header[data-testid="stHeader"] { display: none; }
 </style>
 """
 
-LOGO_PATH = Path(__file__).parent / "assets" / "logo.png"
+LOGO_PATH = Path(__file__).parent / "ribbon-logo.png"
+
+
+@st.cache_resource
+def logo_data_uri(size=192):
+    '''The ribbon logo, scaled down once and inlined so it can sit inside the wordmark.'''
+    from io import BytesIO
+
+    from PIL import Image
+
+    with Image.open(LOGO_PATH) as image:
+        image = image.convert("RGBA")
+        image.thumbnail((size, size), Image.LANCZOS)
+        buffer = BytesIO()
+        image.save(buffer, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def wordmark(cls):
+    '''MAMMOSA with the ribbon logo in place of the first A.'''
+    return (f'<div class="{cls}" role="img" aria-label="MAMMOSA"><span>M</span>'
+            f'<img src="{logo_data_uri()}" alt=""><span>MMOSA</span></div>')
 
 
 def enter_system():
@@ -309,17 +347,11 @@ def enter_system():
 
 
 def show_landing():
-    '''Splash screen shown before the detector. Drop a logo at assets/logo.png to use it.'''
+    '''Splash screen shown before the detector.'''
     st.markdown(LANDING_STYLE, unsafe_allow_html=True)
-    if LOGO_PATH.exists():
-        encoded = base64.b64encode(LOGO_PATH.read_bytes()).decode()
-        logo = f'<img src="data:image/png;base64,{encoded}" alt="MAMMOSA logo">'
-    else:
-        logo = "🎗️"
     with st.container(key="landing"):
         st.markdown(f"""
-<div class="m-logo">{logo}</div>
-<div class="m-title">MAMMOSA</div>
+{wordmark("m-title")}
 <div class="m-tag">Intelligent Breast Health Analytics</div>
 <div class="m-desc">An integrated machine-learning framework designed to support breast cancer
 malignancy prediction and optimized screening through intelligent data analysis.</div>
@@ -329,7 +361,7 @@ malignancy prediction and optimized screening through intelligent data analysis.
                     'Informed decisions.</div>', unsafe_allow_html=True)
 
 
-st.set_page_config(page_title="MAMMOSA · Breast Cancer Detector", page_icon="🎗️", layout="wide")
+st.set_page_config(page_title="MAMMOSA · Breast Cancer Detector", page_icon=str(LOGO_PATH), layout="wide")
 
 if not st.session_state.get("entered"):
     show_landing()
@@ -375,13 +407,6 @@ def chart(draw, size, **kwargs):
     st.pyplot(fig, use_container_width=True)
 
 
-LOGO_SVG = (
-    '<svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">'
-    '<circle cx="17" cy="17" r="15" fill="none" stroke="#1f2327" stroke-width="1.5"/>'
-    '<circle cx="19" cy="15" r="6" fill="#a8343f"/>'
-    '<circle cx="11" cy="22" r="1.6" fill="#1f2327"/><circle cx="24" cy="24" r="1.2" fill="#1f2327"/></svg>')
-
-
 def result_card(probability, stale):
     tone = "malignant" if probability >= THRESHOLD else "benign"
     width = min(100.0, max(0.0, probability * 100))
@@ -404,22 +429,22 @@ ANATOMY_LABELS = ["Lobules", "Ducts", "Nipple", "Fatty tissue", "Pectoral muscle
 
 def anatomy_svg():
     '''Line drawing of a sagittal section of the breast, labelled like an anatomy atlas plate.'''
-    red, ink, grey = "#a8343f", "#1f2327", "#8a9096"
+    red, ink, grey = "#6c3fa3", "#261d33", "#8d859b"
     nipple = (244, 153)
     lobules = [(150, 72), (108, 110), (172, 120), (100, 166), (166, 192), (118, 228)]
     fat = [(84, 62, 12), (72, 136, 13), (136, 150, 12), (82, 208, 13), (196, 154, 10), (150, 256, 12), (198, 94, 11)]
 
     parts = []
     for y in (45, 100, 155, 210, 265):
-        parts.append(f'<ellipse cx="20" cy="{y}" rx="9" ry="15" fill="#f3f2ef" stroke="{grey}"/>')
-    parts.append(f'<path d="M34 15 Q 80 155 34 295 Z" fill="#f4e4e4" stroke="#c99a9f"/>')
+        parts.append(f'<ellipse cx="20" cy="{y}" rx="9" ry="15" fill="#f4f0f9" stroke="{grey}"/>')
+    parts.append(f'<path d="M34 15 Q 80 155 34 295 Z" fill="#f3e5f0" stroke="#c7a0bd"/>')
     for y in range(40, 280, 18):
         parts.append(f'<line x1="37" y1="{y}" x2="{45 + 12 * math.sin(math.pi * y / 310):.0f}" y2="{y + 8}" '
-                     f'stroke="#d9b5b9" stroke-width="0.8"/>')
+                     f'stroke="#dcbcd3" stroke-width="0.8"/>')
     parts.append(f'<path d="M40 28 C 120 28, 226 92, 238 142 C 246 144, 252 150, 247 158 C 244 162, 240 163, '
-                 f'238 165 C 226 216, 130 282, 40 284" fill="#fdfbfa" stroke="{ink}" stroke-width="1.6"/>')
+                 f'238 165 C 226 216, 130 282, 40 284" fill="#fdfbff" stroke="{ink}" stroke-width="1.6"/>')
     for x, y, r in fat:
-        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#dcd9d3"/>')
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#e2dcea"/>')
     for cx, cy in lobules:
         mx, my = cx + (nipple[0] - cx) * 0.5, nipple[1] + (cy - nipple[1]) * 0.25
         parts.append(f'<path d="M{nipple[0] - 4} {nipple[1]} Q {mx:.0f} {my:.0f} {cx} {cy}" fill="none" '
@@ -427,7 +452,7 @@ def anatomy_svg():
         for k in range(6):
             a = math.pi / 3 * k
             parts.append(f'<circle cx="{cx + 7 * math.cos(a):.1f}" cy="{cy + 7 * math.sin(a):.1f}" r="4.2" '
-                         f'fill="#f3dfe1" stroke="{red}" stroke-width="0.9"/>')
+                         f'fill="#ebe0f6" stroke="{red}" stroke-width="0.9"/>')
         parts.append(f'<circle cx="{cx}" cy="{cy}" r="3.6" fill="{red}" fill-opacity="0.75"/>')
 
     # (marker position, point it labels)
@@ -472,11 +497,8 @@ left, right = st.columns([5, 7], gap="large")
 with left:
     st.markdown(f"""
 <div class="mast">
-  {LOGO_SVG}
-  <div>
-    <div class="mast-title">Mammosa</div>
-    <div class="mast-sub">Breast cytology assessment from fine-needle aspirate measurements</div>
-  </div>
+  {wordmark("mast-title")}
+  <div class="mast-sub">Breast cytology assessment from fine-needle aspirate measurements</div>
 </div>""", unsafe_allow_html=True)
 
     with st.container(key="sheet"):

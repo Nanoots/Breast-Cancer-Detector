@@ -6,9 +6,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root {
-    --ink: #1f2327; --ink-2: #4b5157; --muted: #8a9096; --line: #e6e4df;
-    --red: #a8343f; --red-soft: #f7ecec; --blue: #3f5f7a; --blue-soft: #edf2f6;
-    --paper: #fffdf9; --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
+    --ink: #261d33; --ink-2: #544a63; --muted: #8d859b; --line: #e9e3f0;
+    --accent: #6c3fa3; --accent-soft: #f1eaf9; --blue: #3e6487; --blue-soft: #ebf1f7;
+    --paper: #fefcff; --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
     --pw: 320px; --ph: 440px; --sw: 32px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,7 +16,7 @@ html, body { height: 100%; background: transparent; font-family: var(--sans); co
 body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; user-select: none; }
 
 /* ---------- the book ---------- */
-#stage { perspective: 2400px; display: flex; justify-content: center; touch-action: pan-y; }
+#stage { perspective: 1900px; display: flex; justify-content: center; touch-action: pan-y; }
 #book {
     position: relative; width: calc(var(--pw) * 2); height: var(--ph);
     transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.645, .045, .355, 1);
@@ -26,8 +26,8 @@ body { display: flex; flex-direction: column; align-items: center; justify-conte
 #book.narrow { width: var(--pw); }
 /* the block of paper under the leaves: carries the drop shadow and the page-edge thickness */
 #base {
-    position: absolute; top: 0; bottom: 0; border-radius: 10px; background: #f1ece4;
-    box-shadow: 0 2px 0 #e7e1d7, 0 4px 0 #ddd6cb, 0 40px 70px -24px rgba(0, 0, 0, 0.75), 0 18px 30px -18px rgba(0, 0, 0, 0.5);
+    position: absolute; top: 0; bottom: 0; border-radius: 10px; background: #eee8f4;
+    box-shadow: 0 2px 0 #e6dfee, 0 4px 0 #dbd2e6, 0 40px 70px -24px rgba(16, 6, 28, 0.75), 0 18px 30px -18px rgba(0, 0, 0, 0.5);
     transition: left 0.9s cubic-bezier(.645, .045, .355, 1), width 0.9s cubic-bezier(.645, .045, .355, 1);
 }
 .leaf { position: absolute; top: 0; left: 50%; width: var(--pw); height: 100%; transform-style: preserve-3d; }
@@ -55,21 +55,21 @@ body { display: flex; flex-direction: column; align-items: center; justify-conte
 .page.back { border-radius: 10px 2px 2px 10px; }
 /* spine shading on the inner edge */
 .page::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2.6em; pointer-events: none; }
-.page.front::before { left: 0; background: linear-gradient(90deg, rgba(31, 35, 39, 0.13), rgba(31, 35, 39, 0.03) 40%, transparent); }
-.page.back::before { right: 0; background: linear-gradient(270deg, rgba(31, 35, 39, 0.13), rgba(31, 35, 39, 0.03) 40%, transparent); }
+.page.front::before { left: 0; background: linear-gradient(90deg, rgba(38, 29, 51, 0.13), rgba(38, 29, 51, 0.03) 40%, transparent); }
+.page.back::before { right: 0; background: linear-gradient(270deg, rgba(38, 29, 51, 0.13), rgba(38, 29, 51, 0.03) 40%, transparent); }
 
 /* ---------- page content ---------- */
-.no { font-family: var(--serif); font-size: 0.9em; font-weight: 600; color: var(--red); letter-spacing: 0.08em; }
+.no { font-family: var(--serif); font-size: 0.9em; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
 h2 { font-family: var(--serif); font-weight: 600; font-size: 2em; line-height: 1.08; margin: 0.2em 0 0.55em; }
 p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
-.big { font-family: var(--serif); font-weight: 600; font-size: 3.6em; line-height: 1; color: var(--red); margin-top: auto; }
+.big { font-family: var(--serif); font-weight: 600; font-size: 3.6em; line-height: 1; color: var(--accent); margin-top: auto; }
 .big.blue { color: var(--blue); }
 .cap { font-size: 0.92em; line-height: 1.45; color: var(--ink-2); margin-top: 0.35em; }
 .foot { margin-top: auto; padding-top: 0.9em; border-top: 1px solid var(--line); font-size: 0.86em; color: var(--ink-2); }
-.foot b { color: var(--red); }
+.foot b { color: var(--accent); }
 .folio { position: absolute; bottom: 1em; font-size: 0.75em; color: var(--muted); }
 .page.front .folio { right: 2em; } .page.back .folio { left: 2em; }
-.rule { width: 2.2em; height: 3px; border-radius: 3px; background: var(--red); margin: 0.2em 0 1em; }
+.rule { width: 2.2em; height: 3px; border-radius: 3px; background: var(--accent); margin: 0.2em 0 1em; }
 
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; margin-top: auto; }
 .cols h3 { font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5em; }
@@ -79,26 +79,26 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .cols .can li::before { background: var(--blue); }
 
 .icons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; margin-top: 0.2em; }
-.icon { display: flex; align-items: center; gap: 0.65em; padding: 0.6em 0.65em; border-radius: 10px; background: #f6f3ee; font-size: 0.95em; line-height: 1.25; }
-.icon svg { flex: none; width: 1.9em; height: 1.9em; padding: 0.35em; border-radius: 50%; background: #fff; color: var(--red);
+.icon { display: flex; align-items: center; gap: 0.65em; padding: 0.6em 0.65em; border-radius: 10px; background: #f6f2fa; font-size: 0.95em; line-height: 1.25; }
+.icon svg { flex: none; width: 1.9em; height: 1.9em; padding: 0.35em; border-radius: 50%; background: #fff; color: var(--accent);
     fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icons.calm .icon { background: var(--blue-soft); } .icons.calm .icon svg { color: var(--blue); }
 
 .steps { list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 2em 1fr; gap: 0.2em 0.6em; padding: 0.55em 0; border-bottom: 1px solid var(--line); }
 .steps li::before { content: counter(s); grid-row: span 2; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center;
-    background: var(--red); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 0.9em; }
+    background: var(--accent); color: #fff; font-family: var(--serif); font-weight: 600; font-size: 0.9em; }
 .steps b { font-family: var(--serif); font-size: 1.1em; }
 .steps span { font-size: 0.92em; color: var(--ink-2); line-height: 1.4; }
-.box { margin-top: auto; padding: 0.8em 0.9em; border-radius: 10px; background: var(--red-soft); font-size: 0.95em; line-height: 1.4; }
-.box b { color: var(--red); }
+.box { margin-top: auto; padding: 0.8em 0.9em; border-radius: 10px; background: var(--accent-soft); font-size: 0.95em; line-height: 1.4; }
+.box b { color: var(--accent); }
 .box small { display: block; color: var(--muted); font-size: 0.8em; margin-top: 0.3em; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.6em 0 0.9em; }
 .chips span { font-size: 0.85em; padding: 0.3em 0.75em; border-radius: 99px; border: 1px solid var(--line); background: #fff; }
 
 /* covers */
-.cover { background: var(--red); color: #fff; align-items: flex-start; }
+.cover { background: linear-gradient(150deg, #7b4bb8 0%, #57318a 60%, #43246f 100%); color: #fff; align-items: flex-start; }
 .cover::before { display: none; }
 .cover .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
 .cover svg.ribbon { width: 4.2em; margin-top: auto; }
@@ -110,7 +110,7 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 .endcover h1 { font-size: 2.5em; margin-top: 0; }
 .endcover p { max-width: 15em; }
 .endcover .src { margin-top: auto; font-size: 0.7em; line-height: 1.5; color: rgba(255, 255, 255, 0.7); max-width: 22em; }
-.blank { background: #f8f5ef; }
+.blank { background: #f7f3fb; }
 
 /* ---------- controls: they sit on the dimmed backdrop ---------- */
 .ctrl { display: flex; align-items: center; gap: 16px; }
@@ -121,15 +121,15 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
 }
 .ctrl button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
 .ctrl button:disabled { opacity: 0.25; cursor: default; }
-.ctrl button.go { background: var(--red); border-color: var(--red); }
-.ctrl button.go:hover:not(:disabled) { background: #bb3f4b; }
+.ctrl button.go { background: var(--accent); border-color: var(--accent); }
+.ctrl button.go:hover:not(:disabled) { background: #7d4ab3; }
 #dots { display: flex; gap: 7px; }
 #dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.35); transition: all 0.3s ease; cursor: pointer; }
 #dots i.on { width: 22px; background: #fff; }
 #src { display: none; }
 
 /* ---------- line art: draws itself when its page comes into view ---------- */
-.art { position: absolute; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; color: var(--red); opacity: 0.5; }
+.art { position: absolute; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); opacity: 0.5; }
 .art .fill { fill: currentColor; fill-opacity: 0.18; }
 .art.corner { top: 1.1em; right: 1.2em; width: 3.9em; }
 .cover .art { color: #fff; opacity: 0.6; }
@@ -159,9 +159,9 @@ p { font-size: 1em; line-height: 1.55; color: var(--ink-2); }
   <h1>Know your<br>normal.</h1>
   <p>Five minutes that could<br>save a life.</p>
   <svg class="ribbon" viewBox="0 0 60 90" aria-hidden="true">
-    <path d="M30 6 C 18 6, 12 16, 16 28 L 44 84 L 54 74 L 34 36" fill="#f3c7cb" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M30 6 C 18 6, 12 16, 16 28 L 44 84 L 54 74 L 34 36" fill="#e3d3f5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M30 6 C 42 6, 48 16, 44 28 L 16 84 L 6 74 L 26 36" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M30 6 C 22 6, 19 13, 21 21 L 30 38 L 39 21 C 41 13, 38 6, 30 6 Z" fill="#a8343f" stroke="#fff" stroke-width="1.5"/>
+    <path d="M30 6 C 22 6, 19 13, 21 21 L 30 38 L 39 21 C 41 13, 38 6, 30 6 Z" fill="#57318a" stroke="#fff" stroke-width="1.5"/>
   </svg>
   <div class="brand">Mammosa · Awareness</div>
 </section>
@@ -295,15 +295,12 @@ const book = document.getElementById('book');
 const dotsEl = document.getElementById('dots');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
-const TURN = 1100;      // ms for a full page turn
-const N = 10;           // strips per page; more = smoother curl
-const CURL = 95;        // degrees the free edge lags behind mid-turn
-// how much of the bend each strip takes: little near the spine, most near the free edge
-const WEIGHTS = (() => {
-    const w = [...Array(N)].map((_, i) => Math.pow(i / N, 1.6));
-    const sum = w.reduce((a, b) => a + b);
-    return w.map(x => x / sum);
-})();
+const TURN = 1150;      // ms for a full page turn
+const N = 16;           // strips per page; more = smoother curl
+const K = 1.8;          // how far the free edge leads the spine mid-turn
+const smooth = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+// light falls from the viewer's upper left; H is the half-vector for the sheen
+const L = [-0.34, 0.94], H = (() => { const h = [L[0], L[1] + 1], m = Math.hypot(h[0], h[1]); return [h[0] / m, h[1] / m]; })();
 
 let narrow = null, leaves = [], flipped = 0, pageAt = 0, busy = false, pw = 320;
 let base, cast;
@@ -357,29 +354,47 @@ function makeLeaf(frontSec, backSec, frontNo, backNo) {
 function blank() { const s = document.createElement('section'); s.className = 'blank'; return s; }
 
 // Pose a leaf at progress t (0 = lying right, 1 = lying left). dir +1 turning forward, -1 back.
+// Real paper lifted by its edge: the edge rises first and leads, the spine side follows,
+// and the bend between them is a roll that starts at the edge and travels toward the spine.
 function render(leaf, t, dir) {
     leaf.t = t;
     leaf.classList.toggle('rest-front', t === 0);
     leaf.classList.toggle('rest-back', t === 1);
     const lift = Math.sin(Math.PI * t);
-    const bend = CURL * lift * dir;
+    const lead = 1 - Math.pow(1 - t, K), lag = Math.pow(t, K);
+    const tip = -180 * (dir > 0 ? lead : lag), spine = -180 * (dir > 0 ? lag : lead);
+    const p = dir > 0 ? t : 1 - t;                       // how far through this turn
+    const c = 0.86 - 0.42 * p, w = 0.55;                 // where along the page the roll sits
     const angles = [];
-    let abs = 0;
+    let prev = 0;
     leaf.strips.forEach((strip, i) => {
-        const rel = (i === 0 ? -180 * t : 0) + bend * WEIGHTS[i];
-        abs += rel;
-        angles.push(abs);
-        strip.style.transform = rel ? `rotateY(${rel.toFixed(2)}deg)` : '';
+        const a = spine + (tip - spine) * smooth(c - w / 2, c + w / 2, (i + 0.5) / N);
+        angles.push(a);
+        const rel = a - prev;
+        prev = a;
+        strip.style.transform = Math.abs(rel) > 0.005 ? `rotateY(${rel.toFixed(3)}deg)` : '';
     });
-    // light from the viewer: paper turned away from us darkens
-    const dark = a => (1 - Math.abs(Math.cos(a * Math.PI / 180))) * 0.55 * Math.min(1, lift * 3);
+    // paper facing away from the light darkens; paper facing the eye picks up a soft sheen
+    const fade = Math.min(1, lift * 4);
+    const light = a => {
+        const r = a * Math.PI / 180;
+        let n = [Math.sin(r), Math.cos(r)];
+        if (n[1] < 0) n = [-n[0], -n[1]];                // whichever side faces us
+        const diff = Math.max(0, n[0] * L[0] + n[1] * L[1]);
+        const spec = Math.pow(Math.max(0, n[0] * H[0] + n[1] * H[1]), 60);
+        return [((1 - diff) * 0.62 * fade).toFixed(3), (spec * 0.32 * fade).toFixed(3)];
+    };
+    const tone = angles.map(light);
+    // a strip's far edge shares its tone with the next strip's near edge, so the gradient runs on unbroken
+    const ends = angles.map((a, i) => i + 1 < N ? light((a + angles[i + 1]) / 2) : light(a + (a - angles[i - 1]) / 2));
+    const starts = angles.map((a, i) => i ? ends[i - 1] : light(a));
     angles.forEach((a, i) => {
-        const next = i + 1 < angles.length ? angles[i + 1] : a + (a - (i ? angles[i - 1] : a));
         const f = leaf.shades[i * 2], b = leaf.shades[i * 2 + 1];
-        if (lift < 0.001) { f.style.background = b.style.background = ''; return; }
-        const d1 = dark(a).toFixed(3), d2 = dark(next).toFixed(3);
-        f.style.background = `linear-gradient(90deg, rgba(20,16,18,${d1}), rgba(20,16,18,${d2}))`;
-        b.style.background = `linear-gradient(90deg, rgba(20,16,18,${d2}), rgba(20,16,18,${d1}))`;
+        if (fade < 0.001) { f.style.background = b.style.background = ''; return; }
+        const [d0, s0] = starts[i], [d1, s1] = tone[i], [d2, s2] = ends[i];
+        const g = (x, y, z, rgb) => `linear-gradient(90deg, rgba(${rgb},${x}), rgba(${rgb},${y}) 50%, rgba(${rgb},${z}))`;
+        f.style.background = g(s0, s1, s2, '255,255,255') + ',' + g(d0, d1, d2, '24,18,20');
+        b.style.background = g(s2, s1, s0, '255,255,255') + ',' + g(d2, d1, d0, '24,18,20');
     });
     // the shadow the turning page throws on the page beneath it
     if (lift > 0.01 && !narrow) {
@@ -389,12 +404,12 @@ function render(leaf, t, dir) {
         if (edge >= 0) {
             cast.style.left = (pw + edge) + 'px';
             cast.style.width = Math.max(0, Math.min(90, pw - edge)) + 'px';
-            cast.style.background = 'linear-gradient(90deg, rgba(20,16,18,0.32), transparent)';
+            cast.style.background = 'linear-gradient(90deg, rgba(26,14,38,0.32), transparent)';
         } else {
             const w = Math.max(0, Math.min(90, pw + edge));
             cast.style.left = (pw + edge - w) + 'px';
             cast.style.width = w + 'px';
-            cast.style.background = 'linear-gradient(270deg, rgba(20,16,18,0.32), transparent)';
+            cast.style.background = 'linear-gradient(270deg, rgba(26,14,38,0.32), transparent)';
         }
     } else {
         cast.style.opacity = 0;

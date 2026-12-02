@@ -39,14 +39,14 @@ SIZE_METRICS = [
     ("area_mean", "Area (mean)"),
 ]
 
-# quiet clinical palette matching .streamlit/config.toml
-BENIGN = "#3f5f7a"
-MALIGNANT = "#a8343f"
-SAMPLE = "#1f2327"
-GRID = "#eeece8"
-MUTED = "#8a9096"
+# soft lavender palette matching .streamlit/config.toml and app.py
+BENIGN = "#3e6487"
+MALIGNANT = "#ad2f63"
+SAMPLE = "#6c3fa3"
+GRID = "#ece7f2"
+MUTED = "#8d859b"
 CARD = "#ffffff"
-TEXT = "#1f2327"
+TEXT = "#261d33"
 
 # use with matplotlib.rc_context() while creating and drawing a figure
 CHART_STYLE = {

@@ -14,8 +14,12 @@ BOOKLET = (Path(__file__).parent / "brochure.html").read_text(encoding="utf-8")
 
 STYLE = """
 <style>
-/* no panel: only the booklet, its controls and the close button float over a dimmed page */
-[data-testid="stDialog"] > div { background: rgba(16, 12, 14, 0.72) !important; backdrop-filter: blur(3px); }
+/* no panel: only the booklet, its controls and the close button float over a dimmed, blurred page */
+[data-testid="stDialog"] { background: transparent !important; }
+[data-testid="stDialog"] > div {
+    background: rgba(26, 14, 38, 0.5) !important;
+    backdrop-filter: blur(7px) saturate(0.85); -webkit-backdrop-filter: blur(7px) saturate(0.85);
+}
 [data-testid="stDialog"] [role="dialog"] {
     background: transparent !important; box-shadow: none !important; border: none !important;
     padding: 0 !important; overflow: visible !important;
@@ -25,7 +29,7 @@ STYLE = """
 [data-testid="stDialog"] iframe { display: block; }
 [data-testid="stDialog"] button[aria-label="Close"] {
     position: absolute; top: 4px; right: 4px; z-index: 5; width: 40px; height: 40px; border-radius: 50%;
-    background: #fff !important; color: #1f2327 !important; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    background: #fff !important; color: #261d33 !important; box-shadow: 0 6px 20px rgba(26, 14, 38, 0.4);
     display: grid; place-items: center; transition: transform 0.15s ease;
 }
 [data-testid="stDialog"] button[aria-label="Close"]:hover { transform: rotate(90deg); }
@@ -33,11 +37,11 @@ STYLE = """
 /* the pop-up trigger, top right of the results column */
 .st-key-guide .stButton { display: flex; justify-content: flex-end; }
 .st-key-guide button {
-    background: var(--red-soft) !important; border: 1px solid #efdcdc !important; border-radius: 99px !important;
+    background: var(--accent-soft) !important; border: 1px solid #e2d5f1 !important; border-radius: 99px !important;
     min-height: 2.3rem !important; padding: 0 1rem !important; transition: background 0.15s ease, transform 0.15s ease;
 }
-.st-key-guide button p, .st-key-guide button span { color: var(--red) !important; font-size: 0.85rem !important; font-weight: 500; }
-.st-key-guide button:hover { background: #f1dede !important; transform: translateY(-1px); }
+.st-key-guide button p, .st-key-guide button span { color: var(--accent) !important; font-size: 0.85rem !important; font-weight: 500; }
+.st-key-guide button:hover { background: #e9dcf6 !important; transform: translateY(-1px); }
 </style>
 """
 
