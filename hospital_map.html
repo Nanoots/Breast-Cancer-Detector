@@ -7,199 +7,210 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap');
   :root {
-    --ink: #2b1730; --ink-2: #5b4763; --muted: #9a8aa2; --paper: #fbf5f1;
-    --rose: #d23f84; --violet: #7c4dcc; --mauve: #8d7a96;
+    --ink: #2b1730; --ink-2: #5b4763; --muted: #998aa1; --line: #eee3ea; --paper: #fbf6f3;
+    --mammo: #d23f84; --breast: #9b3592; --imaging: #6d55d6; --general: #8d7a96;
     --display: "Fraunces", Georgia, serif;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --glass: rgba(251, 245, 241, 0.86);
-    --shadow: 0 10px 30px rgba(60, 20, 60, 0.16), 0 1px 0 rgba(255, 255, 255, .6) inset;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --ease: cubic-bezier(.22, .9, .3, 1);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: transparent; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--imaging); outline-offset: 2px; }
 
-  .stage { position: relative; height: 100%; border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: 0 24px 60px rgba(30, 10, 40, .4); }
-  #map { position: absolute; inset: 0; background: #f4e9ea; }
-  /* OSM tiles re-inked as a soft rose-and-plum print */
-  #map .leaflet-tile-pane { filter: grayscale(1) sepia(.55) hue-rotate(285deg) saturate(1.15) brightness(1.07) contrast(.86); }
-  .stage::after {   /* paper grain + vignette over the whole sheet */
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 500;
-    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(90, 30, 80, .22) 100%), var(--grain);
-  }
-  .float { position: absolute; z-index: 600; }
+  .app { height: 100%; display: grid; grid-template-columns: 340px 1fr; border-radius: 22px; overflow: hidden;
+         background: var(--paper); box-shadow: 0 24px 60px rgba(30, 10, 40, .4); }
 
-  /* ---------- title plate, top left ---------- */
-  .plate {
-    top: 16px; left: 16px; display: flex; gap: 12px; align-items: center; padding: 12px 18px 12px 12px;
-    background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-radius: 18px; box-shadow: var(--shadow); animation: enter .7s var(--ease) both;
-  }
-  .seal { width: 46px; height: 46px; flex: none; }
-  .kicker { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); font-weight: 600; }
-  h1 { margin: 1px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.35rem; line-height: 1.05; letter-spacing: -.01em; }
-  h1 em { font-weight: 400; color: var(--violet); }
+  /* ================= side panel ================= */
+  aside { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--grain), var(--paper); border-right: 1px solid var(--line); z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 18px 20px 14px; }
+  .seal { width: 40px; height: 40px; flex: none; }
+  .kicker { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--mammo); font-weight: 600; }
+  h1 { margin: 1px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.28rem; line-height: 1.05; }
+  h1 em { font-weight: 400; color: var(--imaging); }
 
-  .toggles { top: 94px; left: 16px; display: flex; gap: 6px; animation: enter .7s .08s var(--ease) both; }
-  .tog {
-    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 6px; border: none; border-radius: 99px;
-    background: var(--glass); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(60, 20, 60, .12);
-    font-size: .74rem; font-weight: 500; color: var(--ink-2); transition: all .25s var(--ease);
+  .cta {
+    position: relative; margin: 0 16px; padding: 13px 14px; border: none; border-radius: 16px; overflow: hidden; text-align: left;
+    display: flex; align-items: center; gap: 12px; color: #fff;
+    background: var(--grain), linear-gradient(120deg, #e0508f 0%, #b23a9a 55%, #7a4fd0 100%);
+    box-shadow: 0 10px 24px rgba(190, 50, 130, .3); transition: transform .25s var(--ease), box-shadow .25s var(--ease);
   }
-  .tog .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; transition: transform .25s var(--ease); }
-  .tog b { font-weight: 600; color: var(--muted); font-size: .7rem; }
-  .tog[aria-pressed="false"] { opacity: .5; filter: grayscale(.9); }
-  .tog[aria-pressed="false"] .ic { transform: scale(.8); }
-  .tog:hover { transform: translateY(-1px); }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(190, 50, 130, .38); }
+  .cta:active { transform: translateY(0); }
+  .cta .ring { width: 38px; height: 38px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, .18); display: grid; place-items: center; }
+  .cta b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; }
+  .cta small { font-size: .7rem; opacity: .85; }
+  .cta .arrow { margin-left: auto; transition: transform .25s var(--ease); }
+  .cta:hover .arrow { transform: translateX(3px); }
+  .cta::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%;
+                border: 1px dashed rgba(255, 255, 255, .3); box-shadow: 0 0 0 14px rgba(255, 255, 255, .05); }
 
-  /* ---------- search, top right ---------- */
-  .search {
-    top: 16px; right: 64px; width: min(330px, 46%); display: flex; align-items: center; gap: 4px; padding: 5px 5px 5px 14px;
-    background: var(--glass); backdrop-filter: blur(10px); border-radius: 99px; box-shadow: var(--shadow);
-    animation: enter .7s .04s var(--ease) both; transition: box-shadow .2s;
-  }
-  .search:focus-within { box-shadow: 0 0 0 3px rgba(124, 77, 204, .2), var(--shadow); }
-  .search input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-size: .84rem; padding: 6px 4px; }
+  .search { margin: 12px 16px 0; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 12px;
+            background: #fff; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+  .search:focus-within { border-color: var(--imaging); box-shadow: 0 0 0 3px rgba(109, 85, 214, .14); }
+  .search input { flex: 1; min-width: 0; border: none; outline: none; background: none; font-size: .84rem; padding: 7px 2px; }
   .search input::placeholder { color: var(--muted); }
-  .iconbtn {
-    width: 34px; height: 34px; flex: none; border: none; border-radius: 50%; display: grid; place-items: center;
-    background: var(--ink); color: #fff; transition: transform .2s var(--ease), background .2s;
-  }
-  .iconbtn:hover { transform: scale(1.07); background: var(--violet); }
-  .iconbtn.ghost { background: transparent; color: var(--ink-2); }
-  .iconbtn.ghost:hover { background: rgba(124, 77, 204, .12); }
-  .where { top: 60px; right: 70px; font-size: .7rem; color: var(--ink-2); background: var(--glass); padding: 4px 10px; border-radius: 99px;
-           box-shadow: 0 3px 10px rgba(60, 20, 60, .1); opacity: 0; transform: translateY(-4px); transition: all .3s var(--ease); }
-  .where.on { opacity: 1; transform: none; }
+  .sbtn { width: 32px; height: 32px; border: none; border-radius: 9px; display: grid; place-items: center; background: transparent; color: var(--ink-2); transition: background .2s; }
+  .sbtn:hover { background: #f4edf6; }
 
-  /* ---------- map controls ---------- */
-  .leaflet-top.leaflet-right { top: 96px; right: 6px; }
-  .leaflet-bar { border: none !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(60, 20, 60, .16) !important; }
-  .leaflet-bar a { background: var(--glass) !important; color: var(--ink) !important; border-bottom-color: rgba(43, 23, 48, .08) !important; }
-  .leaflet-control-attribution { background: rgba(251, 245, 241, .75) !important; font-size: 9px; border-radius: 8px; margin: 0 16px 4px 0 !important; }
-  .fitbtn { width: 30px; height: 30px; display: grid !important; place-items: center; }
+  .tabs { display: flex; gap: 6px; padding: 12px 16px 10px; overflow-x: auto; scrollbar-width: none; flex: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line);
+         background: #fff; font-size: .74rem; font-weight: 500; color: var(--ink-2); transition: all .2s var(--ease); }
+  .tab i { width: 8px; height: 8px; border-radius: 50%; }
+  .tab span { color: var(--muted); font-size: .68rem; }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tab[aria-selected="true"] span { color: #cbbcd4; }
 
-  /* ---------- the card rail ---------- */
-  .rail-wrap { left: 0; right: 0; bottom: 18px; z-index: 600; }
-  .rail {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding: 0 56px;
-    padding: 14px 56px 10px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%);
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .nav {
-    position: absolute; top: 50%; transform: translateY(-40%); z-index: 2; width: 36px; height: 36px; border: none; border-radius: 50%;
-    background: var(--glass); backdrop-filter: blur(8px); box-shadow: 0 6px 16px rgba(60, 20, 60, .18); display: grid; place-items: center;
-    transition: transform .2s var(--ease), opacity .2s;
-  }
-  .nav:hover { transform: translateY(-40%) scale(1.08); }
-  .nav.prev { left: 10px; } .nav.next { right: 10px; }
-  .nav[disabled] { opacity: 0; pointer-events: none; }
+  .views { position: relative; flex: 1; min-height: 0; }
+  .view { position: absolute; inset: 0; display: flex; flex-direction: column; transition: transform .38s var(--ease), opacity .3s; }
+  .view.off-left { transform: translateX(-30%); opacity: 0; pointer-events: none; }
+  .view.off-right { transform: translateX(30%); opacity: 0; pointer-events: none; }
+  .sortnote { padding: 2px 20px 6px; font-size: .68rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sortnote b { color: var(--ink-2); font-weight: 600; }
+  .list { flex: 1; overflow-y: auto; margin: 0; padding: 4px 8px 12px; list-style: none; }
+  .row { display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 12px; cursor: pointer;
+         transition: background .15s; animation: rise .35s var(--ease) both; }
+  .row:hover, .row.hot { background: #f6eef5; }
+  .row .ic { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; }
+  .row .tx { min-width: 0; flex: 1; }
+  .row .nm { font-size: .82rem; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .sub { font-size: .68rem; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; align-items: center; }
+  .pill { font-size: .6rem; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; border-radius: 99px; background: #fde6f0; color: var(--mammo); }
+  .row .d { font-size: .74rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .row .d small { font-weight: 500; color: var(--muted); }
+  .empty { padding: 30px 16px; text-align: center; color: var(--muted); font-size: .78rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 
-  .c {
-    position: relative; flex: 0 0 214px; height: 150px; scroll-snap-align: start; border-radius: 18px; padding: 13px 14px 12px; overflow: hidden;
-    background: var(--grain), #fffaf7; box-shadow: 0 8px 22px rgba(60, 20, 60, .14); cursor: pointer; display: flex; flex-direction: column;
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease); animation: rise .5s var(--ease) both; outline: none;
-  }
-  .c:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(60, 20, 60, .2); }
-  .c.on { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--tone), 0 16px 32px rgba(60, 20, 60, .24); }
-  .c:focus-visible { box-shadow: 0 0 0 3px rgba(124, 77, 204, .5); }
-  .c .motif { position: absolute; right: -18px; top: -18px; width: 110px; height: 110px; opacity: .17; transition: transform .6s var(--ease); pointer-events: none; }
-  .c:hover .motif, .c.on .motif { transform: rotate(-8deg) scale(1.08); }
-  .c .top { display: flex; align-items: center; gap: 7px; position: relative; }
-  .c .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); flex: none; }
-  .c .kind { font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--tone); }
-  .c .flag { margin-left: auto; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #fff;
-             background: var(--ink); padding: 3px 7px; border-radius: 99px; }
-  .c h3 { position: relative; margin: 9px 0 0; font-family: var(--display); font-weight: 500; font-size: .98rem; line-height: 1.2;
-          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .c .foot { margin-top: auto; display: flex; align-items: flex-end; gap: 6px; position: relative; }
-  .c .km { font-family: var(--display); font-size: 1.45rem; line-height: 1; font-weight: 500; color: var(--ink); }
-  .c .km small { font-family: Inter, sans-serif; font-size: .64rem; color: var(--muted); font-weight: 500; margin-left: 2px; }
-  .c .acts { margin-left: auto; display: flex; gap: 5px; }
-  .c .acts a { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; transition: transform .2s var(--ease); }
-  .c .acts a:hover { transform: scale(1.1); }
-  .c .acts .go { background: var(--ink); }
-  .c .acts .call { background: rgba(43, 23, 48, .07); }
-  .t-breast { --tone: var(--rose); } .t-imaging { --tone: var(--violet); } .t-general { --tone: var(--mauve); }
+  /* ---------- details ---------- */
+  .detail { overflow-y: auto; padding: 4px 18px 18px; }
+  .detail > * { flex-shrink: 0; }
+  .back { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 6px 0; font-size: .76rem; color: var(--ink-2); font-weight: 500; }
+  .back:hover { color: var(--ink); }
+  .dcard { position: relative; margin-top: 6px; padding: 16px 16px 14px; border-radius: 18px; color: #fff; overflow: hidden;
+           background: var(--grain), linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, #2b1730)); }
+  .dcard .motif { position: absolute; right: -22px; bottom: -26px; width: 120px; height: 120px; opacity: .22; }
+  .dcard .k { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+  .dcard h2 { margin: 4px 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; position: relative; }
+  .dcard .dist { font-family: var(--display); font-size: 1.7rem; line-height: 1; position: relative; }
+  .dcard .dist small { font-family: Inter, sans-serif; font-size: .7rem; opacity: .8; margin-left: 4px; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 4px; border-radius: 14px; text-decoration: none;
+         background: #fff; border: 1px solid var(--line); font-size: .7rem; font-weight: 500; color: var(--ink-2); transition: transform .2s var(--ease), border-color .2s; }
+  .act:hover { transform: translateY(-2px); border-color: #dccbe6; }
+  .act.main { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .act.off { opacity: .4; pointer-events: none; }
+  .note { margin-top: 12px; padding: 12px 13px; border-radius: 14px; font-size: .74rem; line-height: 1.5; display: flex; gap: 10px; }
+  .note.ok { background: #fdeef4; color: #7a2350; }
+  .note.ask { background: #f4f0f8; color: var(--ink-2); }
+  .note b { display: block; font-size: .78rem; }
+  .note a { font-weight: 600; }
+  .facts { margin: 12px 0 0; font-size: .76rem; }
+  .facts div { display: flex; gap: 10px; padding: 8px 2px; border-bottom: 1px dashed var(--line); }
+  .facts dt { width: 62px; flex: none; color: var(--muted); }
+  .facts dd { margin: 0; color: var(--ink-2); }
+  .tips { margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px dashed #e2d1e6; font-size: .72rem; color: var(--ink-2); line-height: 1.55; }
+  .tips b { font-family: var(--display); font-weight: 500; font-size: .9rem; color: var(--ink); }
+  .tips ol { margin: 4px 0 0; padding-left: 18px; }
 
-  .skel { flex: 0 0 214px; height: 150px; border-radius: 18px; background: linear-gradient(100deg, #f6ecec 30%, #fffaf7 50%, #f6ecec 70%) 0 0 / 300% 100%; animation: shimmer 1.3s linear infinite; }
-  @keyframes shimmer { to { background-position: -150% 0; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-  @keyframes enter { from { opacity: 0; transform: translateY(-8px); } }
+  /* ================= map ================= */
+  .mapwrap { position: relative; min-height: 0; }
+  #map { position: absolute; inset: 0; background: #f4e9ea; }
+  #map .leaflet-tile-pane { filter: grayscale(1) sepia(.55) hue-rotate(285deg) saturate(1.15) brightness(1.07) contrast(.86); }
+  .mapwrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 450;
+                    background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(90, 30, 80, .2) 100%), var(--grain); }
+  .legend { position: absolute; left: 14px; bottom: 14px; z-index: 460; display: flex; gap: 10px; padding: 7px 12px; border-radius: 99px;
+            background: rgba(251, 246, 243, .88); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(60, 20, 60, .14); font-size: .66rem; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; }
+  .leaflet-bar { border: none !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(60, 20, 60, .16) !important; }
+  .leaflet-bar a { background: rgba(251, 246, 243, .92) !important; color: var(--ink) !important; border-bottom-color: rgba(43, 23, 48, .08) !important; }
+  .leaflet-control-attribution { background: rgba(251, 246, 243, .75) !important; font-size: 9px; border-radius: 8px; margin: 0 14px 4px 0 !important; }
+  .fitbtn { display: grid !important; place-items: center; }
 
-  /* ---------- markers ---------- */
   .pin > div { transform-origin: 50% 100%; animation: drop .6s cubic-bezier(.3, 1.5, .5, 1) both; transition: transform .3s var(--ease); }
   .pin svg { display: block; filter: drop-shadow(0 4px 5px rgba(60, 20, 60, .35)); }
-  .pin.on > div { transform: scale(1.35) translateY(-3px); }
+  .pin.on > div { transform: scale(1.3) translateY(-2px); }
   .pin.on::before { content: ""; position: absolute; left: 50%; bottom: -4px; width: 26px; height: 10px; margin-left: -13px; border-radius: 50%;
                     background: rgba(210, 63, 132, .35); animation: halo 1.6s ease-out infinite; }
   @keyframes drop { from { opacity: 0; transform: translateY(-22px) scale(.5); } }
   @keyframes halo { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
-  .spot > div { width: 12px; height: 12px; border-radius: 50%; background: var(--mauve); border: 2.5px solid #fff; box-shadow: 0 2px 5px rgba(60, 20, 60, .3);
+  .spot > div { width: 12px; height: 12px; border-radius: 50%; background: var(--general); border: 2.5px solid #fff; box-shadow: 0 2px 5px rgba(60, 20, 60, .3);
                 transition: transform .3s var(--ease), background .3s; animation: pop .4s var(--ease) both; }
-  .spot:hover > div { transform: scale(1.3); }
-  .spot.on > div { transform: scale(1.7); background: var(--ink); }
+  .spot:hover > div, .spot.on > div { transform: scale(1.6); background: var(--ink); }
   @keyframes pop { from { transform: scale(0); } }
   .me { width: 16px; height: 16px; border-radius: 50%; background: #3b7bea; border: 3px solid #fff; animation: pulse 2.2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59, 123, 234, .5); } 70% { box-shadow: 0 0 0 18px rgba(59, 123, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 123, 234, 0); } }
-  .region-name { font-family: var(--display); font-style: italic; font-size: 15px; letter-spacing: .5em; color: rgba(90, 40, 90, .38); white-space: nowrap; text-transform: uppercase; pointer-events: none; }
+  .region-name { font-family: var(--display); font-style: italic; font-size: 14px; letter-spacing: .5em; color: rgba(90, 40, 90, .35); white-space: nowrap; text-transform: uppercase; }
   .leaflet-tooltip.lbl { background: var(--ink); color: #fff; border: none; border-radius: 99px; padding: 3px 10px; font: 500 11px Inter, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
   .leaflet-tooltip.lbl::before { display: none; }
 
-  .toast { top: 16px; left: 50%; transform: translate(-50%, -20px); opacity: 0; background: var(--ink); color: #fff; font-size: .76rem; padding: 8px 14px;
-           border-radius: 99px; transition: all .35s var(--ease); pointer-events: none; z-index: 700; }
+  .toast { position: absolute; top: 14px; left: 50%; z-index: 700; transform: translate(-50%, -16px); opacity: 0; pointer-events: none;
+           background: var(--ink); color: #fff; font-size: .76rem; padding: 8px 14px; border-radius: 99px; transition: all .35s var(--ease); white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 680px) {
-    .plate { padding: 8px 12px 8px 8px; } .seal { width: 34px; height: 34px; } h1 { font-size: 1.05rem; }
-    .search { top: 80px; left: 16px; right: 16px; width: auto; } .toggles { top: auto; bottom: 186px; }
-    .where { display: none; } .c { flex-basis: 190px; } .leaflet-top.leaflet-right { top: 130px; }
+  @media (max-width: 700px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 38% 1fr; }
+    .mapwrap { order: -1; } aside { border-right: none; border-top: 1px solid var(--line); }
+    .brand { display: none; } .cta { margin-top: 12px; } .legend { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="stage">
-  <div id="map"></div>
-
-  <div class="float plate">
-    <svg class="seal" viewBox="0 0 46 46" aria-hidden="true">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2569a"/><stop offset="1" stop-color="#7c4dcc"/></linearGradient></defs>
-      <circle cx="23" cy="23" r="22" fill="url(#sg)"/>
-      <circle cx="23" cy="23" r="18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="1.5 3"/>
-      <path d="M16 34 L26.4 18.6 A5 5.6 0 1 0 19.6 18.6 L30 34" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div>
-      <div class="kicker">Region 12</div>
-      <h1>Breast care <em>nearby</em></h1>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 46 46" aria-hidden="true">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2569a"/><stop offset="1" stop-color="#7a4fd0"/></linearGradient></defs>
+        <circle cx="23" cy="23" r="22" fill="url(#sg)"/>
+        <circle cx="23" cy="23" r="18" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="1.5 3"/>
+        <path d="M16 34 L26.4 18.6 A5 5.6 0 1 0 19.6 18.6 L30 34" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="kicker">Region 12 · Soccsksargen</div><h1>Breast care <em>nearby</em></h1></div>
     </div>
-  </div>
 
-  <div class="float toggles" id="toggles" role="group" aria-label="Show on map"></div>
-
-  <form class="float search" id="search" role="search">
-    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#9a8aa2" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="#9a8aa2" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <input id="q" placeholder="Your town or a hospital" autocomplete="off" aria-label="Town or hospital">
-    <button type="button" class="iconbtn ghost" id="locate" title="Use my location" aria-label="Use my location">
-      <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <button class="cta" id="findMammo">
+      <span class="ring"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg></span>
+      <span><b>Find a mammogram</b><small>Nearest place that offers one</small></span>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button type="submit" class="iconbtn" title="Search" aria-label="Search">
-      <svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </form>
-  <div class="float where" id="where"></div>
-  <div class="float toast" id="toast" role="status"></div>
 
-  <div class="float rail-wrap">
-    <button class="nav prev" id="prev" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2b1730" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="rail" id="rail"></div>
-    <button class="nav next" id="next" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#2b1730" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <form class="search" id="search" role="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#998aa1" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="#998aa1" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="q" placeholder="Your town or a hospital" autocomplete="off" aria-label="Town or hospital">
+      <button type="button" class="sbtn" id="locate" title="Use my location" aria-label="Use my location">
+        <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="#3b7bea"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#3b7bea" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="#3b7bea" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Type of place"></div>
+
+    <div class="views">
+      <section class="view" id="listView">
+        <div class="sortnote" id="sortnote"></div>
+        <ul class="list" id="list"></ul>
+      </section>
+      <section class="view detail off-right" id="detailView" aria-live="polite"></section>
+    </div>
+  </aside>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--mammo)"></i>Mammogram</span>
+      <span><i style="background:var(--breast)"></i>Cancer care</span>
+      <span><i style="background:var(--imaging)"></i>Diagnostic</span>
+      <span><i style="background:var(--general)"></i>Hospital</span>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
   </div>
 </div>
 
 <script>
-// Region 12 facilities saved from OpenStreetMap by fetch_region12.py; hospital_map.py fills this in.
+// Region 12 facilities saved from OpenStreetMap (fetch_region12.py), with mammography sources merged in by hospital_map.py.
 const REGION = /*REGION_DATA*/[];
 const HOME = { lat: 6.5008, lon: 124.8469, label: "Koronadal" };
 const BOX = { s: 5.3, n: 7.8, w: 123.8, e: 126.1 };
@@ -209,32 +220,36 @@ const OVERPASS = [
   "https://overpass.private.coffee/api/interpreter",
 ];
 
-const TIERS = {
-  breast:  { rank: 0, color: "#d23f84", label: "Breast care" },
-  imaging: { rank: 1, color: "#7c4dcc", label: "Diagnostics" },
-  general: { rank: 2, color: "#8d7a96", label: "Hospitals" },
+const TYPES = {
+  mammo:   { color: "#d23f84", tab: "Mammogram",   kind: "Mammogram available" },
+  breast:  { color: "#9b3592", tab: "Cancer care", kind: "Cancer care" },
+  imaging: { color: "#6d55d6", tab: "Diagnostic",  kind: "Diagnostic centre" },
+  general: { color: "#8d7a96", tab: "Hospital",    kind: "Hospital" },
 };
-const KIND = { breast: "Breast & cancer", imaging: "Diagnostic", general: "Hospital" };
 const GLYPH = {
-  breast:  (s = "#fff", w = 2) => `<path d="M-3.4 6 L1.9 -1.6 A2.6 3 0 1 0 -1.9 -1.6 L3.4 6" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
-  imaging: (s = "#fff", w = 1.8) => `<circle r="4.2" fill="none" stroke="${s}" stroke-width="${w}"/><circle r="1.6" fill="${s}"/>`,
-  general: (s = "#fff") => `<path d="M-1.4 -4.5h2.8v3.1h3.1v2.8h-3.1v3.1h-2.8v-3.1h-3.1v-2.8h3.1z" fill="${s}"/>`,
+  mammo:   '<circle r="4.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="2.2" fill="none" stroke="#fff" stroke-width="1.5"/><circle r=".9" fill="#fff"/>',
+  breast:  '<path d="M-3.4 6 L1.9 -1.6 A2.6 3 0 1 0 -1.9 -1.6 L3.4 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  imaging: '<rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M-2 1.5 0 -1 2 1.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  general: '<path d="M-1.4 -4.5h2.8v3.1h3.1v2.8h-3.1v3.1h-2.8v-3.1h-3.1v-2.8h3.1z" fill="#fff"/>',
 };
-// large faded artwork in each card's corner
 const MOTIF = {
-  breast:  `<svg class="motif" viewBox="-12 -12 24 24"><path d="M-6 10 L3.4 -2.6 A4.6 5.2 0 1 0 -3.4 -2.6 L6 10" fill="none" stroke="#d23f84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  imaging: `<svg class="motif" viewBox="-12 -12 24 24"><g fill="none" stroke="#7c4dcc" stroke-width=".9"><circle r="3"/><circle r="6"/><circle r="9"/><circle r="11.5" stroke-dasharray="1 2"/></g></svg>`,
-  general: `<svg class="motif" viewBox="-12 -12 24 24"><path d="M-3 -10h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="none" stroke="#8d7a96" stroke-width="1.2"/></svg>`,
+  mammo:   '<g fill="none" stroke="#fff" stroke-width=".9"><circle r="3"/><circle r="6"/><circle r="9"/><circle r="11.5" stroke-dasharray="1 2"/></g>',
+  breast:  '<path d="M-6 10 L3.4 -2.6 A4.6 5.2 0 1 0 -3.4 -2.6 L6 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  imaging: '<rect x="-9" y="-9" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M-5 3 0 -3 5 3" fill="none" stroke="#fff" stroke-width="1.2"/>',
+  general: '<path d="M-3 -10h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="none" stroke="#fff" stroke-width="1.2"/>',
 };
-const ICON = {
-  go: '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="#fff"/></svg>',
-  call: '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#2b1730"/></svg>',
+const SVG = {
+  go: '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="currentColor"/></svg>',
+  call: '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>',
+  web: '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="10" fill="#d23f84"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ask: '<svg width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="10" fill="#8d7a96"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 
 /* ---------- map ---------- */
-const map = L.map("map", { zoomControl: false, zoomSnap: 0.25, wheelPxPerZoomLevel: 90 }).setView([HOME.lat, HOME.lon], 8.5);
+const map = L.map("map", { zoomControl: false, zoomSnap: 0.25 }).setView([HOME.lat, HOME.lon], 8.5);
 map.attributionControl.setPrefix("");
-L.control.zoom({ position: "topright" }).addTo(map);
+L.control.zoom({ position: "bottomright" }).addTo(map);
 const FitControl = L.Control.extend({
   onAdd() {
     const bar = L.DomUtil.create("div", "leaflet-bar");
@@ -243,8 +258,7 @@ const FitControl = L.Control.extend({
     return bar;
   },
 });
-new FitControl({ position: "topright" }).addTo(map);
-
+new FitControl({ position: "bottomright" }).addTo(map);
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
@@ -264,40 +278,32 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const inRegion = (c) => c.lat > BOX.s && c.lat < BOX.n && c.lon > BOX.w && c.lon < BOX.e;
 const fmtKm = (d) => d < 10 ? d.toFixed(1) : String(Math.round(d));
+const typeOf = (p) => p.mammo ? "mammo" : p.tier;
+const icon = (t, size = 16) => `<svg width="${size}" height="${size}" viewBox="-7 -7 14 14">${GLYPH[t]}</svg>`;
 function km(a, b) {
   const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(h));
 }
 function classify(text) {
-  if (/oncolog|mammo|breast|cancer/i.test(text)) return "breast";
+  if (/mammo/i.test(text)) return "breast";
+  if (/oncolog|breast|cancer/i.test(text)) return "breast";
   if (/radiolog|imaging|diagnostic|x-?ray|ultrasound/i.test(text)) return "imaging";
   return "general";
 }
 let toastTimer;
 function toast(msg) {
   const t = $("toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3400);
 }
 async function fetchWithTimeout(url, options, ms) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, { ...options, signal: ctl.signal }); } finally { clearTimeout(timer); }
 }
-
-function markerFor(p, i) {
-  if (p.tier === "general") {
-    return L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "spot", html: "<div></div>", iconSize: [12, 12], iconAnchor: [6, 6] }) });
-  }
-  const c = TIERS[p.tier].color;
-  return L.marker([p.lat, p.lon], {
-    zIndexOffset: 1000 - TIERS[p.tier].rank * 100,
-    icon: L.divIcon({
-      className: "pin", iconSize: [32, 42], iconAnchor: [16, 41],
-      html: `<div style="animation-delay:${200 + i * 70}ms"><svg width="32" height="42" viewBox="0 0 30 40">
-        <path d="M15 39C15 39 2 24.5 2 14a13 13 0 0 1 26 0c0 10.5-13 25-13 25z" fill="${c}" stroke="#fff" stroke-width="2"/>
-        <circle cx="15" cy="14" r="8.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="1.2 2"/>
-        <g transform="translate(15 14)">${GLYPH[p.tier]()}</g></svg></div>`,
-    }),
+function getPosition(ms) {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition((p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }), () => resolve(null), { timeout: ms });
   });
 }
 
@@ -315,7 +321,8 @@ async function liveNear(c) {
         const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
         if (!t.name || lat == null || seen.has(t.name.toLowerCase())) return null;
         seen.add(t.name.toLowerCase());
-        return { name: t.name, lat, lon, phone: t.phone || t["contact:phone"],
+        const addr = [t["addr:street"], t["addr:city"]].filter(Boolean).join(", ");
+        return { name: t.name, lat, lon, addr, phone: t.phone || t["contact:phone"], website: t.website,
                  tier: classify([t["healthcare:speciality"], t.name, t.description].join(" ")) };
       }).filter(Boolean);
     } catch (e) { /* slow or down: try the next server */ }
@@ -323,101 +330,128 @@ async function liveNear(c) {
   throw new Error("unavailable");
 }
 
-/* ---------- state + rendering ---------- */
-let origin = HOME, originLabel = HOME.label, pool = [], shown = [], selected = null, searchId = 0;
-const visible = { breast: true, imaging: true, general: true };
+/* ---------- state ---------- */
+let origin = HOME, originLabel = HOME.label, pool = [], shown = [], tab = "all", selected = null, searchId = 0, userMoved = false;
 const entries = new Map();
 
-function renderToggles() {
-  const n = (t) => pool.filter((p) => p.tier === t).length;
-  $("toggles").innerHTML = Object.entries(TIERS).map(([k, v]) =>
-    `<button class="tog" data-t="${k}" aria-pressed="${visible[k]}"><span class="ic" style="background:${v.color}">
-       <svg width="14" height="14" viewBox="-7 -7 14 14">${GLYPH[k]()}</svg></span>${v.label}<b>${n(k)}</b></button>`).join("");
-  $("toggles").querySelectorAll(".tog").forEach((b) => b.onclick = () => {
-    visible[b.dataset.t] = !visible[b.dataset.t];
-    if (!Object.values(visible).some(Boolean)) visible[b.dataset.t] = true;   // never hide everything
-    render(true);
+function markerFor(p, i) {
+  const t = typeOf(p);
+  if (t === "general") return L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "spot", html: "<div></div>", iconSize: [12, 12], iconAnchor: [6, 6] }) });
+  return L.marker([p.lat, p.lon], {
+    zIndexOffset: t === "mammo" ? 2000 : 1000,
+    icon: L.divIcon({
+      className: "pin", iconSize: [32, 42], iconAnchor: [16, 41],
+      html: `<div style="animation-delay:${150 + i * 60}ms"><svg width="32" height="42" viewBox="0 0 30 40">
+        <path d="M15 39C15 39 2 24.5 2 14a13 13 0 0 1 26 0c0 10.5-13 25-13 25z" fill="${TYPES[t].color}" stroke="#fff" stroke-width="2"/>
+        <g transform="translate(15 14)">${GLYPH[t]}</g></svg></div>`,
+    }),
   });
 }
 
+function renderTabs() {
+  const count = (k) => k === "all" ? pool.length : pool.filter((p) => typeOf(p) === k).length;
+  const items = [["all", "All", null], ...Object.entries(TYPES).map(([k, v]) => [k, v.tab, v.color])];
+  $("tabs").innerHTML = items.map(([k, label, color]) =>
+    `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${color ? `<i style="background:${color}"></i>` : ""}${label} <span>${count(k)}</span></button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => { tab = b.dataset.k; showList(); render(true); });
+}
+
 function render(fit) {
-  shown = pool.filter((p) => visible[p.tier]).sort((a, b) => TIERS[a.tier].rank - TIERS[b.tier].rank || a.dist - b.dist);
-  const closest = shown.filter((p) => p.tier !== "general").sort((a, b) => a.dist - b.dist)[0];
-  renderToggles();
+  shown = pool.filter((p) => tab === "all" || typeOf(p) === tab).sort((a, b) => a.dist - b.dist);
+  renderTabs();
+  $("sortnote").innerHTML = `Nearest to <b>${esc(originLabel)}</b> first`;
 
   layer.clearLayers(); entries.clear();
   L.marker([origin.lat, origin.lon], { interactive: false, zIndexOffset: 3000,
     icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }) }).addTo(layer);
 
-  const rail = $("rail");
-  rail.innerHTML = "";
+  const list = $("list");
+  list.innerHTML = shown.length ? "" : '<li class="empty">Nothing of this kind nearby.</li>';
   shown.forEach((p, i) => {
+    const t = typeOf(p);
     const m = markerFor(p, i).addTo(layer);
-    m.bindTooltip(esc(p.name), { className: "lbl", direction: "top", offset: p.tier === "general" ? [0, -8] : [0, -40] });
-    m.on("click", () => select(p, false));
+    m.bindTooltip(esc(p.name), { className: "lbl", direction: "top", offset: t === "general" ? [0, -8] : [0, -40] });
+    m.on("click", () => openDetail(p, false));
 
-    const card = document.createElement("article");
-    card.className = `c t-${p.tier}`;
-    card.tabIndex = 0;
-    card.style.animationDelay = Math.min(i, 8) * 45 + "ms";
-    const phone = p.phone && p.phone.split(/[;,]/)[0];
-    card.innerHTML = `${MOTIF[p.tier]}
-      <div class="top"><span class="dot"><svg width="13" height="13" viewBox="-7 -7 14 14">${GLYPH[p.tier]()}</svg></span>
-        <span class="kind">${KIND[p.tier]}</span>${p === closest ? '<span class="flag">Closest</span>' : ""}</div>
-      <h3>${esc(p.name)}</h3>
-      <div class="foot"><div class="km">${fmtKm(p.dist)}<small>km</small></div>
-        <div class="acts">${phone ? `<a class="call" href="tel:${esc(phone)}" title="Call" aria-label="Call">${ICON.call}</a>` : ""}
-          <a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener" title="Directions" aria-label="Directions">${ICON.go}</a></div></div>`;
-    card.onclick = (e) => { if (!e.target.closest("a")) select(p, true); };
-    card.onkeydown = (e) => { if (e.key === "Enter") select(p, true); };
-    card.onmouseenter = () => m.getElement()?.classList.add("on");
-    card.onmouseleave = () => { if (selected !== p) m.getElement()?.classList.remove("on"); };
-    rail.appendChild(card);
-    entries.set(p, { m, card });
+    const li = document.createElement("li");
+    li.className = "row"; li.tabIndex = 0;
+    li.style.animationDelay = Math.min(i, 12) * 22 + "ms";
+    li.innerHTML = `<span class="ic" style="background:${TYPES[t].color}">${icon(t)}</span>
+      <div class="tx"><div class="nm">${esc(p.name)}</div><div class="sub">${t === "mammo" ? '<span class="pill">MAMMOGRAM</span>' : TYPES[t].kind}</div></div>
+      <div class="d">${fmtKm(p.dist)} <small>km</small></div>`;
+    li.onclick = () => openDetail(p, true);
+    li.onkeydown = (e) => { if (e.key === "Enter") openDetail(p, true); };
+    li.onmouseenter = () => m.getElement()?.classList.add("on");
+    li.onmouseleave = () => { if (selected !== p) m.getElement()?.classList.remove("on"); };
+    list.appendChild(li);
+    entries.set(p, { m, li });
   });
-  rail.scrollLeft = 0;
-  updateNav();
-  selected = null;
-  $("where").innerHTML = originLabel === HOME.label ? "" : `Nearest to <b>${esc(originLabel)}</b>`;
-  $("where").classList.toggle("on", originLabel !== HOME.label);
+  if (selected && !entries.has(selected)) selected = null;
   if (fit) fitAll();
 }
 
-function select(p, fly) {
+/* ---------- details ---------- */
+function openDetail(p, fly) {
+  if (!entries.has(p)) { tab = "all"; render(false); }
+  if (selected && entries.get(selected)) entries.get(selected).m.getElement()?.classList.remove("on");
+  selected = p;
+  const { m } = entries.get(p);
+  m.getElement()?.classList.add("on");
+
+  const t = typeOf(p), tone = TYPES[t].color;
+  const phone = p.phone && p.phone.split(/[;,]/)[0].trim();
+  const web = p.website && (/^https?:/.test(p.website) ? p.website : "https://" + p.website);
+  const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+  const mammoNote = p.mammo
+    ? `<div class="note ok">${SVG.check}<div><b>Offers mammograms</b>${esc(p.mammo.note)} <a href="${esc(p.mammo.source)}" target="_blank" rel="noopener">Source</a></div></div>`
+    : `<div class="note ask">${SVG.ask}<div><b>Mammogram not confirmed</b>Call and ask if they do mammograms or breast ultrasound.</div></div>`;
+  $("detailView").innerHTML = `
+    <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All places</button>
+    <div class="dcard" style="--tone:${tone}">
+      <svg class="motif" viewBox="-12 -12 24 24">${MOTIF[t]}</svg>
+      <div class="k">${TYPES[t].kind}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="dist">${fmtKm(p.dist)}<small>km from ${esc(originLabel)}</small></div>
+    </div>
+    <div class="acts">
+      <a class="act main" href="${dir}" target="_blank" rel="noopener">${SVG.go}Directions</a>
+      <a class="act ${phone ? "" : "off"}" href="${phone ? "tel:" + esc(phone) : "#"}">${SVG.call}${phone ? "Call" : "No phone"}</a>
+      <a class="act ${web ? "" : "off"}" href="${web ? esc(web) : "#"}" target="_blank" rel="noopener">${SVG.web}Website</a>
+    </div>
+    ${mammoNote}
+    <dl class="facts">
+      ${p.addr ? `<div><dt>Address</dt><dd>${esc(p.addr)}</dd></div>` : ""}
+      ${phone ? `<div><dt>Phone</dt><dd>${esc(p.phone)}</dd></div>` : ""}
+      <div><dt>Map</dt><dd>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</dd></div>
+    </dl>
+    <div class="tips"><b>Before you go</b>
+      <ol><li>Call to book; ask about cost and a doctor's referral.</li><li>Avoid deodorant or powder on the day.</li><li>Bring an ID and any earlier results.</li></ol>
+    </div>`;
+  $("back").onclick = showList;
+  $("listView").classList.add("off-left");
+  $("detailView").classList.remove("off-right");
+  $("detailView").scrollTop = 0;
+
+  if (fly) {
+    userMoved = true;
+    map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 14), { duration: 1.1, easeLinearity: 0.2 });
+  }
+}
+function showList() {
+  $("listView").classList.remove("off-left");
+  $("detailView").classList.add("off-right");
   if (selected && entries.get(selected)) {
     entries.get(selected).m.getElement()?.classList.remove("on");
-    entries.get(selected).card.classList.remove("on");
+    entries.get(selected).li.scrollIntoView({ block: "nearest" });
   }
-  selected = p;
-  const { m, card } = entries.get(p);
-  m.getElement()?.classList.add("on");
-  card.classList.add("on");
-  card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  if (fly) {
-    // keep the place above the card rail rather than behind it
-    const z = Math.max(map.getZoom(), 14);
-    const target = map.unproject(map.project([p.lat, p.lon], z).add([0, 70]), z);
-    map.flyTo(target, z, { duration: 1.1, easeLinearity: 0.2 });
-  }
+  selected = null;
 }
 
 function fitAll() {
-  const pts = [[origin.lat, origin.lon], ...shown.map((p) => [p.lat, p.lon])];
   map.invalidateSize();
-  if (pts.length > 1) map.flyToBounds(pts, { paddingTopLeft: [40, 140], paddingBottomRight: [60, 200], maxZoom: 13, duration: 0.9 });
+  const pts = [[origin.lat, origin.lon], ...shown.map((p) => [p.lat, p.lon])];
+  if (pts.length > 1) map.flyToBounds(pts, { padding: [36, 36], maxZoom: 13, duration: 0.8 });
 }
-
-function updateNav() {
-  const r = $("rail");
-  $("prev").disabled = r.scrollLeft < 8;
-  $("next").disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8;
-}
-$("rail").addEventListener("scroll", updateNav, { passive: true });
-$("rail").addEventListener("wheel", (e) => {   // scroll the rail sideways with a normal mouse wheel
-  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $("rail").scrollLeft += e.deltaY; }
-}, { passive: false });
-$("prev").onclick = () => $("rail").scrollBy({ left: -450, behavior: "smooth" });
-$("next").onclick = () => $("rail").scrollBy({ left: 450, behavior: "smooth" });
 
 async function setOrigin(c, label) {
   const id = ++searchId;
@@ -425,26 +459,38 @@ async function setOrigin(c, label) {
   if (REGION.length && inRegion(c)) {
     pool = REGION.map((p) => ({ ...p }));
   } else {
-    $("rail").innerHTML = '<div class="skel"></div>'.repeat(5);
+    $("list").innerHTML = '<li class="empty">Looking for hospitals near ' + esc(label) + '…</li>';
     try { pool = await liveNear(c); }
-    catch (e) { if (id === searchId) { toast("Map data is busy. Try again in a moment."); render(false); } return; }
+    catch (e) { if (id === searchId) toast("Map data is busy. Try again in a moment."); return; }
     if (id !== searchId) return;
   }
   pool.forEach((p) => { p.dist = km(c, p); });
+  showList();
   render(true);
 }
 
-/* ---------- search ---------- */
+/* ---------- actions ---------- */
+$("findMammo").onclick = async () => {
+  // start from the user's own location when they allow it
+  if (originLabel === HOME.label) {
+    toast("Finding the nearest mammogram…");
+    const pos = await getPosition(6000);
+    if (pos) await setOrigin(pos, "you");
+  }
+  tab = "mammo"; render(false);
+  const best = shown[0];
+  if (!best) return toast("No mammogram sites listed near here yet. Try a hospital and ask.");
+  openDetail(best, true);
+  toast(`${shown.length} place${shown.length > 1 ? "s" : ""} in the region list mammography`);
+};
+
 $("search").onsubmit = async (e) => {
   e.preventDefault();
   const q = $("q").value.trim();
   if (!q) return;
   $("q").blur();
   const hit = q.length > 3 && pool.find((p) => p.name.toLowerCase().includes(q.toLowerCase()));
-  if (hit) {   // a hospital's name: jump straight to it
-    if (!visible[hit.tier]) { visible[hit.tier] = true; render(false); }
-    return select(hit, true);
-  }
+  if (hit) return openDetail(hit, true);   // a hospital's name: open it
   try {
     const res = await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=" + encodeURIComponent(q), {}, 15000);
     const [place] = await res.json();
@@ -452,14 +498,10 @@ $("search").onsubmit = async (e) => {
     setOrigin({ lat: +place.lat, lon: +place.lon }, place.display_name.split(",")[0]);
   } catch (err) { toast("Search is unavailable right now"); }
 };
-$("locate").onclick = () => {
-  if (!navigator.geolocation) return toast("Location isn't available here");
+$("locate").onclick = async () => {
   toast("Finding you…");
-  navigator.geolocation.getCurrentPosition(
-    (pos) => setOrigin({ lat: pos.coords.latitude, lon: pos.coords.longitude }, "you"),
-    () => toast("Location is blocked. Type your town instead."),
-    { timeout: 10000 },
-  );
+  const pos = await getPosition(10000);
+  if (pos) setOrigin(pos, "you"); else toast("Location is blocked. Type your town instead.");
 };
 
 /* ---------- Region 12 spotlight: dim the world outside, ink the border ---------- */
@@ -471,7 +513,7 @@ fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&
     const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
     const holes = polys.map((poly) => poly[0].map(([x, y]) => [y, x]));
     L.polygon([[[-85, -180], [-85, 180], [85, 180], [85, -180]], ...holes], {
-      interactive: false, stroke: false, fillColor: "#f7ece9", fillOpacity: 0.62,
+      interactive: false, stroke: false, fillColor: "#f7ece9", fillOpacity: 0.6,
     }).addTo(backdrop);
     L.geoJSON(g, { interactive: false, style: { color: "#d23f84", weight: 7, opacity: 0.12, fill: false } }).addTo(backdrop);
     L.geoJSON(g, { interactive: false, style: { color: "#7a3a86", weight: 1.6, dashArray: "1 5", lineCap: "round", fill: false } }).addTo(backdrop);
@@ -479,8 +521,16 @@ fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&
   .catch(() => {});
 L.marker([6.95, 124.45], { interactive: false, icon: L.divIcon({ className: "", html: '<div class="region-name">Soccsksargen</div>', iconSize: [0, 0] }) }).addTo(backdrop);
 
-new ResizeObserver(() => map.invalidateSize()).observe($("map"));
-setTimeout(() => setOrigin(HOME, HOME.label), 60);
+// The pop-up animates open, so keep refitting to the final size until the user takes over the map.
+map.getContainer().addEventListener("pointerdown", () => { userMoved = true; });
+map.getContainer().addEventListener("wheel", () => { userMoved = true; }, { passive: true });
+let fitTimer;
+new ResizeObserver(() => {
+  map.invalidateSize();
+  if (!userMoved) { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); }
+}).observe($("map"));
+
+setOrigin(HOME, HOME.label);
 </script>
 </body>
 </html>
