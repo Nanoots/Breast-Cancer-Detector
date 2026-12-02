@@ -1,0 +1,832 @@
+[
+ {
+  "name": "Mindanao Doctors Hospital and Cancer Center",
+  "lat": 7.104614,
+  "lon": 124.838686,
+  "tier": "breast",
+  "addr": "Davao-Cotabato National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "way/1186119730"
+ },
+ {
+  "name": "Gensan Diagnostic Laboratory",
+  "lat": 6.113237,
+  "lon": 125.179222,
+  "tier": "imaging",
+  "addr": "Plaza Nova 1 Irineo Santiago Boulevard",
+  "phone": null,
+  "website": null,
+  "osm": "node/8213086018"
+ },
+ {
+  "name": "Human Index Diagnostic Wellness Solution",
+  "lat": 6.121944,
+  "lon": 125.190042,
+  "tier": "imaging",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/5170177822"
+ },
+ {
+  "name": "Koronadal Diagnostic Center",
+  "lat": 6.491707,
+  "lon": 124.838633,
+  "tier": "imaging",
+  "addr": "Emilio F. Aguinaldo Street Koronadal City",
+  "phone": null,
+  "website": null,
+  "osm": "way/1474339141"
+ },
+ {
+  "name": "Midsayap Diagnostic Hospital (MDC)",
+  "lat": 7.209174,
+  "lon": 124.537684,
+  "tier": "imaging",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/4414081395"
+ },
+ {
+  "name": "Sarillo Medical & Diagnostic Center",
+  "lat": 6.821164,
+  "lon": 124.894052,
+  "tier": "imaging",
+  "addr": "M'lang-Tulunan National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "node/10312265409"
+ },
+ {
+  "name": "Aleosan District Hospital",
+  "lat": 7.166281,
+  "lon": 124.572974,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/823940780"
+ },
+ {
+  "name": "Allah Valley Medical Specialists Center Incorporated",
+  "lat": 6.478567,
+  "lon": 124.86758,
+  "tier": "general",
+  "addr": "General Santos Drive Koronadal City",
+  "phone": "+63 949 163 1598",
+  "website": null,
+  "osm": "way/315695271"
+ },
+ {
+  "name": "Aniceto T. Pesante, Sr. Memorial Hospital",
+  "lat": 7.188672,
+  "lon": 124.536806,
+  "tier": "general",
+  "addr": "Pioneer Street",
+  "phone": "+63 642299177",
+  "website": null,
+  "osm": "way/1364396008"
+ },
+ {
+  "name": "Antipas Medical Specialists Hospital",
+  "lat": 7.244248,
+  "lon": 125.055919,
+  "tier": "general",
+  "addr": "Antipas",
+  "phone": null,
+  "website": null,
+  "osm": "way/653870260"
+ },
+ {
+  "name": "Arakan Valley District Hospital",
+  "lat": 7.241358,
+  "lon": 125.063229,
+  "tier": "general",
+  "addr": "Antipas",
+  "phone": null,
+  "website": null,
+  "osm": "way/945015087"
+ },
+ {
+  "name": "Auguis Clinic & Hospital",
+  "lat": 6.112977,
+  "lon": 125.167771,
+  "tier": "general",
+  "addr": "General Santos",
+  "phone": null,
+  "website": null,
+  "osm": "way/274461174"
+ },
+ {
+  "name": "Birhen sa Regla Medical Clinic and Hospital",
+  "lat": 6.793529,
+  "lon": 124.893754,
+  "tier": "general",
+  "addr": "Tulunan-Datu Paglas National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "node/9115669646"
+ },
+ {
+  "name": "Bontuyan Medical Clinic & Hospital",
+  "lat": 6.220665,
+  "lon": 125.064167,
+  "tier": "general",
+  "addr": "B. Bayan Sr. Street Polomolok",
+  "phone": null,
+  "website": null,
+  "osm": "way/1060915511"
+ },
+ {
+  "name": "CEM Medical Specialist Hospital",
+  "lat": 6.945518,
+  "lon": 124.887749,
+  "tier": "general",
+  "addr": "M'lang",
+  "phone": null,
+  "website": null,
+  "osm": "node/13813320038"
+ },
+ {
+  "name": "Carmen Municipal Hospital",
+  "lat": 7.20356,
+  "lon": 124.798889,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/13132311312"
+ },
+ {
+  "name": "Cotabato Provincial Hospital",
+  "lat": 7.057423,
+  "lon": 124.972267,
+  "tier": "general",
+  "addr": "Kidapawan City",
+  "phone": "+63 930 256 7522",
+  "website": null,
+  "osm": "way/979916107"
+ },
+ {
+  "name": "Cruzado Medical Clinic and Hospital",
+  "lat": 7.055686,
+  "lon": 124.675928,
+  "tier": "general",
+  "addr": "119 Fidel Flores Street",
+  "phone": null,
+  "website": null,
+  "osm": "way/827994511"
+ },
+ {
+  "name": "Dantom Doctors' Hospital, Incorporated",
+  "lat": 6.416285,
+  "lon": 124.771922,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/1382759781"
+ },
+ {
+  "name": "District Hospital",
+  "lat": 6.462615,
+  "lon": 124.32223,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/795504999"
+ },
+ {
+  "name": "Domingo Tamondong Memorial Hospital",
+  "lat": 6.67799,
+  "lon": 124.564967,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/315701346"
+ },
+ {
+  "name": "Dr. Amado B. Diaz Hospital",
+  "lat": 7.189292,
+  "lon": 124.530801,
+  "tier": "general",
+  "addr": "Roosevelt Avenue Midsayap",
+  "phone": "+63 83 552 1357",
+  "website": null,
+  "osm": "way/462582430"
+ },
+ {
+  "name": "Dr. Arturo P. Pingoy Medical Center",
+  "lat": 6.505258,
+  "lon": 124.836963,
+  "tier": "general",
+  "addr": "General Santos Drive Koronadal City",
+  "phone": "+63 83 228 2202;+63 917 409 0537",
+  "website": "http://dappmc.com",
+  "osm": "way/55333229"
+ },
+ {
+  "name": "Dr. Jorge P. Royeca Hospital",
+  "lat": 6.126157,
+  "lon": 125.18582,
+  "tier": "general",
+  "addr": "Amado Fenequito Street General Santos City",
+  "phone": "+63 83 552 1357",
+  "website": null,
+  "osm": "way/629319590"
+ },
+ {
+  "name": "Dr. Ramon Pesante Clinic and Hospital",
+  "lat": 7.241175,
+  "lon": 124.519259,
+  "tier": "general",
+  "addr": "Davao-Cotabato National Highway Libungan",
+  "phone": null,
+  "website": null,
+  "osm": "way/1330784639"
+ },
+ {
+  "name": "Galinato Family Clinic and Hospital",
+  "lat": 6.631219,
+  "lon": 124.599101,
+  "tier": "general",
+  "addr": "Valencia Street",
+  "phone": "+63 644710019 ;+63 644711403",
+  "website": null,
+  "osm": "way/664565120"
+ },
+ {
+  "name": "General Santos Doctors Hospital",
+  "lat": 6.120097,
+  "lon": 125.178357,
+  "tier": "general",
+  "addr": "General Santos",
+  "phone": null,
+  "website": null,
+  "osm": "way/277071242"
+ },
+ {
+  "name": "Gensan Medical Center",
+  "lat": 6.0825,
+  "lon": 125.147672,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/10542900110"
+ },
+ {
+  "name": "Glan Medicare Community Hospital",
+  "lat": 5.820758,
+  "lon": 125.209998,
+  "tier": "general",
+  "addr": "D. Cania Street Glan",
+  "phone": null,
+  "website": null,
+  "osm": "way/338466268"
+ },
+ {
+  "name": "Heramil Hospital",
+  "lat": 6.217598,
+  "lon": 125.067797,
+  "tier": "general",
+  "addr": "Cannery Road Polomolok",
+  "phone": null,
+  "website": null,
+  "osm": "way/317473184"
+ },
+ {
+  "name": "Holy Nazarene Clinic and Hospital",
+  "lat": 6.629343,
+  "lon": 124.598865,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/142750503"
+ },
+ {
+  "name": "Howard Hubbard Memorial Hospital",
+  "lat": 6.246802,
+  "lon": 125.094556,
+  "tier": "general",
+  "addr": "Polomolok",
+  "phone": "+63 83 500 2183",
+  "website": null,
+  "osm": "way/302985291"
+ },
+ {
+  "name": "Immaculate Concepcion Hospital",
+  "lat": 6.701066,
+  "lon": 124.73885,
+  "tier": "general",
+  "addr": "President Quirino",
+  "phone": null,
+  "website": null,
+  "osm": "way/1379453397"
+ },
+ {
+  "name": "Isulan Doctor's Specialist Center",
+  "lat": 6.637153,
+  "lon": 124.599043,
+  "tier": "general",
+  "addr": "Tacurong-Isulan Highway Isulan",
+  "phone": null,
+  "website": null,
+  "osm": "way/142750285"
+ },
+ {
+  "name": "Javelosa Hospital",
+  "lat": 6.37434,
+  "lon": 124.749426,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/7106084186"
+ },
+ {
+  "name": "Kabacan Polymedic Cooperative Hospital",
+  "lat": 7.105949,
+  "lon": 124.831847,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/1416341284"
+ },
+ {
+  "name": "Khalifa District Hospital",
+  "lat": 6.648954,
+  "lon": 124.066758,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/6081454614"
+ },
+ {
+  "name": "Kiamba District Hospital",
+  "lat": 5.988435,
+  "lon": 124.622592,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/315833864"
+ },
+ {
+  "name": "Kidapawan City Hospital",
+  "lat": 7.007765,
+  "lon": 125.088808,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/742448998"
+ },
+ {
+  "name": "Kidapawan Medical Specialist Center",
+  "lat": 7.021853,
+  "lon": 125.093558,
+  "tier": "general",
+  "addr": "Datu Joseph Sibug Avenue",
+  "phone": "+63 645771749",
+  "website": null,
+  "osm": "way/315834243"
+ },
+ {
+  "name": "Lake Sebu Community Health Care Complex",
+  "lat": 6.228551,
+  "lon": 124.718791,
+  "tier": "general",
+  "addr": "Lake Sebu",
+  "phone": null,
+  "website": null,
+  "osm": "way/704905559"
+ },
+ {
+  "name": "Landero Clinic and Hospital",
+  "lat": 6.37402,
+  "lon": 124.746042,
+  "tier": "general",
+  "addr": "85 Rizal Street",
+  "phone": null,
+  "website": null,
+  "osm": "way/1327150072"
+ },
+ {
+  "name": "Lu Clinic and Hospital",
+  "lat": 6.689668,
+  "lon": 124.681181,
+  "tier": "general",
+  "addr": "Tacurong-President Quirino National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "node/6207141299"
+ },
+ {
+  "name": "M'lang Doctors",
+  "lat": 6.946071,
+  "lon": 124.884532,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/4694408216"
+ },
+ {
+  "name": "M'lang Good Samaritan Hospital",
+  "lat": 6.872593,
+  "lon": 124.895601,
+  "tier": "general",
+  "addr": "M'lang-Tulunan National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "way/1548893898"
+ },
+ {
+  "name": "MLANG POLYMEDIC HOSPITAL, INC.",
+  "lat": 6.944897,
+  "lon": 124.886764,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/13813274033"
+ },
+ {
+  "name": "MMC Thyroid Center",
+  "lat": 6.24761,
+  "lon": 124.809872,
+  "tier": "general",
+  "addr": "Surallah-T'Boli Road",
+  "phone": null,
+  "website": null,
+  "osm": "node/6694083985"
+ },
+ {
+  "name": "Madonna Medical Center",
+  "lat": 7.021193,
+  "lon": 125.089608,
+  "tier": "general",
+  "addr": "M. L. Quezon Boulevard Kidapawan",
+  "phone": null,
+  "website": null,
+  "osm": "way/315836847"
+ },
+ {
+  "name": "Maitum Municipal Hospital",
+  "lat": 6.062147,
+  "lon": 124.494469,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "relation/16147369"
+ },
+ {
+  "name": "Makilala Medical Specialist Hospital",
+  "lat": 6.957014,
+  "lon": 125.091688,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/1226394033"
+ },
+ {
+  "name": "Makilala Midway Hospital",
+  "lat": 6.954185,
+  "lon": 125.095352,
+  "tier": "general",
+  "addr": "Davao-Cotabato National Highway Makilala",
+  "phone": "+63 64 278 3686",
+  "website": null,
+  "osm": "way/785720592"
+ },
+ {
+  "name": "Malungon Municipal Hospital",
+  "lat": 6.376238,
+  "lon": 125.273292,
+  "tier": "general",
+  "addr": "Pioneer Street Malungon",
+  "phone": null,
+  "website": null,
+  "osm": "way/471671135"
+ },
+ {
+  "name": "Manuel Medical Hospital",
+  "lat": 7.024322,
+  "lon": 125.086448,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/315836885"
+ },
+ {
+  "name": "Medical Mission Group Hospital Services Cooperative of Tacurong",
+  "lat": 6.694119,
+  "lon": 124.675856,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/907605166"
+ },
+ {
+  "name": "Midsayap Community Doctors Hospital",
+  "lat": 7.204189,
+  "lon": 124.541778,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/4414092992"
+ },
+ {
+  "name": "Midway Hospital",
+  "lat": 7.009889,
+  "lon": 125.091376,
+  "tier": "general",
+  "addr": "Osmeña Drive Kidapawan City",
+  "phone": null,
+  "website": null,
+  "osm": "way/263351636"
+ },
+ {
+  "name": "Mindanao Medical Center",
+  "lat": 6.128078,
+  "lon": 125.15986,
+  "tier": "general",
+  "addr": "Leopoldo Dacera Sr. Avenue",
+  "phone": null,
+  "website": null,
+  "osm": "way/369378235"
+ },
+ {
+  "name": "Mlang District Hospital",
+  "lat": 6.948112,
+  "lon": 124.878737,
+  "tier": "general",
+  "addr": "J. P. Rizal Street Cotabato",
+  "phone": null,
+  "website": null,
+  "osm": "way/875900195"
+ },
+ {
+  "name": "Moorehouse Hospital",
+  "lat": 6.246887,
+  "lon": 124.810231,
+  "tier": "general",
+  "addr": "Surallah-T'Boli Road",
+  "phone": null,
+  "website": null,
+  "osm": "way/690209995"
+ },
+ {
+  "name": "Mount of Blessings Hospital",
+  "lat": 7.244202,
+  "lon": 124.515,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/315837644"
+ },
+ {
+  "name": "Norala District Hospital",
+  "lat": 6.522464,
+  "lon": 124.661366,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "relation/13182690"
+ },
+ {
+  "name": "Peuriculture Hospital",
+  "lat": 6.113568,
+  "lon": 125.171195,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/275377777"
+ },
+ {
+  "name": "R. O. Diagan Community Hospital",
+  "lat": 6.114429,
+  "lon": 125.167154,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/315695318"
+ },
+ {
+  "name": "Roel I. Senador M. D. Memorial Hospital",
+  "lat": 6.339642,
+  "lon": 124.9513,
+  "tier": "general",
+  "addr": "M. Roxas Street Tupi",
+  "phone": null,
+  "website": null,
+  "osm": "way/1283647255"
+ },
+ {
+  "name": "Rogelio M. Garcia Memorial Hospital",
+  "lat": 6.328447,
+  "lon": 124.954375,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/4800372427"
+ },
+ {
+  "name": "Roldan Hospital",
+  "lat": 6.946424,
+  "lon": 124.886777,
+  "tier": "general",
+  "addr": "M.H. del Pilar Street",
+  "phone": null,
+  "website": null,
+  "osm": "way/827282958"
+ },
+ {
+  "name": "Romualdez Katiku Community Hospital",
+  "lat": 6.756668,
+  "lon": 124.723312,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/5243668521"
+ },
+ {
+  "name": "Saint Elizabeth Hospital",
+  "lat": 6.118244,
+  "lon": 125.179992,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/267606370"
+ },
+ {
+  "name": "Saint Louis Hospital",
+  "lat": 6.67843,
+  "lon": 124.666889,
+  "tier": "general",
+  "addr": "Tacurong",
+  "phone": null,
+  "website": null,
+  "osm": "way/784831060"
+ },
+ {
+  "name": "Sarangani Provincial Hospital - Maitum",
+  "lat": 6.062641,
+  "lon": 124.494448,
+  "tier": "general",
+  "addr": "Kiayap Road",
+  "phone": "+63838930029;+639467096618",
+  "website": null,
+  "osm": "relation/16147368"
+ },
+ {
+  "name": "Soccsksargen General Hospital",
+  "lat": 6.365098,
+  "lon": 124.734572,
+  "tier": "general",
+  "addr": "Surallah",
+  "phone": null,
+  "website": null,
+  "osm": "way/705519477"
+ },
+ {
+  "name": "Socomedics Medical Center",
+  "lat": 6.491781,
+  "lon": 124.84525,
+  "tier": "general",
+  "addr": "Cayetano S. Arellano Avenue Koronadal City",
+  "phone": "(083) 228-8202",
+  "website": null,
+  "osm": "way/315838856"
+ },
+ {
+  "name": "Socsargen County Hospital",
+  "lat": 6.118355,
+  "lon": 125.189831,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/267627490"
+ },
+ {
+  "name": "Sorilla Medical and Maternity Clinic Hospital",
+  "lat": 6.824087,
+  "lon": 124.895035,
+  "tier": "general",
+  "addr": "M'lang-Tulunan National Highway",
+  "phone": null,
+  "website": null,
+  "osm": "node/12761701904"
+ },
+ {
+  "name": "South Cotabato Provincial Hospital",
+  "lat": 6.49286,
+  "lon": 124.839039,
+  "tier": "general",
+  "addr": "Emilio F. Aguinaldo Street Koronadal City",
+  "phone": "+6383 2284571",
+  "website": null,
+  "osm": "way/53141663"
+ },
+ {
+  "name": "St. Michael Hospital",
+  "lat": 7.106614,
+  "lon": 124.827953,
+  "tier": "general",
+  "addr": "Kabacan",
+  "phone": null,
+  "website": null,
+  "osm": "node/6386858589"
+ },
+ {
+  "name": "Sultan Kudarat Doctor's Hospital",
+  "lat": 6.686422,
+  "lon": 124.674635,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/6167541691"
+ },
+ {
+  "name": "Sultan Kudarat Provincial Hospital",
+  "lat": 6.643943,
+  "lon": 124.607952,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/142749991"
+ },
+ {
+  "name": "Tamondong Hospital",
+  "lat": 6.423002,
+  "lon": 124.779457,
+  "tier": "general",
+  "addr": "Banga",
+  "phone": null,
+  "website": null,
+  "osm": "way/317472742"
+ },
+ {
+  "name": "Tiburcio Aquino Memorial Hospital",
+  "lat": 5.988448,
+  "lon": 124.63356,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/983876895"
+ },
+ {
+  "name": "United Doctors Hospital of Kidapawan",
+  "lat": 7.004044,
+  "lon": 125.087577,
+  "tier": "general",
+  "addr": "M. L. Quezon Boulevard Kidapawan",
+  "phone": null,
+  "website": null,
+  "osm": "node/1226394027"
+ },
+ {
+  "name": "University of Southern Mindanao Hospital",
+  "lat": 7.122588,
+  "lon": 124.830191,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "way/501132409"
+ },
+ {
+  "name": "WEST RHU",
+  "lat": 6.11121,
+  "lon": 125.170984,
+  "tier": "general",
+  "addr": null,
+  "phone": null,
+  "website": null,
+  "osm": "node/9679504414"
+ }
+]

@@ -2,16 +2,27 @@
 GIS map of nearby hospitals with breast cancer care or mammography, shown in a
 pop-up dialog from app.py.
 
-The map lives in hospital_map.html: a Leaflet page that looks up facilities
-live from OpenStreetMap (Overpass API), so nothing here is hard-coded. Change
-the place the map opens on via DEFAULT at the top of its script.
+The map lives in hospital_map.html, a Leaflet page on free OpenStreetMap tiles.
+Region 12 facilities come from region12_hospitals.json (saved from OpenStreetMap
+by fetch_region12.py) so they show instantly; places outside the region are
+looked up live.
 '''
+import json
 from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
 
-MAP_PAGE = (Path(__file__).parent / "hospital_map.html").read_text(encoding="utf-8")
+HERE = Path(__file__).parent
+
+
+def map_page():
+    '''The map page with the saved Region 12 facilities filled in. Read on each open, so edits show without a restart.'''
+    page = (HERE / "hospital_map.html").read_text(encoding="utf-8")
+    data_file = HERE / "region12_hospitals.json"
+    data = data_file.read_text(encoding="utf-8") if data_file.exists() else "[]"
+    data = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
+    return page.replace("/*REGION_DATA*/[]", data, 1)
 
 STYLE = """
 <style>
@@ -30,7 +41,7 @@ STYLE = """
 
 @st.dialog("Screening centres near you", width="large")
 def show_map():
-    components.html(MAP_PAGE, height=640)
+    components.html(map_page(), height=660)
 
 
 def map_button():

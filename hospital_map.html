@@ -14,61 +14,97 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: transparent; }
+  button, input, select { font: inherit; }
   .card {
     height: 100%; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
     background: var(--grain), #fffbfe; box-shadow: 0 18px 50px rgba(26, 14, 38, 0.35);
   }
 
-  /* ---------- header with its little illustration ---------- */
+  /* ---------- header ---------- */
   header {
-    position: relative; padding: 16px 56px 14px 22px; overflow: hidden;
+    position: relative; padding: 16px 60px 14px 22px; overflow: hidden;
     background: var(--grain), linear-gradient(120deg, #f4ebfc 0%, #fbeaf3 55%, #fdf3ec 100%);
     border-bottom: 1px solid var(--line);
   }
-  header .art { position: absolute; right: 52px; top: 0; width: 230px; height: 78px; pointer-events: none; }
-  .eyebrow { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--breast); font-weight: 600; }
-  h1 { margin: 2px 0 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.15; position: relative; }
+  header .art { position: absolute; right: 56px; top: 0; width: 250px; height: 84px; pointer-events: none; }
+  header .art .float { animation: bob 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  .eyebrow { font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--breast); font-weight: 600; position: relative; }
+  h1 { margin: 2px 0 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.15; position: relative; }
   h1 em { font-weight: 400; color: var(--accent); }
-  .sub { margin: 3px 0 12px; font-size: 0.76rem; color: var(--muted); position: relative; max-width: 58%; }
+  .sub { margin: 3px 0 12px; font-size: 0.76rem; color: var(--muted); position: relative; max-width: 56%; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
-  .bar input {
-    flex: 1 1 220px; min-width: 0; padding: 9px 14px; border-radius: 99px; border: 1px solid #e4d6f2;
-    background: rgba(255, 255, 255, 0.8); font: inherit; font-size: 0.84rem; color: var(--ink); outline: none;
+  .field { flex: 1 1 230px; min-width: 0; position: relative; }
+  .field svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .field input {
+    width: 100%; padding: 9px 14px 9px 36px; border-radius: 99px; border: 1px solid #e4d6f2;
+    background: rgba(255, 255, 255, 0.85); font-size: 0.84rem; color: var(--ink); outline: none; transition: box-shadow .15s, border-color .15s;
   }
-  .bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123, 63, 181, 0.15); background: #fff; }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123, 63, 181, 0.15); background: #fff; }
   .bar select, .bar button {
     padding: 8px 14px; border-radius: 99px; border: 1px solid #e4d6f2; background: rgba(255, 255, 255, 0.85);
-    font: inherit; font-size: 0.8rem; color: var(--ink-2); cursor: pointer; transition: transform .15s ease, filter .15s ease;
+    font-size: 0.8rem; color: var(--ink-2); cursor: pointer; transition: transform .15s ease, filter .15s ease, box-shadow .15s;
   }
-  .bar button.primary { background: linear-gradient(135deg, #8a46c4, #c2367f); border: none; color: #fff; font-weight: 500; padding: 8px 18px; }
+  .bar button { display: inline-flex; align-items: center; gap: 6px; }
+  .bar button.primary { background: linear-gradient(135deg, #8a46c4, #c2367f); border: none; color: #fff; font-weight: 500; padding: 8px 18px; box-shadow: 0 4px 12px rgba(194, 54, 127, .25); }
   .bar button:hover { transform: translateY(-1px); filter: brightness(1.04); }
+  .bar button:focus-visible, .chip:focus-visible, #list > li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* ---------- body ---------- */
-  main { flex: 1; display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
-  aside { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; }
-  .status { padding: 11px 16px 9px; font-size: 0.76rem; color: var(--ink-2); line-height: 1.45; }
-  .status b { font-family: var(--serif); font-size: 1.05rem; color: var(--accent); }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 16px 10px; font-size: 0.7rem; color: var(--muted); border-bottom: 1px solid var(--line); }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
-  ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
-  li {
+  /* ---------- side panel ---------- */
+  main { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+  aside { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; background: rgba(255, 255, 255, .35); }
+  .status { padding: 11px 16px 2px; font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+  .status b { color: var(--ink-2); font-weight: 600; }
+  .chips { display: flex; gap: 6px; padding: 8px 16px 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; cursor: pointer;
+    border: 1px solid #e8dcf3; background: #fff; font-size: 0.72rem; color: var(--ink-2); transition: all .15s;
+  }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; }
+  .chip small { color: var(--muted); font-size: 0.68rem; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip[aria-pressed="true"] small { color: #d9cde8; }
+  .scroll { overflow-y: auto; flex: 1; padding: 10px 10px 4px; scroll-behavior: smooth; }
+
+  .feature {
+    position: relative; margin-bottom: 10px; padding: 12px 14px 12px; border-radius: 14px; color: #fff; cursor: pointer; overflow: hidden;
+    background: var(--grain), linear-gradient(135deg, #c2367f, #7b3fb5); box-shadow: 0 8px 20px rgba(160, 50, 130, .25);
+    animation: rise .4s ease both; transition: transform .15s;
+  }
+  .feature:hover { transform: translateY(-2px); }
+  .feature .k { font-size: 0.6rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .feature .n { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; line-height: 1.25; margin: 3px 0 4px; padding-right: 34px; }
+  .feature .d { font-size: 0.72rem; opacity: .9; }
+  .feature svg { position: absolute; right: 10px; top: 10px; opacity: .9; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  #list > li {
     padding: 10px 12px; margin-bottom: 6px; border-radius: 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
     background: #fff; border: 1px solid #f1e9f7; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     animation: rise .35s ease both;
   }
-  li:hover { transform: translateX(3px); border-color: #e2d2f1; box-shadow: 0 6px 16px rgba(123, 63, 181, 0.1); }
-  li .badge { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; }
-  li .name { font-size: 0.82rem; font-weight: 500; line-height: 1.3; }
-  li .meta { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-  li .km { margin-left: auto; font-size: 0.68rem; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  #list > li:hover, #list > li.active { transform: translateX(3px); border-color: #dcc8ef; box-shadow: 0 6px 16px rgba(123, 63, 181, 0.12); }
+  #list > li.active { background: #fbf6ff; }
+  #list .badge { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+  #list .body { min-width: 0; }
+  #list .name { font-size: 0.8rem; font-weight: 500; line-height: 1.3; }
+  #list .meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+  #list .km { margin-left: auto; font-size: 0.66rem; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 
-  .loading { display: grid; place-items: center; padding: 40px 10px; text-align: center; color: var(--muted); font-size: 0.78rem; }
-  .loading path { stroke-dasharray: 60; animation: draw 1.6s ease-in-out infinite; }
-  @keyframes draw { 0% { stroke-dashoffset: 60; } 60%, 100% { stroke-dashoffset: 0; } }
+  .tip {
+    margin: 6px 0 10px; padding: 12px 14px; border-radius: 14px; border: 1px dashed #dcc8ef; background: #fdf8ff;
+    font-size: 0.72rem; color: var(--ink-2); line-height: 1.5; display: flex; gap: 10px;
+  }
+  .tip b { font-family: var(--serif); font-size: 0.86rem; display: block; color: var(--ink); }
+  .tip ul { list-style: disc; padding-left: 16px; margin: 4px 0 0; }
 
-  /* ---------- the map, tinted lavender like an old hand-coloured print ---------- */
+  .loading { display: grid; place-items: center; padding: 40px 10px; text-align: center; color: var(--muted); font-size: 0.78rem; }
+  .loading path { stroke-dasharray: 90; animation: draw 1.6s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 90; } 60%, 100% { stroke-dashoffset: 0; } }
+  .empty { text-align: center; padding: 30px 14px; color: var(--muted); font-size: 0.78rem; }
+
+  /* ---------- map, tinted lavender like a hand-coloured print ---------- */
   .mapwrap { position: relative; min-height: 0; }
   #map { position: absolute; inset: 0; background: #f3eef8; }
   #map .leaflet-tile-pane { filter: grayscale(1) sepia(0.45) hue-rotate(230deg) saturate(1.5) brightness(1.06) contrast(0.9); }
@@ -78,32 +114,45 @@
   }
   .cartouche {
     position: absolute; top: 12px; right: 12px; z-index: 460; pointer-events: none; text-align: center;
-    padding: 6px 14px 7px; background: rgba(255, 251, 254, 0.88); border: 1px solid #e2d2f1; border-radius: 10px;
+    padding: 6px 14px 7px; background: rgba(255, 251, 254, 0.9); border: 1px solid #e2d2f1; border-radius: 10px;
     box-shadow: 0 4px 14px rgba(80, 40, 110, 0.12);
   }
-  .cartouche .t { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--ink); }
-  .cartouche .s { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-  .compass { position: absolute; left: 12px; bottom: 26px; z-index: 460; width: 62px; height: 62px; pointer-events: none; opacity: 0.8; }
+  .cartouche { transition: opacity .2s ease; }
+  .popup-open .cartouche { opacity: 0; }
+  .cartouche .t { font-family: var(--serif); font-style: italic; font-size: 0.92rem; color: var(--ink); }
+  .cartouche .s { font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .compass { position: absolute; left: 12px; bottom: 26px; z-index: 460; width: 62px; height: 62px; pointer-events: none; opacity: 0.85; }
+  .recenter {
+    position: absolute; right: 10px; bottom: 96px; z-index: 470; width: 34px; height: 34px; border-radius: 10px; border: none;
+    background: #fff; box-shadow: 0 2px 8px rgba(60, 30, 90, .2); cursor: pointer; display: grid; place-items: center;
+  }
+  .recenter:hover { background: var(--accent-soft); }
+  .leaflet-bar a { color: var(--ink-2); }
+  .leaflet-bar { border: none !important; box-shadow: 0 2px 8px rgba(60, 30, 90, .2) !important; border-radius: 10px !important; overflow: hidden; }
 
-  .pin > div { transform-origin: 50% 100%; animation: drop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
-  .pin svg { filter: drop-shadow(0 3px 4px rgba(60, 20, 80, 0.35)); }
+  .pin > div { transform-origin: 50% 100%; animation: drop .5s cubic-bezier(.3, 1.6, .5, 1) both; transition: transform .18s ease; }
+  .pin.hot > div { transform: scale(1.3) translateY(-2px); }
+  .pin svg { filter: drop-shadow(0 3px 4px rgba(60, 20, 80, 0.35)); display: block; }
   @keyframes drop { from { opacity: 0; transform: translateY(-18px) scale(0.6); } }
   .me { width: 18px; height: 18px; border-radius: 50%; background: #2f6fe4; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(47, 111, 228, .5); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 16px rgba(47, 111, 228, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 111, 228, 0); } }
 
-  .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; }
-  .leaflet-popup-content { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.78rem; line-height: 1.5; min-width: 210px; }
-  .pop-head { padding: 10px 14px 8px; color: #fff; }
-  .pop-head b { display: block; font-family: var(--serif); font-size: 0.98rem; font-weight: 600; line-height: 1.25; }
-  .pop-head span { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+  .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; box-shadow: 0 10px 30px rgba(60, 20, 90, .25); }
+  .leaflet-popup-content { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.78rem; line-height: 1.5; min-width: 220px; }
+  .pop-head { padding: 10px 30px 9px 14px; color: #fff; }
+  .leaflet-container a.leaflet-popup-close-button { color: #fff; opacity: .85; top: 4px; right: 4px; }
+  .pop-head b { display: block; font-family: var(--serif); font-size: 1rem; font-weight: 600; line-height: 1.25; }
+  .pop-head span { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
   .pop-body { padding: 8px 14px 12px; color: var(--ink-2); }
   .pop-body a { color: var(--accent); font-weight: 500; text-decoration: none; }
-  .pop-go { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 99px; background: var(--accent-soft); }
+  .pop-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .pop-actions a { padding: 4px 12px; border-radius: 99px; background: var(--accent-soft); }
+  .pop-actions a.go { background: var(--accent); color: #fff; }
 
-  footer { padding: 7px 20px; font-size: 0.68rem; color: var(--muted); border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
-  @media (max-width: 640px) {
-    main { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; } aside { border-right: none; }
-    header .art { display: none; } .sub { max-width: none; }
+  footer { padding: 7px 20px; font-size: 0.66rem; color: var(--muted); border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 680px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 46% 1fr; } aside { border-right: none; order: 2; } .mapwrap { order: 1; }
+    header .art, .compass, .cartouche { display: none; } .sub { max-width: none; } h1 { font-size: 1.25rem; }
   }
 </style>
 </head>
@@ -111,49 +160,71 @@
 <div class="card">
   <header>
     <!-- decorative: rolling hills, a dotted route and an awareness-ribbon pin -->
-    <svg class="art" viewBox="0 0 230 78" aria-hidden="true">
-      <path d="M0 78 C40 52 70 60 105 48 S170 30 230 44 V78Z" fill="#e9dcf6" opacity=".7"/>
-      <path d="M0 78 C50 64 90 70 130 60 S200 52 230 62 V78Z" fill="#f6d5e6" opacity=".8"/>
-      <path d="M30 66 C60 40 95 62 120 38 S170 18 186 26" fill="none" stroke="#b48be0" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
-      <circle cx="30" cy="66" r="3.5" fill="#8a5cd0"/>
-      <g transform="translate(186 6)">
+    <svg class="art" viewBox="0 0 250 84" aria-hidden="true">
+      <path d="M0 84 C40 56 70 64 110 52 S180 32 250 46 V84Z" fill="#e9dcf6" opacity=".75"/>
+      <path d="M0 84 C50 68 95 74 135 64 S210 56 250 66 V84Z" fill="#f6d5e6" opacity=".85"/>
+      <g fill="#d7c4ec" opacity=".9">
+        <path d="M56 70 v-9 l5 -4 5 4 v9z"/><rect x="59" y="64" width="4" height="6" fill="#f4ebfc"/>
+        <path d="M150 62 v-12 h14 v12z"/><path d="M155 52 h4 v3 h3 v4 h-3 v3 h-4 v-3 h-3 v-4 h3z" fill="#fff"/>
+      </g>
+      <path d="M30 72 C60 44 100 66 125 42 S180 20 204 28" fill="none" stroke="#b48be0" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <circle cx="30" cy="72" r="3.5" fill="#8a5cd0"/>
+      <g class="float" transform="translate(204 6)">
         <path d="M14 40C14 40 1 25 1 14a13 13 0 0 1 26 0c0 11-13 26-13 26z" fill="#c2367f"/>
         <path d="M10 22 L16.2 12.8 A3.3 3.6 0 1 0 11.8 12.8 L18 22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
-      <g fill="#c9b3e6"><circle cx="150" cy="14" r="1.6"/><circle cx="96" cy="20" r="1.2"/><circle cx="212" cy="58" r="1.4"/></g>
-      <path d="M68 16 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2b6d2"/>
+      <g fill="#c9b3e6"><circle cx="170" cy="14" r="1.6"/><circle cx="104" cy="18" r="1.2"/><circle cx="236" cy="60" r="1.4"/></g>
+      <path d="M78 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2b6d2"/>
+      <path d="M186 50 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z" fill="#d7c4ec"/>
     </svg>
     <div class="eyebrow">SOCCSKSARGEN · Region 12</div>
     <h1>Find breast care <em>near you</em></h1>
-    <div class="sub">Hospitals and clinics with cancer, breast and imaging (mammogram) services, mapped from OpenStreetMap.</div>
-    <form class="bar" id="search">
-      <input id="q" placeholder="Search a town, e.g. Koronadal, General Santos, Kidapawan" autocomplete="off">
-      <select id="radius" title="Search radius">
-        <option value="10000">10 km</option>
-        <option value="25000">25 km</option>
-        <option value="50000">50 km</option>
-        <option value="100000" selected>Whole region</option>
+    <div class="sub">Hospitals with cancer, breast and imaging (mammogram) services across South Cotabato, Sarangani, Sultan Kudarat and Cotabato.</div>
+    <form class="bar" id="search" role="search">
+      <label class="field">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#9a8db0" stroke-width="2.2"/><path d="M16.5 16.5 L21 21" stroke="#9a8db0" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="q" placeholder="Your town, e.g. Polomolok, Isulan, Kidapawan" autocomplete="off" aria-label="Town or address">
+      </label>
+      <select id="radius" aria-label="Search radius">
+        <option value="10000">Within 10 km</option>
+        <option value="25000">Within 25 km</option>
+        <option value="50000">Within 50 km</option>
+        <option value="0" selected>Whole region</option>
       </select>
       <button type="submit" class="primary">Search</button>
-      <button type="button" id="locate">&#9678; Use my location</button>
+      <button type="button" id="locate">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#2f6fe4"/><circle cx="12" cy="12" r="8" fill="none" stroke="#2f6fe4" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="#2f6fe4" stroke-width="2" stroke-linecap="round"/></svg>
+        Near me
+      </button>
     </form>
   </header>
   <main>
     <aside>
-      <div class="status" id="status">Loading…</div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--breast)"></i>Cancer / breast care</span>
-        <span><i class="dot" style="background:var(--imaging)"></i>Imaging / radiology</span>
-        <span><i class="dot" style="background:var(--general)"></i>General hospital</span>
+      <div class="status" id="status" aria-live="polite">Loading…</div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by service"></div>
+      <div class="scroll" id="scroll">
+        <div id="feature"></div>
+        <ul id="list"></ul>
+        <div class="tip">
+          <svg width="22" height="26" viewBox="0 0 40 48" aria-hidden="true" style="flex:none"><path d="M8 44 L24 18 A8 9 0 1 0 16 18 L32 44" fill="none" stroke="#c2367f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Before you go</b>
+            <ul>
+              <li>Call ahead and ask if they do <i>mammograms</i> or <i>breast ultrasound</i>.</li>
+              <li>Ask whether you need a doctor's referral and what it costs.</li>
+              <li>Bring a valid ID and any earlier results.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <ul id="list"></ul>
     </aside>
     <div class="mapwrap">
       <div id="map"></div>
       <div class="cartouche"><div class="t">Mindanao</div><div class="s">South Cotabato · Sarangani · Sultan Kudarat · Cotabato</div></div>
-      <!-- decorative compass rose -->
+      <button class="recenter" id="recenter" title="Show all results" aria-label="Show all results">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#4a3f5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <svg class="compass" viewBox="0 0 62 62" aria-hidden="true">
-        <circle cx="31" cy="31" r="22" fill="rgba(255,251,254,.75)" stroke="#c9b3e6"/>
+        <circle cx="31" cy="31" r="22" fill="rgba(255,251,254,.78)" stroke="#c9b3e6"/>
         <circle cx="31" cy="31" r="17" fill="none" stroke="#e2d2f1" stroke-dasharray="1.5 3"/>
         <path d="M31 9 L35 31 L31 53 L27 31Z" fill="#e9dcf6" stroke="#b48be0" stroke-width=".8"/>
         <path d="M31 9 L35 31 L27 31Z" fill="#c2367f"/>
@@ -164,38 +235,38 @@
   </main>
   <footer>
     <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 13 L8.2 3.8 A3.3 3.6 0 1 0 3.8 3.8 L10 13" fill="none" stroke="#c2367f" stroke-width="1.8" stroke-linecap="round"/></svg>
-    Map data is community-edited and may be incomplete. Call ahead to confirm a facility offers mammography or a breast specialist.
+    <span>Facility data &copy; OpenStreetMap contributors; community-edited and may be incomplete. Always call ahead to confirm services.</span>
   </footer>
 </div>
 
 <script>
-// Region 12 (SOCCSKSARGEN): centred on Koronadal, the regional centre; 100 km reaches
-// General Santos, Kidapawan, Tacurong/Isulan and most of Sarangani.
-const DEFAULT = { lat: 6.5008, lon: 124.8469, label: "Region 12" };
+// Region 12 facilities saved from OpenStreetMap by fetch_region12.py; hospital_map.py fills this in.
+const REGION = /*REGION_DATA*/[];
+// Koronadal, the regional centre: distances are measured from here until the user searches.
+const HOME = { lat: 6.5008, lon: 124.8469, label: "Koronadal" };
+const REGION_BOX = { s: 5.3, n: 7.8, w: 123.8, e: 126.1 };
 
-// Free services, no API key: OpenStreetMap tiles (Esri as a fallback), Overpass for facilities,
-// Nominatim for place search.
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ];
 const TIERS = {
-  breast:  { rank: 0, color: "#c2367f", label: "Cancer / breast care" },
-  imaging: { rank: 1, color: "#8a5cd0", label: "Imaging / radiology" },
-  general: { rank: 2, color: "#a59cb3", label: "General hospital" },
+  breast:  { rank: 0, color: "#c2367f", label: "Cancer / breast care", short: "Breast care" },
+  imaging: { rank: 1, color: "#8a5cd0", label: "Diagnostic / imaging",  short: "Diagnostics" },
+  general: { rank: 2, color: "#a59cb3", label: "General hospital",     short: "Hospitals" },
 };
-// white glyphs drawn inside each pin, centred on 0,0
 const GLYPHS = {
   breast:  '<path d="M-3.4 6 L1.9 -1.6 A2.6 3 0 1 0 -1.9 -1.6 L3.4 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   imaging: '<circle r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle r="1.6" fill="#fff"/>',
   general: '<path d="M-1.4 -4.5h2.8v3.1h3.1v2.8h-3.1v3.1h-2.8v-3.1h-3.1v-2.8h3.1z" fill="#fff"/>',
 };
 
-const map = L.map("map", { zoomControl: false }).setView([DEFAULT.lat, DEFAULT.lon], 9);
+/* ---------- map ---------- */
+const map = L.map("map", { zoomControl: false }).setView([HOME.lat, HOME.lon], 9);
 L.control.zoom({ position: "bottomright" }).addTo(map);
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 let tileErrors = 0;
 osm.on("tileerror", () => {
@@ -208,13 +279,24 @@ osm.on("tileerror", () => {
 const regionLayer = L.layerGroup().addTo(map);
 const layer = L.layerGroup().addTo(map);
 
+/* ---------- helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const setStatus = (html) => { $("status").innerHTML = html; };
+const inRegion = (c) => c.lat > REGION_BOX.s && c.lat < REGION_BOX.n && c.lon > REGION_BOX.w && c.lon < REGION_BOX.e;
 
+function km(a, b) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function classify(text) {
+  if (/oncolog|mammo|breast|cancer/i.test(text)) return "breast";
+  if (/radiolog|imaging|diagnostic|x-?ray|ultrasound/i.test(text)) return "imaging";
+  return "general";
+}
 function pinSvg(tier, size) {
-  const c = TIERS[tier].color, h = size * 4 / 3;
-  return `<svg width="${size}" height="${h}" viewBox="0 0 30 40"><path d="M15 39C15 39 2 24.5 2 14a13 13 0 0 1 26 0c0 10.5-13 25-13 25z" fill="${c}" stroke="#fff" stroke-width="2"/><g transform="translate(15 14)">${GLYPHS[tier]}</g></svg>`;
+  return `<svg width="${size}" height="${size * 4 / 3}" viewBox="0 0 30 40"><path d="M15 39C15 39 2 24.5 2 14a13 13 0 0 1 26 0c0 10.5-13 25-13 25z" fill="${TIERS[tier].color}" stroke="#fff" stroke-width="2"/><g transform="translate(15 14)">${GLYPHS[tier]}</g></svg>`;
 }
 function pinIcon(tier, delay) {
   const size = tier === "general" ? 22 : 30, h = size * 4 / 3;
@@ -223,156 +305,195 @@ function pinIcon(tier, delay) {
     html: `<div style="animation-delay:${delay}ms">${pinSvg(tier, size)}</div>`,
   });
 }
-function badge(tier) {
-  return `<span class="badge" style="background:${TIERS[tier].color}"><svg width="16" height="16" viewBox="-8 -8 16 16">${GLYPHS[tier]}</svg></span>`;
-}
-
-function km(a, b) {
-  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(h));
-}
-
-function classify(tags) {
-  const text = [tags["healthcare:speciality"], tags.name, tags["name:en"], tags.description].join(" ");
-  if (/oncolog|mammo|breast|cancer/i.test(text)) return "breast";
-  if (/radiolog|imaging|diagnostic|x-?ray|ultrasound/i.test(text)) return "imaging";
-  return "general";
-}
+const badge = (tier) => `<span class="badge" style="background:${TIERS[tier].color}"><svg width="16" height="16" viewBox="-8 -8 16 16">${GLYPHS[tier]}</svg></span>`;
+const fmtKm = (d) => d < 10 ? d.toFixed(1) + " km" : Math.round(d) + " km";
 
 async function fetchWithTimeout(url, options, ms) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, { ...options, signal: ctl.signal }); } finally { clearTimeout(timer); }
 }
 
-async function overpass(query) {
+/* live lookup, only for places outside Region 12 (or if the saved list is missing) */
+async function liveNear(c, r) {
+  const at = `(around:${r},${c.lat},${c.lon})`;
+  const query = `[out:json][timeout:30];(nwr["amenity"="hospital"]${at};nwr["healthcare"="hospital"]${at};
+    nwr["healthcare:speciality"~"oncology|radiology|mammo|breast",i]${at};);out center tags 300;`;
   for (const url of OVERPASS) {
     try {
       const res = await fetchWithTimeout(url, {
-        method: "POST", body: "data=" + encodeURIComponent(query),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        method: "POST", body: "data=" + encodeURIComponent(query), headers: { "Content-Type": "application/x-www-form-urlencoded" },
       }, 30000);
-      if (res.ok) return await res.json();
+      if (!res.ok) continue;
+      const seen = new Set();
+      return (await res.json()).elements.map((el) => {
+        const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
+        if (!t.name || lat == null || seen.has(t.name.toLowerCase())) return null;
+        seen.add(t.name.toLowerCase());
+        const addr = [t["addr:housenumber"], t["addr:street"], t["addr:city"] || t["addr:municipality"]].filter(Boolean).join(" ");
+        return { name: t.name, lat, lon, addr, phone: t.phone || t["contact:phone"], website: t.website || t["contact:website"],
+                 tier: classify([t["healthcare:speciality"], t.name, t.description].join(" ")) };
+      }).filter(Boolean);
     } catch (e) { /* slow or down: try the next server */ }
   }
-  throw new Error("map data servers unavailable");
+  throw new Error("unavailable");
 }
+
+/* ---------- state ---------- */
+let origin = HOME, originLabel = HOME.label, pool = [], shown = [], filter = "all", searchId = 0;
+const markers = new Map();
 
 function showLoading(text) {
   setStatus(text);
-  $("list").innerHTML = `<li class="loading" style="cursor:default;border:none;background:none;animation:none">
+  $("feature").innerHTML = "";
+  $("list").innerHTML = `<li class="loading" style="cursor:default;border:none;background:none;animation:none;transform:none;box-shadow:none">
     <svg width="40" height="48" viewBox="0 0 40 48"><path d="M8 44 L24 18 A8 9 0 1 0 16 18 L32 44" fill="none" stroke="#c2367f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div style="margin-top:10px">Reading the map…</div></li>`;
 }
+
+async function setOrigin(c, label) {
+  const id = ++searchId;
+  origin = c; originLabel = label;
+  const r = +$("radius").value;
+  if (REGION.length && inRegion(c)) {
+    pool = REGION.map((p) => ({ ...p }));
+  } else {
+    showLoading(`Searching near ${esc(label)}…`);
+    try { pool = await liveNear(c, r || 50000); }
+    catch (e) { if (id === searchId) { setStatus("Couldn't reach the map data service. Try again in a moment."); $("list").innerHTML = ""; } return; }
+    if (id !== searchId) return;
+  }
+  pool.forEach((p) => { p.dist = km(c, p); });
+  render(true);
+}
+
+function render(fit) {
+  const r = +$("radius").value;
+  const inRange = pool.filter((p) => !r || p.dist <= r / 1000)
+    .sort((a, b) => TIERS[a.tier].rank - TIERS[b.tier].rank || a.dist - b.dist);
+  shown = inRange.filter((p) => filter === "all" || p.tier === filter);
+
+  // chips with counts
+  const count = (t) => inRange.filter((p) => p.tier === t).length;
+  $("chips").innerHTML = [["all", "All", null, inRange.length], ...Object.entries(TIERS).map(([k, v]) => [k, v.short, v.color, count(k)])]
+    .map(([k, label, color, n]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${color ? `<i style="background:${color}"></i>` : ""}${label} <small>${n}</small></button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach((b) => { b.onclick = () => { filter = b.dataset.f; render(true); }; });
+
+  const where = r ? `within ${r / 1000} km of ${esc(originLabel)}` : (originLabel === HOME.label ? "across Region 12" : `in Region 12, nearest ${esc(originLabel)} first`);
+  setStatus(`<b>${shown.length}</b> ${shown.length === 1 ? "place" : "places"} ${where}`);
+
+  // headline card: the closest place with breast or imaging services
+  const best = inRange.filter((p) => p.tier !== "general").sort((a, b) => a.dist - b.dist)[0];
+  $("feature").innerHTML = best ? `<div class="feature" id="best" tabindex="0">
+      <svg width="26" height="32" viewBox="0 0 40 48"><path d="M8 44 L24 18 A8 9 0 1 0 16 18 L32 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="k">Closest ${best.tier === "breast" ? "breast / cancer care" : "diagnostic centre"}</div>
+      <div class="n">${esc(best.name)}</div>
+      <div class="d">${fmtKm(best.dist)} from ${esc(originLabel)} · tap to view</div></div>` : "";
+  if (best) $("best").onclick = () => focusPlace(best);
+
+  // markers and list
+  layer.clearLayers(); markers.clear();
+  L.marker([origin.lat, origin.lon], {
+    icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+    interactive: false, zIndexOffset: 5000,
+  }).addTo(layer);
+  $("list").innerHTML = "";
+  if (!shown.length) {
+    $("list").innerHTML = `<li class="empty" style="display:block;cursor:default;animation:none">No places here yet.<br>Try a wider distance or another filter.</li>`;
+  }
+  shown.forEach((p, i) => {
+    const tier = TIERS[p.tier];
+    const web = p.website && (/^https?:/.test(p.website) ? p.website : "https://" + p.website);
+    const popup = `<div class="pop-head" style="background:linear-gradient(135deg, ${tier.color}, #7b3fb5)"><span>${tier.label}</span><b>${esc(p.name)}</b></div>`
+      + `<div class="pop-body">${fmtKm(p.dist)} from ${esc(originLabel)}`
+      + (p.addr ? `<br>${esc(p.addr)}` : "")
+      + `<div class="pop-actions"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">Directions &rarr;</a>`
+      + (p.phone ? `<a href="tel:${esc(p.phone.split(/[;,]/)[0])}">&#9742; Call</a>` : "")
+      + (web ? `<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : "")
+      + `</div></div>`;
+    const m = L.marker([p.lat, p.lon], { icon: pinIcon(p.tier, Math.min(i, 30) * 25), zIndexOffset: (2 - tier.rank) * 1000 })
+      .bindPopup(popup, { autoPanPaddingTopLeft: [20, 70], autoPanPaddingBottomRight: [60, 30] }).addTo(layer);
+
+    const li = document.createElement("li");
+    li.tabIndex = 0;
+    li.style.animationDelay = Math.min(i, 20) * 25 + "ms";
+    li.innerHTML = `${badge(p.tier)}<div class="body"><div class="name">${esc(p.name)}</div><div class="meta">${tier.label}${p.addr ? " · " + esc(p.addr) : ""}</div></div>`
+      + `<span class="km">${fmtKm(p.dist)}</span>`;
+    li.onclick = () => focusPlace(p);
+    li.onkeydown = (e) => { if (e.key === "Enter") focusPlace(p); };
+    li.onmouseenter = () => m.getElement()?.classList.add("hot");
+    li.onmouseleave = () => m.getElement()?.classList.remove("hot");
+    m.on("click", () => highlight(li));
+    markers.set(p, { m, li });
+    $("list").appendChild(li);
+  });
+  if (fit) fitAll();
+}
+
+function highlight(li) {
+  $("list").querySelectorAll("li.active").forEach((x) => x.classList.remove("active"));
+  li.classList.add("active");
+  li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function focusPlace(p) {
+  const entry = markers.get(p);
+  if (!entry) {   // hidden by a filter or the distance: show everything, then try once more
+    filter = "all"; $("radius").value = "0"; render(false);
+    if (!markers.has(p)) return;
+    return focusPlace(p);
+  }
+  highlight(entry.li);
+  map.flyTo([p.lat, p.lon], 15, { duration: 0.7 });
+  map.once("moveend", () => entry.m.openPopup());
+}
+function fitAll() {
+  const pts = [[origin.lat, origin.lon], ...shown.map((p) => [p.lat, p.lon])];
+  if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 13 });
+  else map.setView(pts[0], 11);
+}
+
+/* ---------- controls ---------- */
+$("search").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (!q) return;
+  // a facility name typed straight in: jump to it
+  const hit = REGION.find((p) => p.name.toLowerCase().includes(q.toLowerCase()));
+  if (hit && q.length > 3) { const p = pool.find((x) => x.name === hit.name); if (p) { filter = "all"; render(false); return focusPlace(p); } }
+  showLoading(`Looking up “${esc(q)}”…`);
+  try {
+    const res = await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=" + encodeURIComponent(q), {}, 15000);
+    const [place] = await res.json();
+    if (!place) { setStatus(`Couldn't find “${esc(q)}”. Try a nearby town name.`); render(false); return; }
+    setOrigin({ lat: +place.lat, lon: +place.lon }, place.display_name.split(",")[0]);
+  } catch (err) { setStatus("Place search is unavailable right now. Try again shortly."); render(false); }
+};
+
+$("locate").onclick = () => {
+  if (!navigator.geolocation) { setStatus("Your browser can't share its location; type your town instead."); return; }
+  showLoading("Finding your location…");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => setOrigin({ lat: pos.coords.latitude, lon: pos.coords.longitude }, "you"),
+    () => { setStatus("Location access was blocked; type your town instead."); render(false); },
+    { enableHighAccuracy: false, timeout: 10000 },
+  );
+};
+
+$("radius").onchange = () => { if (REGION.length && inRegion(origin)) render(true); else setOrigin(origin, originLabel); };
+$("recenter").onclick = fitAll;
+map.on("popupopen", () => document.querySelector(".mapwrap").classList.add("popup-open"));
+map.on("popupclose", () => document.querySelector(".mapwrap").classList.remove("popup-open"));
 
 // faint outline of Region 12, drawn once as a backdrop
 fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&polygon_threshold=0.005&limit=1&countrycodes=ph&q=Soccsksargen")
   .then((r) => r.json())
   .then(([hit]) => {
     if (!hit?.geojson || !/Polygon/.test(hit.geojson.type)) return;
-    L.geoJSON(hit.geojson, {
-      interactive: false,
-      style: { color: "#8a46c4", weight: 2, dashArray: "6 6", fillColor: "#c2367f", fillOpacity: 0.04 },
-    }).addTo(regionLayer);
+    L.geoJSON(hit.geojson, { interactive: false, style: { color: "#8a46c4", weight: 2, dashArray: "6 6", fillColor: "#c2367f", fillOpacity: 0.04 } })
+      .addTo(regionLayer);
   })
   .catch(() => {});
 
-let lastSearch = null, searchId = 0;
-
-async function findNear(centre, label) {
-  lastSearch = [centre, label];
-  const id = ++searchId;
-  const r = +$("radius").value, at = `(around:${r},${centre.lat},${centre.lon})`;
-  showLoading(`Searching within ${r / 1000} km of ${esc(label)}…`);
-  layer.clearLayers();
-  map.setView([centre.lat, centre.lon], r > 50000 ? 9 : r > 25000 ? 10 : r > 10000 ? 11 : 12);
-  L.marker([centre.lat, centre.lon], {
-    icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
-    interactive: false,
-  }).addTo(layer);
-
-  const query = `[out:json][timeout:30];(
-    nwr["amenity"="hospital"]${at};
-    nwr["healthcare"="hospital"]${at};
-    nwr["healthcare:speciality"~"oncology|radiology|mammo|breast",i]${at};
-    nwr["amenity"~"clinic|doctors"]["name"~"cancer|oncolog|breast|mammo|imaging|diagnostic",i]${at};
-  );out center tags 400;`;
-
-  let data;
-  try { data = await overpass(query); }
-  catch (e) {
-    if (id === searchId) { setStatus("Couldn't reach the map data service. Check your connection and try again."); $("list").innerHTML = ""; }
-    return;
-  }
-  if (id !== searchId) return;   // a newer search has started
-
-  const seen = new Set();
-  const places = data.elements.map((el) => {
-    const tags = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
-    if (!tags.name || lat == null) return null;
-    const key = tags.name.toLowerCase();
-    if (seen.has(key)) return null;
-    seen.add(key);
-    return { tags, lat, lon, tier: classify(tags), dist: km(centre, { lat, lon }) };
-  }).filter(Boolean).sort((a, b) => TIERS[a.tier].rank - TIERS[b.tier].rank || a.dist - b.dist);
-
-  $("list").innerHTML = "";
-  if (!places.length) { setStatus(`No hospitals found within ${r / 1000} km of ${esc(label)}. Try a wider radius.`); return; }
-  const special = places.filter((p) => p.tier !== "general").length;
-  setStatus(`<b>${places.length}</b> facilities near ${esc(label)} &middot; <b>${special}</b> with cancer, breast or imaging services`);
-
-  const bounds = [[centre.lat, centre.lon]];
-  places.forEach((p, i) => {
-    const t = p.tags, tier = TIERS[p.tier];
-    const addr = [t["addr:housenumber"], t["addr:street"], t["addr:city"] || t["addr:municipality"]].filter(Boolean).join(" ");
-    const phone = t.phone || t["contact:phone"], web = t.website || t["contact:website"];
-    const popup = `<div class="pop-head" style="background:linear-gradient(135deg, ${tier.color}, #7b3fb5)"><span>${tier.label}</span><b>${esc(t.name)}</b></div>`
-      + `<div class="pop-body">${p.dist.toFixed(1)} km away`
-      + (addr ? `<br>${esc(addr)}` : "")
-      + (phone ? `<br>&#9742; <a href="tel:${esc(phone.split(/[;,]/)[0])}">${esc(phone)}</a>` : "")
-      + (web ? `<br><a href="${esc(/^https?:/.test(web) ? web : "https://" + web)}" target="_blank" rel="noopener">Website</a>` : "")
-      + `<br><a class="pop-go" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">Directions &rarr;</a></div>`;
-    const marker = L.marker([p.lat, p.lon], {
-      icon: pinIcon(p.tier, Math.min(i, 30) * 35), zIndexOffset: (2 - tier.rank) * 1000,
-    }).bindPopup(popup).addTo(layer);
-    bounds.push([p.lat, p.lon]);
-
-    const li = document.createElement("li");
-    li.style.animationDelay = Math.min(i, 20) * 30 + "ms";
-    li.innerHTML = `${badge(p.tier)}<div><div class="name">${esc(t.name)}</div><div class="meta">${tier.label}</div></div>`
-      + `<span class="km">${p.dist.toFixed(1)} km</span>`;
-    li.onclick = () => { map.flyTo([p.lat, p.lon], 15, { duration: 0.7 }); marker.openPopup(); };
-    $("list").appendChild(li);
-  });
-  map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
-}
-
-$("search").onsubmit = async (e) => {
-  e.preventDefault();
-  const q = $("q").value.trim();
-  if (!q) return;
-  showLoading(`Looking up “${esc(q)}”…`);
-  try {
-    const res = await fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=" + encodeURIComponent(q), {}, 15000);
-    const [hit] = await res.json();
-    if (!hit) { setStatus(`Couldn't find “${esc(q)}”. Try a nearby town name.`); $("list").innerHTML = ""; return; }
-    findNear({ lat: +hit.lat, lon: +hit.lon }, hit.display_name.split(",")[0]);
-  } catch (err) { setStatus("Place search is unavailable right now. Try again shortly."); $("list").innerHTML = ""; }
-};
-
-$("locate").onclick = () => {
-  if (!navigator.geolocation) { setStatus("Your browser can't share its location; search for a place instead."); return; }
-  showLoading("Finding your location…");
-  navigator.geolocation.getCurrentPosition(
-    (pos) => findNear({ lat: pos.coords.latitude, lon: pos.coords.longitude }, "your location"),
-    () => { setStatus("Location access was blocked; search for a place instead."); $("list").innerHTML = ""; },
-    { enableHighAccuracy: false, timeout: 10000 },
-  );
-};
-
-$("radius").onchange = () => { if (lastSearch) findNear(...lastSearch); };
-
-findNear({ lat: DEFAULT.lat, lon: DEFAULT.lon }, DEFAULT.label);
+setOrigin(HOME, HOME.label);
 </script>
 </body>
 </html>
