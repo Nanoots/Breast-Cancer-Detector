@@ -512,18 +512,11 @@ def model_tab(inputs, malignant):
                                   text=f"Building the model: {status or 'waiting'} ({percent}%)")
             try:
                 tripo3d.generate(prompt, on_progress=update)
-            except tripo3d.TripoError as error:
+            except tripo3d.TripoError:
                 progress.empty()
-                st.error(str(error), icon=":material/error:")
-                if tripo3d.balance() == 0:
-                    st.info("Your Tripo balance is $0.00. Add credits at developers.tripo3d.ai to generate models.",
-                            icon=":material/account_balance_wallet:")
+                st.error("Error", icon=":material/error:")
             else:
                 st.rerun()
-    with st.expander("Description sent to Tripo"):
-        st.caption(prompt)
-    st.markdown('<div class="footnote">An AI illustration of the measurements, not an image of the actual '
-                'cells.</div>', unsafe_allow_html=True)
 
 
 def report_html(report):
