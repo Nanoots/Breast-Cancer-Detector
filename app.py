@@ -489,18 +489,22 @@ VIEWER_HTML = """
 <meta charset="utf-8">
 <style>
   body { margin: 0; font-family: Inter, 'Segoe UI', sans-serif; }
-  #wrap { position: relative; height: __HEIGHT__px; border-radius: 12px; overflow: hidden; border: 1px solid #4a1f2c;
-    background: radial-gradient(circle at 55% 45%, #6b2f3c, #3a1820 55%, #1c0b10 100%); }
+  /* two columns: the measurements on the left, the 3D stage on the right, so no panel sits on the model */
+  #wrap { display: grid; grid-template-columns: minmax(230px, 270px) 1fr; gap: 12px; padding: 12px;
+    box-sizing: border-box; height: __HEIGHT__px; border-radius: 12px; border: 1px solid #4a1f2c; color: #f6e9ec;
+    background: radial-gradient(circle at 60% 45%, #6b2f3c, #3a1820 55%, #1c0b10 100%); }
+  #side { overflow-y: auto; }
+  #main { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+  #stage { position: relative; flex: 1; min-height: 0; }
   #gl, #ov { position: absolute; inset: 0; width: 100%; height: 100%; }
   #gl { cursor: grab; } #ov { pointer-events: none; }
-  .hud { position: absolute; pointer-events: none; color: #f6e9ec; }
-  .glass { background: rgba(22, 8, 13, 0.58); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px; }
-  #title { top: 12px; left: 50%; transform: translateX(-50%); text-align: center; padding: 7px 16px; }
+  .glass { background: rgba(22, 8, 13, 0.58); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; }
+  #title { text-align: center; padding: 7px 16px; }
   #title .eyebrow { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #f0b8c6; font-weight: 600; }
   #title .big { font-size: 19px; font-weight: 600; margin: 1px 0; }
   #title .sub { font-size: 11.5px; color: #d9b6bf; }
-  #params { top: 12px; left: 12px; width: 236px; padding: 9px 12px 8px; font-size: 11.5px; }
+  #legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 6px; font-size: 11.5px; }
+  #params { padding: 9px 12px 8px; font-size: 11.5px; }
   #params h4 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #f0b8c6; }
   .grp { margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #b9939c; }
   .grp.size { color: #ffd2dc; font-weight: 600; }
@@ -508,20 +512,23 @@ VIEWER_HTML = """
   .row .n { flex: 1; color: #ecd9de; } .row .v { font-variant-numeric: tabular-nums; color: #fff; font-weight: 500; }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
   .key { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.08); color: #b9939c; font-size: 10px; }
-  #legend { top: 12px; right: 12px; padding: 9px 12px; font-size: 11.5px; line-height: 19px; }
   .sw { display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 2px dashed; }
-  #verdict { bottom: 12px; left: 50%; transform: translateX(-50%); text-align: center; padding: 8px 16px; max-width: 560px; }
+  #verdict { text-align: center; padding: 8px 16px; }
   #verdict .main { font-size: 13.5px; font-weight: 600; }
   #verdict .note { font-size: 10.5px; color: #c9a5ae; font-style: italic; margin-top: 2px; }
-  #loading { inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #d9b6bf; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #d9b6bf; pointer-events: none; }
+  @media (max-width: 640px) { #wrap { grid-template-columns: 1fr; height: auto; }
+    #stage { flex: none; height: 380px; } #side { order: 2; } }
 </style>
 <div id="wrap">
-  <canvas id="gl"></canvas><canvas id="ov"></canvas>
-  <div id="loading" class="hud">Loading the nucleus...</div>
-  <div id="title" class="hud glass"></div>
-  <div id="params" class="hud glass"></div>
-  <div id="legend" class="hud glass"></div>
-  <div id="verdict" class="hud glass"></div>
+  <div id="side"><div id="params" class="glass"></div></div>
+  <div id="main">
+    <div id="title" class="glass"></div>
+    <div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas>
+      <div id="loading">Loading the nucleus...</div></div>
+    <div id="verdict" class="glass"></div>
+  </div>
 </div>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -539,17 +546,17 @@ const f = (x) => Number(x).toPrecision(4).replace(/\\.?0+$/, '');
 const $ = (id) => document.getElementById(id);
 
 // ---- overlays: nuclear size title, the 10 measurements, ring key, size verdict
+const legend = `<div id="legend"><span><span class="sw" style="border-color:${RED}"></span>avg malignant ${f(D.malignant)}</span>
+  <span><span class="sw" style="border-color:${BLUE}"></span>avg benign ${f(D.benign)}</span>
+  <span><span class="sw" style="border-color:#fff;border-top-style:solid"></span>this case ${f(D.radius)}</span></div>`;
 $('title').innerHTML = `<div class="eyebrow">Nuclear Size</div><div class="big">${D.size_label} · radius ${f(D.radius)}</div>
-  <div class="sub">${(D.radius / D.benign).toFixed(2)}× the average benign radius · perimeter ${f(D.perimeter)} · area ${f(D.area)}</div>`;
+  <div class="sub">${(D.radius / D.benign).toFixed(2)}× the average benign radius · perimeter ${f(D.perimeter)} · area ${f(D.area)}</div>` + legend;
 $('params').innerHTML = '<h4>The 10 measurements</h4>' + D.groups.map(g =>
   `<div class="grp ${g.size ? 'size' : ''}">${g.name}${g.size ? ' — sets the model size' : ''}</div>` +
   g.rows.map(r => `<div class="row"><span class="dot" style="background:${r.malignant_like ? RED : BLUE}"></span>
     <span class="n">${r.label}</span><span class="v">${f(r.value)}</span></div>`).join('')).join('') +
   `<div class="key"><span class="dot" style="display:inline-block;background:${RED}"></span> nearer the malignant average
    &nbsp;<span class="dot" style="display:inline-block;background:${BLUE}"></span> nearer the benign average</div>`;
-$('legend').innerHTML = `<div><span class="sw" style="border-color:${RED}"></span>avg malignant ${f(D.malignant)}</div>
-  <div><span class="sw" style="border-color:${BLUE}"></span>avg benign ${f(D.benign)}</div>
-  <div><span class="sw" style="border-color:#fff;border-top-style:solid"></span>this case ${f(D.radius)}</div>`;
 const reaches = D.radius >= D.malignant;
 $('verdict').innerHTML = `<div class="main" style="color:${reaches ? RED : BLUE}">${reaches
     ? 'Reaches the red ring — nuclear size is in the malignant range'
@@ -557,7 +564,7 @@ $('verdict').innerHTML = `<div class="main" style="color:${reaches ? RED : BLUE}
   <div class="note">Rings compare size only. The final result (benign or malignant) comes from all 10 measurements together.</div>`;
 
 // ---- scene
-const wrap = $('wrap'), gl = $('gl'), ov = $('ov'), ctx = ov.getContext('2d');
+const wrap = $('stage'), gl = $('gl'), ov = $('ov'), ctx = ov.getContext('2d');
 const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
 renderer.setPixelRatio(devicePixelRatio);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -572,7 +579,7 @@ const rimLight = new THREE.DirectionalLight(0xff5a7a, 1.4); rimLight.position.se
 // scene units = the dataset's radius units, so the rings and the model share one scale
 const R = Math.max(D.radius, D.malignant, D.benign);
 const camera = new THREE.PerspectiveCamera(30, 1, R * 0.05, R * 100);
-camera.position.set(0, 0, R * 6.4);
+camera.position.set(0, 0, R * 4.9);
 const controls = new OrbitControls(camera, gl);
 controls.enableDamping = true; controls.enablePan = false;
 controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
