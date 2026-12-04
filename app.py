@@ -480,8 +480,8 @@ def model_viewer(glb):
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
   body {{ margin: 0; }}
-  model-viewer {{ width: 100%; height: 440px; border-radius: 12px; border: 1px solid #e3d9ef;
-    background: radial-gradient(circle at 50% 40%, #ffffff, #f1eaf9 75%); --poster-color: transparent; }}
+  model-viewer {{ width: 100%; height: 440px; border-radius: 12px; border: 1px solid #4a1f2c;
+    background: radial-gradient(circle at 50% 45%, #6b2f3c, #3a1820 55%, #1c0b10 100%); --poster-color: transparent; }}
 </style>
 <model-viewer id="mv" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
   shadow-intensity="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y"></model-viewer>
@@ -491,9 +491,59 @@ def model_viewer(glb):
 </script>""", height=450)
 
 
+def size_baseline(radius):
+    '''Rings like the 2D nucleus view: this case drawn to scale against the average benign
+    (blue, dashed) and average malignant (red, dashed) radius. Reaching the red ring puts the
+    size in the malignant range.'''
+    index = list(CSV_COLUMN).index("radius_mean")
+    benign_r = float(stats.benign_mean[index])
+    malignant_r = float(stats.malignant_mean[index])
+    scale = 62 / max(benign_r, malignant_r, radius)
+
+    def ring(r, colour, extra):
+        return '<circle cx="70" cy="70" r="{:.1f}" stroke="{}" stroke-width="1.6" {}/>'.format(
+            r * scale, colour, extra)
+
+    rings = ('<svg width="140" height="140" viewBox="0 0 140 140" style="flex:none">'
+             + ring(radius, "#6c3fa3", 'fill="#6c3fa3" fill-opacity="0.16"')
+             + ring(malignant_r, "#ad2f63", 'fill="none" stroke-dasharray="4 3"')
+             + ring(benign_r, "#3e6487", 'fill="none" stroke-dasharray="4 3"')
+             + '</svg>')
+
+    if radius >= malignant_r:
+        state = ('var(--red)', 'Malignant range: the nucleus reaches the red ring '
+                 '(radius {:.1f} vs malignant average {:.1f}).'.format(radius, malignant_r))
+    else:
+        state = ('var(--blue)', 'Benign range: the nucleus stays inside the red ring '
+                 '(radius {:.1f} vs malignant average {:.1f}).'.format(radius, malignant_r))
+    verdict = (
+        '<div style="margin-top:0.45rem;font-size:0.82rem;font-weight:600;color:{}">{}</div>'
+        '<div class="chip"><span style="color:var(--red)">- - avg malignant {:.1f}</span> &nbsp; '
+        '<span style="color:var(--blue)">- - avg benign {:.1f}</span> &nbsp; '
+        '<span style="color:var(--accent)">● this case {:.1f}</span></div>'
+        '<div class="chip" style="margin-top:0.35rem;font-style:italic">Note: this ring compares size only. '
+        'The final result (benign or malignant) comes from all 10 measurements together, so it can differ '
+        'from the size range shown here.</div>').format(
+            state[0], state[1], malignant_r, benign_r, radius)
+    return rings, verdict
+
+
 def model_tab(inputs, malignant):
     prompt = tripo3d.build_prompt(FIELDS, inputs, stats, malignant)
     glb = tripo3d.cached(prompt)
+    labels = dict(FIELDS)
+    values = dict(zip((key for key, _ in FIELDS), inputs))
+    measured = " · ".join("{} {:g}".format(html.escape(labels[key]), float(values[key]))
+                          for key in tripo3d.SIZE_FIELDS)
+    rings, verdict = size_baseline(float(values["radius_mean"]))
+    st.markdown(
+        '<div style="display:flex;gap:1.1rem;align-items:center">{rings}<div>'
+        '<div class="r-label" style="margin-top:0">Nuclear Size: {size}</div>'
+        '<div class="chip">{measured}<br>The model\'s size reflects these three measurements only; the other '
+        'seven shape its outline, surface, texture and symmetry.</div>{verdict}</div></div>'.format(
+            rings=rings, verdict=verdict, measured=measured,
+            size=tripo3d.SIZE_LABELS[tripo3d.size_band(FIELDS, inputs, stats)]),
+        unsafe_allow_html=True)
     if glb is not None:
         model_viewer(glb)
         st.download_button("Download model (.glb)", glb, file_name="nucleus.glb",

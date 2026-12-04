@@ -51,10 +51,20 @@ def _band(z):
     return "low" if z < -BAND else "high" if z > BAND else "mid"
 
 
+SIZE_FIELDS = ("radius_mean", "perimeter_mean", "area_mean")
+SIZE_LABELS = {"low": "Small", "mid": "Medium", "high": "Enlarged"}
+
+
+def size_band(fields, inputs, stats):
+    '''The model's size comes only from radius, perimeter and area, averaged as z-scores.'''
+    z = dict(zip((key for key, _ in fields), stats.z_scores(inputs)))
+    return _band(sum(z[key] for key in SIZE_FIELDS) / len(SIZE_FIELDS))
+
+
 def build_prompt(fields, inputs, stats, malignant):
     '''Describe the nucleus in words a 3D model generator can draw.'''
     z = dict(zip((key for key, _ in fields), stats.z_scores(inputs)))
-    size = _band((z["radius_mean"] + z["area_mean"] + z["perimeter_mean"]) / 3)
+    size = size_band(fields, inputs, stats)
     contour = _band((z["concavity_mean"] + z["concave_points_mean"] + z["compactness_mean"]) / 3)
     rough = _band((z["smoothness_mean"] + z["fractal_dimension_mean"]) / 2)
     texture = _band(z["texture_mean"])
@@ -80,7 +90,9 @@ def build_prompt(fields, inputs, stats, malignant):
     ]
     if malignant:
         parts.append("one or two prominent dark nucleoli visible")
-    parts.append("deep violet hematoxylin stained colour, scientific microscopy model, "
+    parts.append("realistic biomedical 3D illustration colour: warm rose pink and coral surface "
+                 "with salmon highlights and darker crimson red in the folds and crevices, "
+                 "photorealistic organic texture like a medical cell render, "
                  "standalone object, no background, no text")
     return ", ".join(parts) + "."
 
