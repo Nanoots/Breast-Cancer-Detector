@@ -7,6 +7,7 @@ a single screen: measurements on the left, results on the right.
 '''
 import base64
 import html
+import json
 import math
 from pathlib import Path
 
@@ -473,79 +474,200 @@ def anatomy_svg():
     return f'<svg viewBox="-2 -4 296 318" xmlns="http://www.w3.org/2000/svg">{"".join(parts)}</svg>'
 
 
-def model_viewer(glb):
-    '''Show a GLB model in an orbitable viewer (drag to turn, scroll to zoom).'''
-    data = base64.b64encode(glb).decode()
-    components.html(f"""
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+# which part of the 3D nucleus each measurement shapes (same grouping as tripo3d.build_prompt)
+MODEL_GROUPS = [
+    ("Nuclear size", ("radius_mean", "perimeter_mean", "area_mean")),
+    ("Outline", ("concavity_mean", "concave_points_mean", "compactness_mean")),
+    ("Surface", ("smoothness_mean", "fractal_dimension_mean")),
+    ("Chromatin texture", ("texture_mean",)),
+    ("Symmetry", ("symmetry_mean",)),
+]
+
+VIEWER_HEIGHT = 580
+
+VIEWER_HTML = """
+<meta charset="utf-8">
 <style>
-  body {{ margin: 0; }}
-  model-viewer {{ width: 100%; height: 440px; border-radius: 12px; border: 1px solid #4a1f2c;
-    background: radial-gradient(circle at 50% 45%, #6b2f3c, #3a1820 55%, #1c0b10 100%); --poster-color: transparent; }}
+  body { margin: 0; font-family: Inter, 'Segoe UI', sans-serif; }
+  #wrap { position: relative; height: __HEIGHT__px; border-radius: 12px; overflow: hidden; border: 1px solid #4a1f2c;
+    background: radial-gradient(circle at 55% 45%, #6b2f3c, #3a1820 55%, #1c0b10 100%); }
+  #gl, #ov { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #gl { cursor: grab; } #ov { pointer-events: none; }
+  .hud { position: absolute; pointer-events: none; color: #f6e9ec; }
+  .glass { background: rgba(22, 8, 13, 0.58); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; }
+  #title { top: 12px; left: 50%; transform: translateX(-50%); text-align: center; padding: 7px 16px; }
+  #title .eyebrow { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #f0b8c6; font-weight: 600; }
+  #title .big { font-size: 19px; font-weight: 600; margin: 1px 0; }
+  #title .sub { font-size: 11.5px; color: #d9b6bf; }
+  #params { top: 12px; left: 12px; width: 236px; padding: 9px 12px 8px; font-size: 11.5px; }
+  #params h4 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #f0b8c6; }
+  .grp { margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #b9939c; }
+  .grp.size { color: #ffd2dc; font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 6px; line-height: 17px; }
+  .row .n { flex: 1; color: #ecd9de; } .row .v { font-variant-numeric: tabular-nums; color: #fff; font-weight: 500; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .key { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.08); color: #b9939c; font-size: 10px; }
+  #legend { top: 12px; right: 12px; padding: 9px 12px; font-size: 11.5px; line-height: 19px; }
+  .sw { display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 2px dashed; }
+  #verdict { bottom: 12px; left: 50%; transform: translateX(-50%); text-align: center; padding: 8px 16px; max-width: 560px; }
+  #verdict .main { font-size: 13.5px; font-weight: 600; }
+  #verdict .note { font-size: 10.5px; color: #c9a5ae; font-style: italic; margin-top: 2px; }
+  #loading { inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #d9b6bf; }
 </style>
-<model-viewer id="mv" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
-  shadow-intensity="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y"></model-viewer>
-<script>
-  const bytes = Uint8Array.from(atob("{data}"), c => c.charCodeAt(0));
-  document.getElementById("mv").src = URL.createObjectURL(new Blob([bytes], {{type: "model/gltf-binary"}}));
-</script>""", height=450)
+<div id="wrap">
+  <canvas id="gl"></canvas><canvas id="ov"></canvas>
+  <div id="loading" class="hud">Loading the nucleus...</div>
+  <div id="title" class="hud glass"></div>
+  <div id="params" class="hud glass"></div>
+  <div id="legend" class="hud glass"></div>
+  <div id="verdict" class="hud glass"></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const D = __DATA__;
+const RED = '#ff6f93', BLUE = '#8cbcf0', CASE = 'rgba(255,255,255,0.85)';
+const f = (x) => Number(x).toPrecision(4).replace(/\\.?0+$/, '');
+const $ = (id) => document.getElementById(id);
+
+// ---- overlays: nuclear size title, the 10 measurements, ring key, size verdict
+$('title').innerHTML = `<div class="eyebrow">Nuclear Size</div><div class="big">${D.size_label} · radius ${f(D.radius)}</div>
+  <div class="sub">${(D.radius / D.benign).toFixed(2)}× the average benign radius · perimeter ${f(D.perimeter)} · area ${f(D.area)}</div>`;
+$('params').innerHTML = '<h4>The 10 measurements</h4>' + D.groups.map(g =>
+  `<div class="grp ${g.size ? 'size' : ''}">${g.name}${g.size ? ' — sets the model size' : ''}</div>` +
+  g.rows.map(r => `<div class="row"><span class="dot" style="background:${r.malignant_like ? RED : BLUE}"></span>
+    <span class="n">${r.label}</span><span class="v">${f(r.value)}</span></div>`).join('')).join('') +
+  `<div class="key"><span class="dot" style="display:inline-block;background:${RED}"></span> nearer the malignant average
+   &nbsp;<span class="dot" style="display:inline-block;background:${BLUE}"></span> nearer the benign average</div>`;
+$('legend').innerHTML = `<div><span class="sw" style="border-color:${RED}"></span>avg malignant ${f(D.malignant)}</div>
+  <div><span class="sw" style="border-color:${BLUE}"></span>avg benign ${f(D.benign)}</div>
+  <div><span class="sw" style="border-color:#fff;border-top-style:solid"></span>this case ${f(D.radius)}</div>`;
+const reaches = D.radius >= D.malignant;
+$('verdict').innerHTML = `<div class="main" style="color:${reaches ? RED : BLUE}">${reaches
+    ? 'Reaches the red ring — nuclear size is in the malignant range'
+    : 'Inside the red ring — nuclear size is in the benign range'}</div>
+  <div class="note">Rings compare size only. The final result (benign or malignant) comes from all 10 measurements together.</div>`;
+
+// ---- scene
+const wrap = $('wrap'), gl = $('gl'), ov = $('ov'), ctx = ov.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffe2e8, 0x2a0a12, 0.7));
+const keyLight = new THREE.DirectionalLight(0xffd9df, 1.7); keyLight.position.set(3, 4, 5); scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0xff5a7a, 1.4); rimLight.position.set(-4, 1, -5); scene.add(rimLight);
+
+// scene units = the dataset's radius units, so the rings and the model share one scale
+const R = Math.max(D.radius, D.malignant, D.benign);
+const camera = new THREE.PerspectiveCamera(30, 1, R * 0.05, R * 100);
+camera.position.set(0, 0, R * 6.4);
+const controls = new OrbitControls(camera, gl);
+controls.enableDamping = true; controls.enablePan = false;
+controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+controls.minDistance = R * 2.2; controls.maxDistance = R * 12;
+
+function resize() {
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  renderer.setSize(w, h, false);
+  ov.width = w * devicePixelRatio; ov.height = h * devicePixelRatio;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(wrap); resize();
+
+const bytes = Uint8Array.from(atob(D.glb), c => c.charCodeAt(0));
+new GLTFLoader().parse(bytes.buffer, '', (gltf) => {
+  const root = gltf.scene; root.updateMatrixWorld(true);
+  const center = new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3());
+  // radius_mean is the mean distance from the centre to the outline, so size the model the same way
+  let sum = 0, n = 0; const v = new THREE.Vector3();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const p = o.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 20000));
+    for (let i = 0; i < p.count; i += step) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); sum += v.distanceTo(center); n++; }
+  });
+  root.position.sub(center);
+  const holder = new THREE.Group(); holder.add(root); holder.scale.setScalar(D.radius / (sum / n));
+  scene.add(holder);
+  $('loading').remove();
+}, () => { $('loading').textContent = 'The model could not be loaded.'; });
+
+// rings live in the scene: a circle of radius r around the nucleus, always facing the viewer,
+// drawn at the size a sphere of that radius appears at the current zoom
+function ring(r, colour, dashed, label, angle) {
+  const d = camera.position.length();
+  const apparent = r * d / Math.sqrt(Math.max(d * d - r * r, 1e-6));
+  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(apparent);
+  const c = new THREE.Vector3().project(camera), p = right.project(camera);
+  const w = ov.width, h = ov.height;
+  const cx = (c.x + 1) / 2 * w, cy = (1 - c.y) / 2 * h, rad = Math.abs(p.x - c.x) / 2 * w;
+  ctx.save();
+  ctx.strokeStyle = colour; ctx.lineWidth = (dashed ? 2 : 1.4) * devicePixelRatio;
+  ctx.setLineDash(dashed ? [8 * devicePixelRatio, 6 * devicePixelRatio] : []);
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 4 * devicePixelRatio;
+  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+  const lx = cx + Math.cos(angle) * rad, ly = cy - Math.sin(angle) * rad;
+  ctx.setLineDash([]); ctx.fillStyle = colour; ctx.font = `600 ${11.5 * devicePixelRatio}px Inter, Segoe UI, sans-serif`;
+  const side = Math.abs(Math.cos(angle)) < 0.2 ? 0 : Math.sign(Math.cos(angle));
+  ctx.textAlign = side > 0 ? 'left' : side < 0 ? 'right' : 'center';
+  ctx.fillText(label, lx + side * 8 * devicePixelRatio, ly - (side ? 0 : 7 * devicePixelRatio));
+  ctx.restore();
+}
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+  ctx.clearRect(0, 0, ov.width, ov.height);
+  ring(D.benign, BLUE, true, `avg benign ${f(D.benign)}`, Math.PI * 0.5);
+  ring(D.malignant, RED, true, `avg malignant ${f(D.malignant)}`, Math.PI * 0.2);
+  ring(D.radius, CASE, false, `this case ${f(D.radius)}`, -Math.PI * 0.22);
+});
+</script>"""
 
 
-def size_baseline(radius):
-    '''Rings like the 2D nucleus view: this case drawn to scale against the average benign
-    (blue, dashed) and average malignant (red, dashed) radius. Reaching the red ring puts the
-    size in the malignant range.'''
-    index = list(CSV_COLUMN).index("radius_mean")
-    benign_r = float(stats.benign_mean[index])
-    malignant_r = float(stats.malignant_mean[index])
-    scale = 62 / max(benign_r, malignant_r, radius)
-
-    def ring(r, colour, extra):
-        return '<circle cx="70" cy="70" r="{:.1f}" stroke="{}" stroke-width="1.6" {}/>'.format(
-            r * scale, colour, extra)
-
-    rings = ('<svg width="140" height="140" viewBox="0 0 140 140" style="flex:none">'
-             + ring(radius, "#6c3fa3", 'fill="#6c3fa3" fill-opacity="0.16"')
-             + ring(malignant_r, "#ad2f63", 'fill="none" stroke-dasharray="4 3"')
-             + ring(benign_r, "#3e6487", 'fill="none" stroke-dasharray="4 3"')
-             + '</svg>')
-
-    if radius >= malignant_r:
-        state = ('var(--red)', 'Malignant range: the nucleus reaches the red ring '
-                 '(radius {:.1f} vs malignant average {:.1f}).'.format(radius, malignant_r))
-    else:
-        state = ('var(--blue)', 'Benign range: the nucleus stays inside the red ring '
-                 '(radius {:.1f} vs malignant average {:.1f}).'.format(radius, malignant_r))
-    verdict = (
-        '<div style="margin-top:0.45rem;font-size:0.82rem;font-weight:600;color:{}">{}</div>'
-        '<div class="chip"><span style="color:var(--red)">- - avg malignant {:.1f}</span> &nbsp; '
-        '<span style="color:var(--blue)">- - avg benign {:.1f}</span> &nbsp; '
-        '<span style="color:var(--accent)">● this case {:.1f}</span></div>'
-        '<div class="chip" style="margin-top:0.35rem;font-style:italic">Note: this ring compares size only. '
-        'The final result (benign or malignant) comes from all 10 measurements together, so it can differ '
-        'from the size range shown here.</div>').format(
-            state[0], state[1], malignant_r, benign_r, radius)
-    return rings, verdict
+def model_viewer(glb, inputs):
+    '''The 3D nucleus in a three.js scene, scaled to this case's radius, with the average benign
+    and malignant radius drawn around it as dashed rings and the 10 measurements laid over it.'''
+    keys = list(CSV_COLUMN)
+    values = {key: float(value) for (key, _), value in zip(FIELDS, inputs)}
+    benign = dict(zip(keys, map(float, stats.benign_mean)))
+    malignant = dict(zip(keys, map(float, stats.malignant_mean)))
+    labels = {key: label.replace(" (mean)", "") for key, label in FIELDS}
+    groups = [{
+        "name": name,
+        "size": name == "Nuclear size",
+        "rows": [{"label": labels[key], "value": values[key],
+                  "malignant_like": abs(values[key] - malignant[key]) < abs(values[key] - benign[key])}
+                 for key in group],
+    } for name, group in MODEL_GROUPS]
+    data = {
+        "glb": base64.b64encode(glb).decode(),
+        "radius": values["radius_mean"], "perimeter": values["perimeter_mean"], "area": values["area_mean"],
+        "benign": benign["radius_mean"], "malignant": malignant["radius_mean"],
+        "size_label": tripo3d.SIZE_LABELS[tripo3d.size_band(FIELDS, inputs, stats)],
+        "groups": groups,
+    }
+    page = (VIEWER_HTML.replace("__HEIGHT__", str(VIEWER_HEIGHT))
+            .replace("__DATA__", json.dumps(data).replace("</", "<\\/")))
+    components.html(page, height=VIEWER_HEIGHT + 6)
 
 
 def model_tab(inputs, malignant):
     prompt = tripo3d.build_prompt(FIELDS, inputs, stats, malignant)
     glb = tripo3d.cached(prompt)
-    labels = dict(FIELDS)
-    values = dict(zip((key for key, _ in FIELDS), inputs))
-    measured = " · ".join("{} {:g}".format(html.escape(labels[key]), float(values[key]))
-                          for key in tripo3d.SIZE_FIELDS)
-    rings, verdict = size_baseline(float(values["radius_mean"]))
-    st.markdown(
-        '<div style="display:flex;gap:1.1rem;align-items:center">{rings}<div>'
-        '<div class="r-label" style="margin-top:0">Nuclear Size: {size}</div>'
-        '<div class="chip">{measured}<br>The model\'s size reflects these three measurements only; the other '
-        'seven shape its outline, surface, texture and symmetry.</div>{verdict}</div></div>'.format(
-            rings=rings, verdict=verdict, measured=measured,
-            size=tripo3d.SIZE_LABELS[tripo3d.size_band(FIELDS, inputs, stats)]),
-        unsafe_allow_html=True)
     if glb is not None:
-        model_viewer(glb)
+        model_viewer(glb, inputs)
         st.download_button("Download model (.glb)", glb, file_name="nucleus.glb",
                            mime="model/gltf-binary", icon=":material/download:", type="tertiary")
     else:
