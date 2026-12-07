@@ -21,13 +21,20 @@ def map_page():
     page = (HERE / "hospital_map.html").read_text(encoding="utf-8")
     data_file = HERE / "region12_hospitals.json"
     places = json.loads(data_file.read_text(encoding="utf-8")) if data_file.exists() else []
-    # facilities that publicly list mammography, each with its source (kept by hand in mammogram_sites.json)
+    # facilities that offer mammography, with notes and a source when there is one (kept by hand in mammogram_sites.json)
     mammo_file = HERE / "mammogram_sites.json"
     mammo = {m["name"]: m for m in json.loads(mammo_file.read_text(encoding="utf-8"))} if mammo_file.exists() else {}
     for p in places:
-        if p["name"] in mammo:
-            m = mammo[p["name"]]
-            p.update(mammo={"note": m["note"], "source": m["source"]}, website=p.get("website") or m.get("website"))
+        m = mammo.pop(p["name"], None)
+        if m:
+            p.update(mammo={"note": m["note"], "source": m.get("source")},
+                     website=p.get("website") or m.get("website"), phone=p.get("phone") or m.get("phone"))
+    # listed sites missing from the saved OpenStreetMap data (or outside the region) carry their own location
+    for m in mammo.values():
+        if "lat" in m and "lon" in m:
+            places.append({"name": m["name"], "lat": m["lat"], "lon": m["lon"], "tier": "general",
+                           "addr": m.get("addr"), "phone": m.get("phone"), "website": m.get("website"),
+                           "mammo": {"note": m["note"], "source": m.get("source")}})
     data = json.dumps(places, ensure_ascii=False).replace("</", "<\\/")
     return page.replace("/*REGION_DATA*/[]", data, 1)
 

@@ -394,7 +394,7 @@ function openDetail(p, fly) {
   const web = p.website && (/^https?:/.test(p.website) ? p.website : "https://" + p.website);
   const dir = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
   const mammoNote = p.mammo
-    ? `<div class="note ok">${SVG.check}<div><b>Offers mammograms</b>${esc(p.mammo.note)} <a href="${esc(p.mammo.source)}" target="_blank" rel="noopener">Source</a></div></div>`
+    ? `<div class="note ok">${SVG.check}<div><b>Offers mammograms</b>${esc(p.mammo.note)}${p.mammo.source ? ` <a href="${esc(p.mammo.source)}" target="_blank" rel="noopener">Source</a>` : ""}</div></div>`
     : `<div class="note ask">${SVG.ask}<div><b>Mammogram not confirmed</b>Call and ask if they do mammograms or breast ultrasound.</div></div>`;
   $("detailView").innerHTML = `
     <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All places</button>

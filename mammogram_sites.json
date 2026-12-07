@@ -1,14 +1,34 @@
 [
  {
+  "name": "Saint Louis Hospital",
+  "note": "Tacurong City. Mammography, mammography-sonography and breast ultrasound."
+ },
+ {
+  "name": "General Santos Doctors Hospital",
+  "note": "General Santos City. 3D wide-angle tomosynthesis mammogram (Mammomat Revelation); fees from about ₱3,500.",
+  "source": "http://gensandoctors.com/main/?page_id=729",
+  "website": "http://gensandoctors.com/"
+ },
+ {
   "name": "Saint Elizabeth Hospital",
-  "note": "Lists mammogram among its outpatient radiology and imaging services.",
+  "note": "General Santos City. Outpatient mammogram and breast ultrasound; PhilHealth screening options.",
   "source": "https://sehi.ph/outpatient-care-center/mammogram/",
   "website": "https://sehi.ph/"
  },
  {
-  "name": "General Santos Doctors Hospital",
-  "note": "Radiology lists mammography; opened a women's center with a tomosynthesis mammogram in 2025.",
-  "source": "http://gensandoctors.com/main/?page_id=729",
-  "website": "http://gensandoctors.com/"
+  "name": "Cotabato Sanitarium and General Hospital (CotSanGen)",
+  "note": "Cotabato. Mammography at the Radiology Department, Mon–Fri 8:00 AM – 4:00 PM.",
+  "lat": 7.2358081,
+  "lon": 124.2692633,
+  "addr": "Cotabato City East Diversion Road, Ungap, Sultan Kudarat, Maguindanao del Norte",
+  "phone": "+63 905 408 5742"
+ },
+ {
+  "name": "Kidapawan Doctors Hospital, Inc. (KDHI)",
+  "note": "Kidapawan City. Breast screening mammogram available. Pin is approximate, by Kidapawan Doctor's College.",
+  "lat": 7.0226065,
+  "lon": 125.0870631,
+  "addr": "Ninoy Aquino Road, Barangay Lanao, Kidapawan City",
+  "phone": "+63 64 521 0188; 0908 876 994"
  }
 ]
