@@ -105,6 +105,12 @@ header[data-testid="stHeader"] { display: none; }
 .section-label span { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
 
 [data-testid="stWidgetLabel"] p { font-size: 0.8rem !important; color: var(--ink-2) !important; }
+/* measurement tooltips: the ? sits right after the word, faint until hovered */
+.st-key-sheet [data-testid="stWidgetLabel"] { justify-content: flex-start; gap: 0.3rem; }
+.st-key-sheet [data-testid="stWidgetLabel"] > div { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; }
+.st-key-sheet [data-testid="stTooltipIcon"] { opacity: 0.4; transition: opacity 0.15s ease; }
+.st-key-sheet [data-testid="stTooltipIcon"]:hover { opacity: 1; }
+.st-key-sheet [data-testid="stTooltipIcon"] svg { width: 14px; height: 14px; }
 [data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"] { display: none; }
 [data-testid="stNumberInputContainer"], [data-testid="stNumberInputContainer"] > div,
 [data-testid="stNumberInput"] [data-baseweb="input"], [data-testid="stNumberInput"] [data-baseweb="base-input"] {
