@@ -42,6 +42,7 @@ THRESHOLD = 0.5
 
 STYLE = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
 
 :root {
@@ -52,13 +53,6 @@ STYLE = """
     --red: #ad2f63; --red-soft: #f9e9f0; --blue: #3e6487; --blue-soft: #ebf1f7;
     --sans: 'Inter', 'Segoe UI', sans-serif; --serif: 'Source Serif 4', Georgia, serif;
 }
-.stApp {
-    background:
-        radial-gradient(60rem 34rem at 100% -10%, rgba(108, 63, 163, 0.18), transparent 70%),
-        radial-gradient(50rem 30rem at -10% 110%, rgba(173, 47, 99, 0.10), transparent 70%),
-        var(--bg);
-    background-attachment: fixed;
-}
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp button p { font-family: var(--sans); color: var(--ink); }
 header[data-testid="stHeader"] { display: none; }
 [data-testid="stMainBlockContainer"] { padding: 2rem 3rem 0.5rem; max-width: 1480px; }
@@ -67,11 +61,12 @@ header[data-testid="stHeader"] { display: none; }
 /* header */
 .mast { margin-bottom: 0.9rem; }
 .mast-title {
-    font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1; letter-spacing: 0.06em;
-    color: var(--ink); white-space: nowrap;
+    font-family: 'Orbitron', var(--sans); font-weight: 900; font-size: 2.2rem; line-height: 1; letter-spacing: 0.03em;
+    color: #fff; white-space: nowrap;
+    filter: drop-shadow(0 0 10px rgba(255, 110, 30, 0.45)) drop-shadow(0 2px 4px rgba(40, 0, 60, 0.7));
 }
 .mast-title span {
-    background: linear-gradient(120deg, var(--ink) 10%, var(--accent) 90%);
+    background: linear-gradient(90deg, #ff4a1c 0%, #ff7a12 40%, #ffa51c 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 /* the ribbon logo stands in for the first A: sized to the capitals, sitting on the baseline */
@@ -79,9 +74,15 @@ header[data-testid="stHeader"] { display: none; }
     height: 0.86em; width: 0.86em; vertical-align: -0.06em; margin: 0 0.06em 0 0.04em; border-radius: 50%;
     box-shadow: 0 2px 8px -2px rgba(108, 63, 163, 0.55);
 }
-.mast-sub { font-size: 0.86rem; color: var(--muted); margin-top: 0.4rem; }
+.stApp .mast-sub { font-size: 0.86rem; color: #fff; margin-top: 0.4rem; text-shadow: 0 1px 6px rgba(40, 0, 60, 0.8); }
 
-/* form card */
+/* form card and results panel: cards over the photo backdrop */
+.st-key-panel {
+    background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 14px;
+    padding: 1.1rem 1.4rem 1.2rem; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
+}
+.stApp .footnote.on-bg { color: #fff; text-shadow: 0 1px 5px rgba(40, 0, 60, 0.85); }
 .st-key-sheet {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem 1.2rem;
     box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
@@ -204,143 +205,130 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--ink) !importan
 
 LANDING_STYLE = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Rubik+Mono+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Exo+2:ital,wght@0,700;0,800;1,800;1,900&display=swap');
 
 header[data-testid="stHeader"] { display: none; }
-.stApp {
-    background: #07050f;
-    overflow: hidden;
-}
-/* soft, drifting colour blobs behind the glass card */
-.stApp::before {
-    content: ""; position: fixed; inset: -20%; z-index: 0; pointer-events: none;
-    background:
-        radial-gradient(28% 32% at 30% 40%, rgba(168, 85, 247, 0.55), transparent 70%),
-        radial-gradient(26% 30% at 52% 55%, rgba(236, 72, 153, 0.42), transparent 70%),
-        radial-gradient(30% 34% at 70% 35%, rgba(129, 140, 248, 0.45), transparent 70%),
-        radial-gradient(34% 38% at 82% 70%, rgba(124, 58, 237, 0.45), transparent 70%),
-        radial-gradient(24% 26% at 18% 75%, rgba(251, 146, 60, 0.25), transparent 70%);
-    filter: blur(40px);
-    animation: drift 18s ease-in-out infinite alternate;
-}
-/* faint network grid */
-.stApp::after {
-    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image:
-        radial-gradient(circle, rgba(196, 181, 253, 0.35) 1.2px, transparent 1.6px);
-    background-size: 46px 46px;
-    -webkit-mask-image: radial-gradient(ellipse at center, transparent 35%, #000 85%);
-            mask-image: radial-gradient(ellipse at center, transparent 35%, #000 85%);
-    opacity: 0.55;
-}
-@keyframes drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    50%  { transform: translate(-3%, 2%) scale(1.06); }
-    100% { transform: translate(3%, -2%) scale(1.02); }
-}
 [data-testid="stMainBlockContainer"] {
-    position: relative; z-index: 1; padding: 9vh 1.5rem 2rem; max-width: 1000px;
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 4vh 2rem; max-width: 1560px;
 }
 
-/* glass card */
+/* frosted glass card */
 .st-key-landing {
-    position: relative; overflow: hidden; text-align: center;
-    padding: 2.2rem 3rem 2rem; border-radius: 40px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    position: relative; text-align: center;
+    padding: 1.6rem 4rem 1.8rem; border-radius: 64px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.10));
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(7px) saturate(115%);
+    -webkit-backdrop-filter: blur(7px) saturate(115%);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.25), 0 30px 70px -30px rgba(40, 0, 70, 0.6),
+                inset 0 0 60px rgba(255, 255, 255, 0.12);
     animation: rise 0.8s cubic-bezier(.2, .8, .2, 1) both;
 }
-.st-key-landing::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background:
-        radial-gradient(35% 45% at 45% 35%, rgba(192, 132, 252, 0.42), transparent 70%),
-        radial-gradient(30% 40% at 60% 60%, rgba(236, 72, 153, 0.30), transparent 70%),
-        radial-gradient(35% 45% at 80% 40%, rgba(129, 140, 248, 0.32), transparent 70%);
-    filter: blur(30px);
-}
-.st-key-landing [data-testid="stVerticalBlock"] { gap: 0.9rem; align-items: center; }
+.st-key-landing [data-testid="stVerticalBlock"] { gap: 1.1rem; align-items: center; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* magnifying-glass emblem over the wordmark */
+.m-emblem {
+    display: block; width: clamp(110px, 11vw, 170px); margin: 0 auto -1.6rem; transform: translateX(10%);
+    filter: drop-shadow(0 6px 14px rgba(40, 0, 70, 0.45));
+}
 
 /* wordmark: M (ribbon logo) MMOSA, the logo standing in for the first A */
 .m-title {
-    font-family: 'Rubik Mono One', 'Poppins', sans-serif; font-size: clamp(2.6rem, 7vw, 4.6rem);
-    line-height: 1.05; margin: 0.3rem 0 0; letter-spacing: 0.02em; white-space: nowrap;
-    filter: drop-shadow(0 4px 0 #2a0b3d) drop-shadow(0 0 18px rgba(192, 132, 252, 0.5));
+    font-family: 'Orbitron', 'Exo 2', sans-serif; font-weight: 900; font-size: clamp(2.8rem, 7.4vw, 6.4rem);
+    line-height: 1.05; margin: 0; letter-spacing: 0.02em; white-space: nowrap;
+    filter: drop-shadow(0 0 14px rgba(255, 110, 30, 0.55)) drop-shadow(0 3px 0 rgba(90, 20, 10, 0.35));
 }
 .m-title span {
-    background: linear-gradient(180deg, #ffffff 0%, #f5d0fe 40%, #c084fc 100%);
+    background: linear-gradient(90deg, #ff4a1c 0%, #ff7a12 35%, #ffa51c 70%, #ff8a10 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    -webkit-text-stroke: 2px #2a0b3d;
 }
+.m-emblem + .m-title { margin-top: 0; }
 .m-title img {
-    height: 0.92em; width: 0.92em; vertical-align: -0.1em; margin: 0 0.04em; border-radius: 50%;
-    animation: glow 3.5s ease-in-out infinite;
+    height: 0.86em; width: 0.86em; vertical-align: -0.06em; margin: 0 0.04em; border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.85), 0 0 22px rgba(168, 85, 247, 0.7);
 }
-@keyframes glow {
-    0%, 100% { box-shadow: 0 0 0 2px #2a0b3d, 0 0 18px rgba(236, 72, 153, 0.45); }
-    50%      { box-shadow: 0 0 0 2px #2a0b3d, 0 0 34px rgba(168, 85, 247, 0.8); }
-}
+
+/* tagline pill */
 .m-tag {
-    display: inline-block; font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 600;
-    letter-spacing: 0.04em; text-transform: uppercase; color: #fff;
-    padding: 0.28rem 0.9rem; border-radius: 999px;
-    background: linear-gradient(90deg, #7c3aed, #c026d3);
-    box-shadow: 0 4px 14px -4px rgba(192, 38, 211, 0.8);
+    display: block; width: min(100%, 50rem); margin: 0 auto;
+    font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(0.95rem, 1.7vw, 1.6rem);
+    letter-spacing: 0.01em; text-transform: uppercase; color: #fff;
+    padding: 0.55rem 1.4rem; border-radius: 999px;
+    background: linear-gradient(90deg, #2b2650 0%, #5a2f8f 45%, #b81fd6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 18px rgba(200, 60, 230, 0.45);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
 }
 .m-desc {
-    font-family: 'Poppins', sans-serif; font-size: 1.12rem; font-weight: 500; line-height: 1.5;
-    color: #fff; max-width: 38rem; margin: 0.6rem auto 0.2rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    font-family: 'Exo 2', sans-serif; font-weight: 800; font-size: clamp(1.05rem, 1.85vw, 2.1rem); line-height: 1.12;
+    letter-spacing: 0.03em; color: #fff; max-width: max(58vw, 20rem); margin: 0.4rem auto 0.3rem;
+    text-align: justify; text-align-last: center;
+    text-shadow: 0 2px 6px rgba(40, 0, 60, 0.75), 0 0 2px rgba(40, 0, 60, 0.9);
 }
 .m-foot {
-    font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 500; color: #fff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); margin-top: 0.4rem;
+    font-family: 'Times New Roman', Times, serif; font-size: clamp(1rem, 1.6vw, 1.6rem); color: #fff;
+    text-shadow: 0 2px 8px rgba(40, 0, 60, 0.6); margin-top: 0.6rem;
 }
 
 /* ENTER button */
 .st-key-enter, .st-key-enter > div { display: flex; justify-content: center; width: 100%; }
 .st-key-enter button {
-    font-family: 'Poppins', sans-serif; min-width: 11rem; min-height: 4.2rem; padding: 0 2.2rem;
-    border: none; border-radius: 4px; color: #fff;
-    background: linear-gradient(180deg, #1e1b4b 0%, #6d28d9 55%, #c026d3 100%);
-    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
-    box-shadow: 0 0 30px rgba(192, 38, 211, 0.6);
-    transition: transform 0.15s ease, filter 0.15s ease;
+    min-width: clamp(13rem, 22vw, 26rem); min-height: clamp(3.2rem, 4.6vw, 4.8rem); padding: 0 2.2rem;
+    border-radius: 999px; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6);
+    background: linear-gradient(90deg, #2b2650 0%, #5a2f8f 45%, #b81fd6 100%);
+    box-shadow: 0 0 22px rgba(200, 60, 230, 0.5);
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .st-key-enter button p {
-    font-size: 2rem !important; font-weight: 800; letter-spacing: 0.04em;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 24px rgba(216, 180, 254, 0.8);
+    font-family: 'Exo 2', sans-serif !important; font-style: italic; font-weight: 900;
+    font-size: clamp(1.8rem, 3vw, 3rem) !important; letter-spacing: 0.02em; color: #fff !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 24px rgba(216, 180, 254, 0.9);
 }
-.st-key-enter button:hover { color: #fff; filter: brightness(1.2); transform: translateY(-2px) scale(1.03); }
+.st-key-enter button:hover {
+    color: #fff; border-color: #fff; filter: brightness(1.15); transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 34px rgba(220, 80, 255, 0.75);
+}
 .st-key-enter button:active { transform: scale(0.98); }
-.st-key-enter button:focus:not(:active) { color: #fff; }
+.st-key-enter button:focus:not(:active) { color: #fff; border-color: #fff; }
 
-@media (max-width: 640px) {
-    .st-key-landing { padding: 1.6rem 1.2rem; border-radius: 28px; }
-    .m-desc { font-size: 0.98rem; }
+@media (max-width: 760px) {
+    .st-key-landing { padding: 1.4rem 1.2rem 1.6rem; border-radius: 32px; }
+    .m-desc { max-width: none; text-align: center; letter-spacing: 0.01em; }
 }
 </style>
 """
 
 LOGO_PATH = Path(__file__).parent / "ribbon-logo.png"
+EMBLEM_PATH = Path(__file__).parent / "emblem.png"
+BACKGROUND_PATH = Path(__file__).parent / "background.jpg"
 
 
 @st.cache_resource
-def logo_data_uri(size=192):
-    '''The ribbon logo, scaled down once and inlined so it can sit inside the wordmark.'''
+def image_data_uri(path, size=None, fmt="PNG"):
+    '''An image from the app folder, optionally scaled down once, inlined as a data URI.'''
     from io import BytesIO
 
     from PIL import Image
 
-    with Image.open(LOGO_PATH) as image:
-        image = image.convert("RGBA")
-        image.thumbnail((size, size), Image.LANCZOS)
+    with Image.open(path) as image:
+        image = image.convert("RGBA" if fmt == "PNG" else "RGB")
+        if size:
+            image.thumbnail((size, size), Image.LANCZOS)
         buffer = BytesIO()
-        image.save(buffer, format="PNG", optimize=True)
-    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+        image.save(buffer, format=fmt, optimize=True, **({"quality": 85} if fmt == "JPEG" else {}))
+    return f"data:image/{fmt.lower()};base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def logo_data_uri():
+    return image_data_uri(LOGO_PATH, 192)
+
+
+def background_style():
+    '''The shared backdrop of the landing page and the detector.'''
+    return (f'<style>.stApp {{ background: #3a1a5c url("{image_data_uri(BACKGROUND_PATH, fmt="JPEG")}") '
+            'center / cover no-repeat fixed; }</style>')
 
 
 def wordmark(cls):
@@ -358,6 +346,7 @@ def show_landing():
     st.markdown(LANDING_STYLE, unsafe_allow_html=True)
     with st.container(key="landing"):
         st.markdown(f"""
+<img class="m-emblem" src="{image_data_uri(EMBLEM_PATH, 360)}" alt="">
 {wordmark("m-title")}
 <div class="m-tag">Intelligent Breast Health Analytics</div>
 <div class="m-desc">An integrated machine-learning framework designed to support breast cancer
@@ -369,6 +358,7 @@ malignancy prediction and optimized screening through intelligent data analysis.
 
 
 st.set_page_config(page_title="MAMMOSA · Breast Cancer Detector", page_icon=str(LOGO_PATH), layout="wide")
+st.markdown(background_style(), unsafe_allow_html=True)
 
 if not st.session_state.get("entered"):
     show_landing()
@@ -760,7 +750,7 @@ with left:
         malignant_col.button("Malignant example", type="tertiary", on_click=load_example,
                              args=("malignant",), use_container_width=True)
 
-    st.markdown('<div class="footnote">RBF-kernel SVM trained on the Wisconsin Diagnostic Breast Cancer '
+    st.markdown('<div class="footnote on-bg">RBF-kernel SVM trained on the Wisconsin Diagnostic Breast Cancer '
                 'dataset. For educational purposes only, not a medical device.</div>',
                 unsafe_allow_html=True)
 
@@ -772,72 +762,73 @@ if predicted:
         st.session_state["last_inputs"] = [values[key] for key, _ in FIELDS]
 
 with right:
-    with st.container(key="pills"):
-        map_col, guide_col = st.columns(2, vertical_alignment="center")
-        with map_col:
-            map_button()
-        with guide_col:
-            brochure_button()
-    inputs = st.session_state.get("last_inputs")
-    if inputs is None:
-        legend = "".join(f"<li><b>{i}</b>{name}</li>" for i, name in enumerate(ANATOMY_LABELS, start=1))
-        st.markdown(f"""
-<div class="plate">
-  <div>{anatomy_svg()}
-    <div class="fig-cap">Sagittal section of the breast</div>
-  </div>
-  <div>
-    <div class="empty-title">No sample analysed yet</div>
-    <div class="empty-text">Most breast cancers begin in the ducts (2) or the lobules (1). A fine-needle
-    aspirate samples cells from these tissues; enter the measurements of their nuclei on the left, or try a
-    reference case, then press <b>Analyse sample</b>.</div>
-    <ul class="legend" style="margin-top:1.2rem">{legend}</ul>
-  </div>
-</div>""", unsafe_allow_html=True)
-    else:
-        probability = float(model.calculate_outputs(inputs)[0])
-        stale = [values[key] for key, _ in FIELDS] != inputs
-        st.markdown(result_card(probability, stale), unsafe_allow_html=True)
+    with st.container(key="panel"):
+        with st.container(key="pills"):
+            map_col, guide_col = st.columns(2, vertical_alignment="center")
+            with map_col:
+                map_button()
+            with guide_col:
+                brochure_button()
+        inputs = st.session_state.get("last_inputs")
+        if inputs is None:
+            legend = "".join(f"<li><b>{i}</b>{name}</li>" for i, name in enumerate(ANATOMY_LABELS, start=1))
+            st.markdown(f"""
+    <div class="plate">
+      <div>{anatomy_svg()}
+        <div class="fig-cap">Sagittal section of the breast</div>
+      </div>
+      <div>
+        <div class="empty-title">No sample analysed yet</div>
+        <div class="empty-text">Most breast cancers begin in the ducts (2) or the lobules (1). A fine-needle
+        aspirate samples cells from these tissues; enter the measurements of their nuclei on the left, or try a
+        reference case, then press <b>Analyse sample</b>.</div>
+        <ul class="legend" style="margin-top:1.2rem">{legend}</ul>
+      </div>
+    </div>""", unsafe_allow_html=True)
+        else:
+            probability = float(model.calculate_outputs(inputs)[0])
+            stale = [values[key] for key, _ in FIELDS] != inputs
+            st.markdown(result_card(probability, stale), unsafe_allow_html=True)
 
-        size_tab, nucleus_tab, profile_tab, model3d_tab, ai_tab = st.tabs([
-            "Size", "Nucleus", "Profile", "3D model", "Commentary",
-        ])
+            size_tab, nucleus_tab, profile_tab, model3d_tab, ai_tab = st.tabs([
+                "Size", "Nucleus", "Profile", "3D model", "Commentary",
+            ])
 
-        with size_tab:
-            labels = [label for _, label in SIZE_METRICS]
-            choice = st.segmented_control("Size measured as", labels, default=labels[0],
-                                          key="size_metric", label_visibility="collapsed")
-            metric_key = dict((label, key) for key, label in SIZE_METRICS)[choice or labels[0]]
-            chart(draw_scale, (8, 3.1), metric_key=metric_key, sample=inputs)
+            with size_tab:
+                labels = [label for _, label in SIZE_METRICS]
+                choice = st.segmented_control("Size measured as", labels, default=labels[0],
+                                              key="size_metric", label_visibility="collapsed")
+                metric_key = dict((label, key) for key, label in SIZE_METRICS)[choice or labels[0]]
+                chart(draw_scale, (8, 3.1), metric_key=metric_key, sample=inputs)
 
-        with nucleus_tab:
-            chart(draw_circles, (8, 3.9), sample=inputs)
+            with nucleus_tab:
+                chart(draw_circles, (8, 3.9), sample=inputs)
 
-        with profile_tab:
-            chart(draw_profile, (8, 4.1), sample=inputs)
+            with profile_tab:
+                chart(draw_profile, (8, 4.1), sample=inputs)
 
-        with model3d_tab:
-            model_tab(inputs, probability >= THRESHOLD)
+            with model3d_tab:
+                model_tab(inputs, probability >= THRESHOLD)
 
-        with ai_tab:
-            saved = st.session_state.get("diagnosis")
-            if saved is not None and saved["inputs"] == inputs:
-                with st.container(key="report"):
-                    st.markdown(report_html(saved["report"]), unsafe_allow_html=True)
-            else:
-                intro = st.empty()
-                intro.markdown(
-                    '<div class="ai-intro">Get a short, clinician-style read of this case: '
-                    '<b>assessment</b>, <b>key findings</b> and <b>next steps</b> worked out from the '
-                    'reference dataset, with an impression written by a free AI model running on this '
-                    'computer.</div>', unsafe_allow_html=True)
-                button = st.empty()
-                if button.button("Draft commentary", type="primary", icon=":material/edit_note:",
-                                 use_container_width=True):
-                    intro.empty()
-                    button.empty()
-                    with st.spinner("Reviewing the case..."):
-                        report = diagnose(FIELDS, inputs, probability, THRESHOLD, stats)
-                    st.session_state["diagnosis"] = {"inputs": inputs, "report": report}
+            with ai_tab:
+                saved = st.session_state.get("diagnosis")
+                if saved is not None and saved["inputs"] == inputs:
                     with st.container(key="report"):
-                        st.markdown(report_html(report), unsafe_allow_html=True)
+                        st.markdown(report_html(saved["report"]), unsafe_allow_html=True)
+                else:
+                    intro = st.empty()
+                    intro.markdown(
+                        '<div class="ai-intro">Get a short, clinician-style read of this case: '
+                        '<b>assessment</b>, <b>key findings</b> and <b>next steps</b> worked out from the '
+                        'reference dataset, with an impression written by a free AI model running on this '
+                        'computer.</div>', unsafe_allow_html=True)
+                    button = st.empty()
+                    if button.button("Draft commentary", type="primary", icon=":material/edit_note:",
+                                     use_container_width=True):
+                        intro.empty()
+                        button.empty()
+                        with st.spinner("Reviewing the case..."):
+                            report = diagnose(FIELDS, inputs, probability, THRESHOLD, stats)
+                        st.session_state["diagnosis"] = {"inputs": inputs, "report": report}
+                        with st.container(key="report"):
+                            st.markdown(report_html(report), unsafe_allow_html=True)
