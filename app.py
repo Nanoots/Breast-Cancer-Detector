@@ -37,6 +37,20 @@ FIELDS = [
     ("fractal_dimension_mean", "Fractal dimension (mean)"),
 ]
 
+# what each measurement means, shown as a tooltip beside its field
+DEFINITIONS = {
+    "radius_mean": "Mean distance from the center to points on the nucleus perimeter.",
+    "texture_mean": "Standard deviation of gray-scale values in the nuclear region.",
+    "perimeter_mean": "Total length of the nuclear boundary.",
+    "area_mean": "Total nuclear area.",
+    "smoothness_mean": "Local variation in radius lengths.",
+    "compactness_mean": "(Perimeter² / Area) − 1.0",
+    "concavity_mean": "Severity of concave portions of the nuclear contour.",
+    "concave_points_mean": "Number of concave portions of the nuclear contour.",
+    "symmetry_mean": "Degree of nuclear symmetry.",
+    "fractal_dimension_mean": "Coastline approximation − 1.0",
+}
+
 THRESHOLD = 0.5
 
 
@@ -724,7 +738,7 @@ with left:
 </div>""", unsafe_allow_html=True)
 
     with st.container(key="sheet"):
-        st.markdown('<div class="section-label">Nuclear measurements<span>mean values</span></div>',
+        st.markdown('<div class="section-label">Nuclear measurements<span>mean values · hover ? to see what each one means</span></div>',
                     unsafe_allow_html=True)
         cols = st.columns(2)
         values = {}
@@ -734,7 +748,7 @@ with left:
             st.session_state.setdefault(key, None)
             values[key] = cols[i % 2].number_input(
                 label.replace(" (mean)", ""), min_value=0.0, step=0.001, format="%g", key=key,
-                placeholder=f"avg {stats.mean[i]:.4g}",
+                placeholder=f"avg {stats.mean[i]:.4g}", help=DEFINITIONS[key],
             )
 
         predict_col, clear_col = st.columns([2, 1])
