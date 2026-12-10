@@ -24,6 +24,8 @@ import tripo3d
 from viz import (CHART_STYLE, CSV_COLUMN, DatasetStats, SIZE_METRICS,
                  draw_circles, draw_profile, draw_scale)
 
+EXTERNAL_LINK_URL = "https://claude.ai/artifact/GzKC2RvSyqhNWcUMk63W3p"
+
 FIELDS = [
     ("radius_mean", "Radius (mean)"),
     ("texture_mean", "Texture (mean)"),
@@ -97,6 +99,10 @@ header[data-testid="stHeader"] { display: none; }
     box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
 }
 .stApp .footnote.on-bg { color: #fff; text-shadow: 0 1px 5px rgba(40, 0, 60, 0.85); }
+.st-key-external-link a {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--ink); font-weight: 600; box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
+}
 .st-key-sheet {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem 1.2rem;
     box-shadow: 0 10px 30px -18px rgba(67, 36, 111, 0.35);
@@ -769,6 +775,10 @@ with left:
                           use_container_width=True)
         malignant_col.button("Malignant example", type="tertiary", on_click=load_example,
                              args=("malignant",), use_container_width=True)
+
+    with st.container(key="external-link"):
+        st.link_button("Learn more", EXTERNAL_LINK_URL,
+                       icon=":material/open_in_new:", use_container_width=True)
 
     st.markdown('<div class="footnote on-bg">RBF-kernel SVM trained on the Wisconsin Diagnostic Breast Cancer '
                 'dataset. For educational purposes only, not a medical device.</div>',
